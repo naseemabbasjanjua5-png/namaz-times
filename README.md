@@ -104,7 +104,10 @@ no personal data.
 Installed apps (v1.4+) check it automatically and notify the user
 when a newer version is published here; from v1.15 the app also
 suggests updating on every launch until updated ("Later" snoozes
-only till the next launch). Downloads are SHA-256 verified.
+only till the next launch). From v1.24 the app checks on every
+launch/resume and every ~6 hours in the background, with a
+high-importance update notification; Settings shows when it last
+checked and the latest version. Downloads are SHA-256 verified.
 
 ## Azan audio credits
 Recordings from Wikimedia Commons (verified for fiqah-correct wording):
