@@ -1,8 +1,8 @@
 {
-  "versionCode": 6,
-  "versionName": "1.5",
+  "versionCode": 7,
+  "versionName": "1.6",
   "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "Azan at exact namaz time, according to your fiqah: Jafari azan with Ashhadu anna Aliyyan waliyyullah and Hayya ala khayril amal; Hanafi and Shafi/Ahle Hadees azan with As-salatu khayrun minan-nawm in Fajr. Azan toggle and Play azan preview added on the main screen.",
+  "notes": "Settings moved to the gear icon at the top of the screen. Location now updates automatically in the background (no Refresh button), and longitude/latitude are no longer shown — just your city. Roman Urdu words are now shown in Urdu script.",
   "released": "2026-12-12",
-  "sha256": "b179debce07a2ef8ad4b28a8895e52c76090e31de191bba26d200a639a19ae24"
+  "sha256": "68fcdad99640b2b07fa9c548855b82fcd564eb70e6b125bade32a8752835d6c7"
 }
