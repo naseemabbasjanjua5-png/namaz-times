@@ -1,0 +1,8 @@
+{
+  "versionCode": 5,
+  "versionName": "1.4",
+  "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
+  "notes": "Internet update checking: the app now checks online for new versions and notifies you when an update is available.",
+  "released": "2026-12-12",
+  "sha256": "1eb2b290a5d76b36982fdc81565b25993dede999f2763406966b2760c77b0ed3"
+}
