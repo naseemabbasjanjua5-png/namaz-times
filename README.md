@@ -45,6 +45,13 @@ no personal data.
 - **Anonymous install counter** (v1.10) — each device counts itself
   once so we know how many people use the app; Settings shows the
   total. No identifiers, no location, no personal data.
+- **Share, Qibla, Tasbeeh, Ramadan, Duas, Widget, Jummah** (v1.15) —
+  one-tap Share app (Esal-e-Sawab), live Qibla compass, tasbeeh
+  counter (33/33/34 presets, custom dhikr), automatic Ramadan
+  Sehri/Iftar card with countdown, 14 daily duas per fiqah with
+  Arabic, Urdu translation and sources, home-screen widget with
+  next namaz, and a Friday Jummah reminder. Old versions are
+  politely suggested to update on every launch.
 - **Dedication card** (v1.14) — at the end of the main screen:
   "Azan Time — A Gift of Eternal Prayers", dedicated in loving
   memory of Late Ali Akbar, for his Esal-e-Sawab, with dua.
@@ -63,7 +70,9 @@ no personal data.
 ## Updates
 `version.json` in this repository describes the latest release.
 Installed apps (v1.4+) check it automatically and notify the user
-when a newer version is published here.
+when a newer version is published here; from v1.15 the app also
+suggests updating on every launch until updated ("Later" snoozes
+only till the next launch). Downloads are SHA-256 verified.
 
 ## Azan audio credits
 Recordings from Wikimedia Commons (verified for fiqah-correct wording):
