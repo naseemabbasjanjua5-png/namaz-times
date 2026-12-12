@@ -1,8 +1,8 @@
 {
-  "versionCode": 8,
-  "versionName": "1.7",
+  "versionCode": 9,
+  "versionName": "1.8",
   "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "Settings gear icon is now small and neatly aligned at the top. The special day section has moved above the Next namaz countdown.",
+  "notes": "New Jafari azan: classic slow melodic Iranian azan by Master Hussein Sobhdel.",
   "released": "2026-12-12",
-  "sha256": "66fe3174010e7fe08f18e33b3fc86475b3a5b51139a01816851451d4937f242f"
+  "sha256": "15996c91bd582202666f8fcc552b40156000ef246d984c2adbd9ac6a1648dea5"
 }

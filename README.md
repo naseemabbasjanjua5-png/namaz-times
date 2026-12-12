@@ -27,6 +27,8 @@ Exact namaz (prayer) times for wherever you are, with reminders
   Shafi / Ahle Hadees azan (different voices) include
   "As-salatu khayrun minan-nawm" in Fajr. Toggle + Play azan preview
   in Settings (gear icon at the top); Stop from the notification.
+- **Jafari azan** (v1.8) — classic slow melodic Iranian azan by
+  Master Hussein Sobhdel.
 - **Clean main screen** (v1.6, refined v1.7) — all settings (reminders,
   azan, Islamic date adjustment, fiqah, updates) live behind the small
   gear icon at the top-right; location updates automatically in the
@@ -52,7 +54,7 @@ when a newer version is published here.
 
 ## Azan audio credits
 Recordings from Wikimedia Commons (verified for fiqah-correct wording):
-- Jafari azan — Saeed Hatamzadeh-Varmazyar, CC BY-SA 4.0
+- Jafari azan — Master Hussein Sobhdel (via Koorosh Orooj), CC BY-SA 4.0
 - Hanafi azan — Sabah Fakhri, public domain
 - Shafi / Ahle Hadees azan — Aaqib Azeez (via Atcovi), CC0
 - Sunni Fajr azan — Besim Azemi / Islamic Center Malmö, CC BY 3.0
