@@ -52,11 +52,13 @@ no personal data.
   Arabic, Urdu translation and sources, home-screen widget with
   next namaz, and a Friday Jummah reminder. Old versions are
   politely suggested to update on every launch.
-- **Dedication card** (v1.14, photo v1.16) — at the end of the
-  main screen: "Azan Time — A Gift of Eternal Prayers", dedicated
-  in loving memory of Late Ali Akbar, for his Esal-e-Sawab, with
-  his photograph, name in champagne gold and dua, on a midnight
-  navy card with silver and champagne-gold accents. Also on the
+- **Dedication card** (v1.14, photo v1.16, oval frame v1.17) — at
+  the end of the main screen: "Azan Time — A Gift of Eternal
+  Prayers", dedicated in loving memory of Late Ali Akbar, for his
+  Esal-e-Sawab, with his full photograph in a large oval
+  champagne-gold frame (no crop, no blank sides), name in
+  champagne gold and dua, on a midnight navy card with silver and
+  champagne-gold accents. Also on the
   [web version](https://naseemabbasjanjua5-png.github.io/namaz-times/).
 - **Urdu language, Ziyarat & special duas, new icon** (v1.16) —
   full Urdu UI option in Settings (English / اردو); Ziyarat &
