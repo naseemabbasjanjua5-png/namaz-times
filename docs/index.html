@@ -76,6 +76,14 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .adj button{width:52px;height:44px;border-radius:12px;border:0;background:#e8b84b;font-size:20px;font-weight:800;cursor:pointer}
 footer{text-align:center;margin-top:22px}
 .hidden{display:none}
+.dua-head{width:100%;text-align:left;background:none;border:0;color:#e8b84b;font-size:17px;font-weight:700;padding:12px 2px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.08)}
+.dua-body{padding:4px 2px 12px}
+.tasbeeh-count{font-size:64px;font-weight:800;text-align:center;line-height:1.1}
+.tasbeeh-dhikr{font-size:30px;color:#e8b84b;text-align:center;direction:rtl;line-height:1.9}
+.chiprow{display:flex;gap:8px;margin-top:10px}
+.chiprow button{flex:1;padding:11px 2px;border-radius:12px;border:1px solid rgba(232,184,75,.6);background:transparent;color:#f5f0e1;font-weight:700;cursor:pointer;font-size:14px}
+#qiblaDial{display:block;margin:0 auto}
+input.custom{flex:1;padding:12px;border-radius:12px;border:1px solid rgba(232,184,75,.5);background:rgba(255,255,255,.08);color:#f5f0e1;font-size:16px;min-width:0}
 </style>
 </head>
 <body data-fiqah="JAFARI">
@@ -95,12 +103,23 @@ footer{text-align:center;margin-top:22px}
   <div class="special-sub" id="specialSub"></div>
 </section>
 
+<section class="card hidden" id="jummahCard">
+  <div class="special-head">🕌 Jummah Mubarak — جمعہ مبارک</div>
+  <div class="special-sub" id="jummahText"></div>
+</section>
+
+<section class="card" id="ramadanCard">
+  <div class="special-head" id="ramadanHead"></div>
+  <div class="special-sub" id="ramadanBody"></div>
+</section>
+
 <section class="card">
   <div class="next" id="nextPrayer"></div>
   <div class="count" id="countdown"></div>
   <button class="btn" id="playAzan">▶ Play azan</button>
   <button class="btn secondary hidden" id="stopAzan">⏹ Stop azan</button>
   <div class="small center" id="azanDesc" style="margin-top:8px"></div>
+  <button class="btn" id="shareApp">📤 Share app — Esal-e-Sawab</button>
 </section>
 
 <section class="card">
@@ -128,6 +147,28 @@ footer{text-align:center;margin-top:22px}
 </section>
 
 <section class="card">
+  <h2>Qibla compass — قبلہ</h2>
+  <canvas id="qiblaDial" width="260" height="260"></canvas>
+  <div class="center" id="qiblaText"></div>
+  <button class="btn secondary" id="qiblaEnable">🧭 Enable live compass</button>
+  <div class="small center" style="margin-top:8px">Phone ko seedha (flat) rakhein aur ahista ghumayein — jab Kaaba wala nishan upar aa jaye, aap Qibla ki taraf hain. Compass theek na chale to phone ko 8 ki shape mein ghumakar calibrate karein.</div>
+</section>
+
+<section class="card">
+  <h2>Tasbeeh counter — تسبیح</h2>
+  <div class="tasbeeh-dhikr" id="tasbeehDhikr"></div>
+  <div class="tasbeeh-count" id="tasbeehCount">0</div>
+  <div class="center small" id="tasbeehTarget"></div>
+  <button class="btn" id="tasbeehTap" style="padding:20px;font-size:19px">📿 Tap — تسبیح پڑھیں</button>
+  <div class="chiprow" id="tasbeehPresets"></div>
+  <div class="chiprow" id="tasbeehTargets"></div>
+  <div class="chiprow">
+    <input class="custom" id="tasbeehCustom" placeholder="Apna zikr likhein…">
+    <button id="tasbeehSetCustom" style="flex:0 0 76px">Set</button>
+  </div>
+</section>
+
+<section class="card">
   <h2>Nearest mosque</h2>
   <button class="btn" id="findMosque">🕌 Find nearest mosque</button>
   <div id="mosqueStatus" class="small" style="margin-top:8px"></div>
@@ -140,6 +181,12 @@ footer{text-align:center;margin-top:22px}
   <div class="divider"></div>
   <table><thead><tr><th>Date</th><th>Fajr</th><th>Zuhr</th><th>Asr</th><th>Maghrib</th><th>Isha</th></tr></thead>
   <tbody id="timetable"></tbody></table>
+</section>
+
+<section class="card">
+  <h2>Daily duas — روزانہ کی دعائیں</h2>
+  <div class="center urdu" id="duaSub" style="text-align:center"></div>
+  <div id="duaList"></div>
 </section>
 
 <section class="card dedication">
@@ -191,6 +238,7 @@ footer{text-align:center;margin-top:22px}
 <script>
 "use strict";
 const DATA = {"special": {"HANAFI": [[1, 1, "Islamic New Year", "نیا اسلامی سال", "NEUTRAL"], [1, 10, "Youm-e-Ashura", "یومِ عاشورہ", "MOURNING"], [3, 12, "Eid Milad-un-Nabi ﷺ", "عید میلاد النبی ﷺ", "CELEBRATION"], [7, 27, "Shab-e-Miraj", "شبِ معراج", "CELEBRATION"], [8, 15, "Shab-e-Barat", "شبِ برات", "CELEBRATION"], [9, 1, "Start of Ramadan", "آغازِ رمضان", "CELEBRATION"], [9, 17, "Ghazwa-e-Badr", "غزوہ بدر", "NEUTRAL"], [9, 21, "Shahadat Hazrat Ali (RA)", "شہادت حضرت علیؓ", "MOURNING"], [9, 27, "Laylatul Qadr (commonly observed)", "لیلۃ القدر", "CELEBRATION"], [10, 1, "Eid al-Fitr", "عید الفطر", "CELEBRATION"], [12, 9, "Youm-e-Arafah", "یومِ عرفہ", "NEUTRAL"], [12, 10, "Eid al-Adha", "عید الاضحیٰ", "CELEBRATION"]], "SHAFI": [[1, 1, "Islamic New Year", "نیا اسلامی سال", "NEUTRAL"], [1, 10, "Youm-e-Ashura (fast)", "یومِ عاشورہ (روزہ)", "MOURNING"], [9, 1, "Start of Ramadan", "آغازِ رمضان", "CELEBRATION"], [9, 21, "Laylatul Qadr — odd nights of last Ashra", "لیلۃ القدر — آخری عشرے کی طاق راتیں", "CELEBRATION"], [9, 23, "Laylatul Qadr — odd nights of last Ashra", "لیلۃ القدر — آخری عشرے کی طاق راتیں", "CELEBRATION"], [9, 25, "Laylatul Qadr — odd nights of last Ashra", "لیلۃ القدر — آخری عشرے کی طاق راتیں", "CELEBRATION"], [9, 27, "Laylatul Qadr — odd nights of last Ashra", "لیلۃ القدر — آخری عشرے کی طاق راتیں", "CELEBRATION"], [9, 29, "Laylatul Qadr — odd nights of last Ashra", "لیلۃ القدر — آخری عشرے کی طاق راتیں", "CELEBRATION"], [10, 1, "Eid al-Fitr", "عید الفطر", "CELEBRATION"], [12, 9, "Youm-e-Arafah", "یومِ عرفہ", "NEUTRAL"], [12, 10, "Eid al-Adha", "عید الاضحیٰ", "CELEBRATION"]], "JAFARI": [[1, 9, "Tasua — Imam Husayn (as)", "تاسوعا — امام حسینؑ", "MOURNING"], [1, 10, "Ashura — Shahadat Imam Husayn (as), Hazrat Abbas, Ali Akbar, Ali Asghar & Qasim (as)", "عاشورہ — شہادت امام حسینؑ و شہدائے کربلا", "MOURNING"], [1, 25, "Shahadat Imam Zayn al-Abidin (as)", "شہادت امام زین العابدینؑ", "MOURNING"], [2, 2, "Shahadat Hazrat Zayd ibn Ali (as)", "شہادت حضرت زید بن علیؑ", "MOURNING"], [2, 7, "Wiladat Imam Musa al-Kazim (as)", "ولادت امام موسیٰ کاظمؑ", "CELEBRATION"], [2, 8, "Wafat Hazrat Salman al-Muhammadi (as)", "وفات حضرت سلمان محمدیؓ", "MOURNING"], [2, 13, "Shahadat Sayyida Sakina bint al-Husayn (sa)", "شہادت سیدہ سکینہ بنت الحسینؑ", "MOURNING"], [2, 17, "Shahadat Imam Ali ar-Reza (as)", "شہادت امام علی رضاؑ", "MOURNING"], [2, 20, "Arbaeen — Imam Husayn (as)", "اربعین — امام حسینؑ", "MOURNING"], [2, 23, "Wafat Sayyida Fatima bint Asad (sa)", "وفات سیدہ فاطمہ بنت اسدؑ", "MOURNING"], [2, 28, "Wafat Prophet Muhammad ﷺ & Shahadat Imam Hasan (as)", "وفات رسول اللہ ﷺ و شہادت امام حسنؑ", "MOURNING"], [3, 8, "Shahadat Imam Hasan al-Askari (as)", "شہادت امام حسن عسکریؑ", "MOURNING"], [3, 9, "Eid al-Zahra — Tajposhi Imam Mahdi (aj)", "عیدِ زہرا — تاج پوشی امام مہدیؑ", "CELEBRATION"], [3, 17, "Wiladat Prophet Muhammad ﷺ & Imam Ja'far as-Sadiq (as)", "ولادت رسول اللہ ﷺ و امام جعفر صادقؑ", "CELEBRATION"], [4, 10, "Wiladat Imam Hasan al-Askari (as)", "ولادت امام حسن عسکریؑ", "CELEBRATION"], [4, 10, "Wafat Hazrat Fatima Masumeh (sa)", "وفات حضرت فاطمہ معصومہؑ", "MOURNING"], [4, 20, "Wiladat Sayyida Sakina bint al-Husayn (sa)", "ولادت سیدہ سکینہ بنت الحسینؑ", "CELEBRATION"], [5, 5, "Wiladat Sayyida Zainab (sa)", "ولادت سیدہ زینبؑ", "CELEBRATION"], [5, 8, "Shahadat Hazrat Ja'far al-Tayyar (as)", "شہادت حضرت جعفر طیارؓ", "MOURNING"], [5, 13, "Shahadat Sayyida Fatima Zahra (sa) — first narration", "شہادت سیدہ فاطمہ زہراؑ", "MOURNING"], [6, 3, "Shahadat Sayyida Fatima Zahra (sa)", "شہادت سیدہ فاطمہ زہراؑ", "MOURNING"], [6, 13, "Wafat Sayyida Umm al-Banin (sa)", "وفات سیدہ ام البنینؑ", "MOURNING"], [6, 20, "Wiladat Sayyida Fatima Zahra (sa)", "ولادت سیدہ فاطمہ زہراؑ", "CELEBRATION"], [7, 1, "Wiladat Imam Muhammad al-Baqir (as)", "ولادت امام محمد باقرؑ", "CELEBRATION"], [7, 3, "Shahadat Imam Ali an-Naqi (as)", "شہادت امام علی نقیؑ", "MOURNING"], [7, 9, "Wiladat Hazrat Ali Asghar (as)", "ولادت حضرت علی اصغرؑ", "CELEBRATION"], [7, 10, "Wiladat Imam Muhammad at-Taqi (as)", "ولادت امام محمد تقیؑ", "CELEBRATION"], [7, 13, "Wiladat Imam Ali (as)", "ولادت امام علیؑ", "CELEBRATION"], [7, 15, "Shahadat Sayyida Zainab (sa)", "شہادت سیدہ زینبؑ", "MOURNING"], [7, 25, "Shahadat Imam Musa al-Kazim (as)", "شہادت امام موسیٰ کاظمؑ", "MOURNING"], [7, 27, "Mab'ath of Prophet Muhammad ﷺ", "مبعث رسول اللہ ﷺ", "CELEBRATION"], [8, 3, "Wiladat Imam Husayn (as)", "ولادت امام حسینؑ", "CELEBRATION"], [8, 4, "Wiladat Hazrat Abbas Alamdar (as)", "ولادت حضرت عباس علمدارؑ", "CELEBRATION"], [8, 5, "Wiladat Imam Zayn al-Abidin (as)", "ولادت امام زین العابدینؑ", "CELEBRATION"], [8, 7, "Wiladat Hazrat Qasim ibn Hasan (as)", "ولادت حضرت قاسم بن حسنؑ", "CELEBRATION"], [8, 11, "Wiladat Hazrat Ali Akbar (as)", "ولادت حضرت علی اکبرؑ", "CELEBRATION"], [8, 15, "Wiladat Imam Muhammad al-Mahdi (aj)", "ولادت امام محمد مہدیؑ", "CELEBRATION"], [9, 1, "Start of Ramadan", "آغازِ رمضان", "CELEBRATION"], [9, 7, "Wafat Hazrat Abu Talib (as)", "وفات حضرت ابو طالبؓ", "MOURNING"], [9, 10, "Wafat Sayyida Khadija al-Kubra (sa)", "وفات سیدہ خدیجہ الکبریٰؑ", "MOURNING"], [9, 15, "Wiladat Imam Hasan (as)", "ولادت امام حسنؑ", "CELEBRATION"], [9, 19, "Shab-e-Zarb — Imam Ali (as)", "شبِ ضربت — امام علیؑ", "MOURNING"], [9, 21, "Shahadat Imam Ali (as)", "شہادت امام علیؑ", "MOURNING"], [10, 1, "Eid al-Fitr", "عید الفطر", "CELEBRATION"], [10, 15, "Shahadat Hazrat Hamza (as)", "شہادت حضرت حمزہؓ", "MOURNING"], [10, 25, "Shahadat Imam Ja'far as-Sadiq (as)", "شہادت امام جعفر صادقؑ", "MOURNING"], [11, 1, "Wiladat Hazrat Fatima Masumeh (sa)", "ولادت حضرت فاطمہ معصومہؑ", "CELEBRATION"], [11, 11, "Wiladat Imam Ali ar-Reza (as)", "ولادت امام علی رضاؑ", "CELEBRATION"], [11, 29, "Shahadat Imam Muhammad at-Taqi (as)", "شہادت امام محمد تقیؑ", "MOURNING"], [12, 7, "Shahadat Imam Muhammad al-Baqir (as)", "شہادت امام محمد باقرؑ", "MOURNING"], [12, 9, "Day of Arafah", "یومِ عرفہ", "NEUTRAL"], [12, 9, "Shahadat Hazrat Muslim ibn Aqil (as)", "شہادت حضرت مسلم بن عقیلؑ", "MOURNING"], [12, 10, "Eid al-Adha", "عید الاضحیٰ", "CELEBRATION"], [12, 15, "Wiladat Imam Ali an-Naqi (as)", "ولادت امام علی نقیؑ", "CELEBRATION"], [12, 18, "Eid al-Ghadeer", "عیدِ غدیر", "CELEBRATION"], [12, 24, "Eid al-Mubahala", "عیدِ مباہلہ", "CELEBRATION"]]}, "verses": [["اتْلُ مَا أُوحِيَ إِلَيْكَ مِنَ الْكِتَابِ وَأَقِمِ الصَّلَاةَ ۖ إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ ۗ وَلَذِكْرُ اللَّهِ أَكْبَرُ ۗ وَاللَّهُ يَعْلَمُ مَا تَصْنَعُونَ", "جو کتاب آپ کی طرف وحی کی گئی ہے اسے پڑھیے اور نماز قائم کیجیے۔ بے شک نماز بے حیائی اور برائی سے روکتی ہے، اور اللہ کا ذکر سب سے بڑا ہے، اور اللہ جانتا ہے جو کچھ تم کرتے ہو۔", "سورۃ العنکبوت 29:45"], ["إِنَّنِي أَنَا اللَّهُ لَا إِلَٰهَ إِلَّا أَنَا فَاعْبُدْنِي وَأَقِمِ الصَّلَاةَ لِذِكْرِي", "بے شک میں ہی اللہ ہوں، میرے سوا کوئی معبود نہیں، پس میری عبادت کرو اور میرے ذکر کے لیے نماز قائم کرو۔", "سورۃ طٰہٰ 20:14"], ["وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ", "اور نماز قائم کرو اور زکوٰۃ ادا کرو اور رکوع کرنے والوں کے ساتھ رکوع کرو۔", "سورۃ البقرہ 2:43"], ["وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى الْخَاشِعِينَ", "اور صبر اور نماز سے مدد لو، اور بے شک یہ (نماز) بھاری ہے مگر عاجزی کرنے والوں پر نہیں۔", "سورۃ البقرہ 2:45"], ["حَافِظُوا عَلَى الصَّلَوَاتِ وَالصَّلَاةِ الْوُسْطَىٰ وَقُومُوا لِلَّهِ قَانِتِينَ", "تمام نمازوں کی حفاظت کرو، خاص طور پر درمیانی نماز کی، اور اللہ کے سامنے عاجزی سے کھڑے ہو۔", "سورۃ البقرہ 2:238"], ["قَدْ أَفْلَحَ الْمُؤْمِنُونَ الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ", "یقیناً ایمان والے فلاح پا گئے، جو اپنی نماز میں خشوع و عاجزی اختیار کرتے ہیں۔", "سورۃ المؤمنون 23:1-2"], ["إِلَّا الْمُصَلِّينَ الَّذِينَ هُمْ عَلَىٰ صَلَاتِهِمْ دَائِمُونَ", "مگر نماز پڑھنے والے، جو اپنی نماز پر ہمیشگی اختیار کرتے ہیں۔", "سورۃ المعارج 70:22-23"]], "farman": {"JAFARI": [["امام علی علیہ السلام", "اللہ سے ڈرو، اللہ سے ڈرو نماز کے بارے میں، کیونکہ یہ تمہارے دین کا ستون ہے۔", "نہج البلاغہ، خط 47 (وصیت برائے امام حسن و امام حسین علیہما السلام)"], ["امام جعفر صادق علیہ السلام", "اے ابان! پانچ فرض نمازیں ہیں؛ جو ان کی حدود قائم کرے اور ان کے اوقات کی حفاظت کرے، وہ قیامت کے دن اللہ سے اس حال میں ملے گا کہ اس کے پاس اللہ کا عہد ہوگا جس کے ذریعے وہ اسے جنت میں داخل کرے گا…", "الکافی، جلد 3، کتاب الصلاۃ، باب 2، حدیث 1"], ["امام محمد باقر علیہ السلام", "بندے سے سب سے پہلے نماز کا حساب لیا جائے گا؛ اگر وہ قبول ہو گئی تو باقی اعمال بھی قبول ہوں گے… نماز اگر اپنے وقت کے آغاز میں اٹھائی جائے تو سفید و روشن ہو کر نمازی کے پاس لوٹتی ہے اور کہتی ہے: تم نے میری حفاظت کی، اللہ تمہاری حفاظت کرے۔", "الکافی، جلد 3، کتاب الصلاۃ، باب 2، حدیث 4"], ["امام محمد باقر علیہ السلام", "اپنی نماز کو ہلکا نہ سمجھو، کیونکہ نبی ﷺ نے اپنی وفات کے وقت فرمایا: جو اپنی نماز کو ہلکا سمجھے وہ مجھ سے نہیں ہے۔", "الکافی، جلد 3، کتاب الصلاۃ، باب 2، حدیث 7"], ["رسول اللہ ﷺ (روایت: امام جعفر صادق علیہ السلام)", "شیطان مومن سے اس وقت تک ڈرتا رہتا ہے جب تک وہ پانچ نمازوں کی حفاظت کرتا ہے؛ جب وہ انہیں ضائع کر دیتا ہے تو شیطان اس پر جری ہو جاتا ہے اور اسے بڑے گناہوں میں ڈال دیتا ہے۔", "الکافی، جلد 3، کتاب الصلاۃ، باب 2، حدیث 8"], ["امام علی علیہ السلام", "متقی لوگوں کے لیے نماز اللہ سے قرب حاصل کرنے کا ذریعہ ہے۔", "نہج البلاغہ، حکمت 136"], ["امام علی رضا علیہ السلام", "نماز ہر متقی کے لیے اللہ سے قرب حاصل کرنے کا ذریعہ ہے۔", "الکافی، جلد 3، کتاب الصلاۃ، فضیلتِ نماز، حدیث 6"]], "HANAFI": [["رسول اللہ ﷺ", "اگر تم میں سے کسی کے دروازے پر نہر ہو جس میں وہ ہر روز پانچ مرتبہ نہاتا ہو تو کیا اس پر کچھ میل باقی رہے گا؟ صحابہ نے عرض کیا: کچھ بھی باقی نہیں رہے گا۔ آپ ﷺ نے فرمایا: پانچوں نمازوں کی یہی مثال ہے؛ اللہ تعالیٰ ان کے ذریعے گناہوں کو مٹا دیتا ہے۔", "صحیح البخاری 528 (حضرت ابو ہریرہ رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "دین کی اصل اسلام ہے، اس کا ستون نماز ہے اور اس کی چوٹی جہاد ہے۔", "جامع الترمذی 2616 (حضرت معاذ بن جبل رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "پانچ نمازیں، جمعہ سے اگلے جمعہ تک اور رمضان سے اگلے رمضان تک، درمیان کے گناہوں کا کفارہ ہیں جب کبیرہ گناہوں سے بچا جائے۔", "صحیح مسلم 233 (حضرت ابو ہریرہ رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "اللہ کو سب سے محبوب عمل نماز ہے اپنے وقت پر؛ پھر والدین کے ساتھ حسنِ سلوک، پھر اللہ کی راہ میں جہاد۔", "صحیح البخاری 527 (حضرت عبداللہ بن مسعود رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "جو دو ٹھنڈے وقتوں کی نمازیں (فجر اور عصر) پڑھے گا وہ جنت میں داخل ہوگا۔", "صحیح البخاری 574 (حضرت ابو موسیٰ اشعری رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "پانچ نمازیں اللہ تعالیٰ نے فرض کی ہیں؛ جو ان کے لیے اچھی طرح وضو کرے، انہیں ان کے وقت پر پڑھے اور ان کے رکوع اور خشوع کو پورا کرے، اس کے لیے اللہ کا وعدہ ہے کہ وہ اسے بخش دے گا۔", "سنن ابی داؤد 425 (حضرت عبادہ بن صامت رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "جماعت کی نماز اکیلے کی نماز سے ستائیس درجے افضل ہے۔", "صحیح البخاری 645 · صحیح مسلم 650 (حضرت عبداللہ بن عمر رضی اللہ عنہما)"]], "SHAFI": [["رسول اللہ ﷺ", "اسلام کی بنیاد پانچ چیزوں پر ہے: گواہی کہ اللہ کے سوا کوئی معبود نہیں اور محمد ﷺ اللہ کے رسول ہیں، نماز قائم کرنا، زکوٰۃ ادا کرنا، حج کرنا اور رمضان کے روزے رکھنا۔", "صحیح البخاری 8 · صحیح مسلم 16 (حضرت عبداللہ بن عمر رضی اللہ عنہما)"], ["رسول اللہ ﷺ", "انسان اور شرک و کفر کے درمیان (فاصلہ) نماز چھوڑنا ہے۔", "صحیح مسلم 82 (حضرت جابر بن عبداللہ رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "قیامت کے دن بندے کے اعمال میں سب سے پہلے اس کی نماز کا حساب لیا جائے گا؛ اگر وہ درست ہوئی تو وہ فلاح پا گیا اور کامیاب ہوا، اور اگر وہ خراب ہوئی تو وہ ناکام اور خسارے میں رہا…", "جامع الترمذی 413 (حضرت ابو ہریرہ رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "جو اپنے گھر میں وضو کرے پھر اللہ کے گھروں میں سے کسی گھر کی طرف چل کر جائے تاکہ اللہ کے فرضوں میں سے کوئی فرض ادا کرے، تو اس کے دو قدموں میں سے ایک سے گناہ مٹتا ہے اور دوسرے سے درجہ بلند ہوتا ہے۔", "صحیح مسلم 666 (حضرت ابو ہریرہ رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "اللہ تعالیٰ فرماتا ہے: میں نے آپ کی امت پر پانچ نمازیں فرض کی ہیں اور میرا وعدہ ہے کہ جو ان کے اوقات پر ان کی حفاظت کرتے ہوئے میرے پاس آئے گا، میں اسے جنت میں داخل کروں گا؛ اور جو ان کی حفاظت نہ کرے، اس کے لیے میرا کوئی وعدہ نہیں۔", "سنن ابی داؤد 430 (حضرت ابو قتادہ رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "کیا میں تمہیں وہ چیز نہ بتاؤں جس سے اللہ گناہ مٹاتا اور درجے بلند کرتا ہے؟ مشقت کے باوجود کامل وضو کرنا، مسجدوں کی طرف زیادہ قدم چلنا، اور ایک نماز کے بعد دوسری نماز کا انتظار کرنا؛ یہی رباط ہے۔", "صحیح مسلم 251 (حضرت ابو ہریرہ رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "فجر (کی فرض نماز) سے پہلے کی دو رکعتیں دنیا اور جو کچھ اس میں ہے اس سے بہتر ہیں۔", "صحیح مسلم 725 (حضرت عائشہ رضی اللہ عنہا)"]]}};
+const DUAS = [["On waking up", "جاگنے کی دعا", "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ", "تمام تعریفیں اللہ کے لیے ہیں جس نے ہمیں موت (نیند) کے بعد زندگی بخشی، اور اسی کی طرف لوٹنا ہے۔", "صحیح البخاری 6324", "ALL"], ["Before sleep", "سونے سے پہلے کی دعا", "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", "اے اللہ! تیرے ہی نام کے ساتھ میں مرتا (سوتا) ہوں اور تیرے ہی نام سے جیتا (جاگتا) ہوں۔", "صحیح البخاری 6324", "ALL"], ["Morning & evening", "صبح و شام کی دعا", "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ", "اے اللہ! تیری ہی قدرت سے ہم نے صبح کی اور تیری ہی قدرت سے شام کی، تیری ہی قدرت سے ہم جیتے ہیں اور تیری ہی قدرت سے مرتے ہیں، اور تیری ہی طرف اٹھ کر جانا ہے۔ (شام کو أَصْبَحْنَا کی جگہ أَمْسَيْنَا سے آغاز کریں)", "سنن ابی داؤد 5068", "ALL"], ["Leaving home", "گھر سے نکلنے کی دعا", "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", "اللہ کے نام سے (نکلتا ہوں)، میں نے اللہ پر بھروسہ کیا، اور گناہ سے بچنے اور نیکی کی طاقت صرف اللہ ہی کی طرف سے ہے۔", "سنن ابی داؤد 5095 · جامع الترمذی 3426", "ALL"], ["Before eating", "کھانا کھانے سے پہلے", "بِسْمِ اللَّهِ", "اللہ کے نام سے۔ (اگر شروع میں بھول جائیں تو یاد آنے پر کہیں: بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ — اللہ کے نام سے، اس کے آغاز میں بھی اور انجام میں بھی)", "صحیح البخاری 5376 · سنن ابی داؤد 3767", "ALL"], ["After eating", "کھانا کھانے کے بعد", "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ", "تمام تعریفیں اللہ کے لیے ہیں جس نے مجھے یہ کھانا کھلایا اور میری کسی طاقت اور قدرت کے بغیر مجھے یہ رزق عطا فرمایا۔", "سنن ابی داؤد 4023 · جامع الترمذی 3458", "ALL"], ["Entering the mosque", "مسجد میں داخل ہونے کی دعا", "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ", "اے اللہ! میرے لیے اپنی رحمت کے دروازے کھول دے۔", "صحیح مسلم 713", "ALL"], ["Leaving the mosque", "مسجد سے نکلنے کی دعا", "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ", "اے اللہ! میں تجھ سے تیرے فضل کا سوال کرتا ہوں۔", "صحیح مسلم 713", "ALL"], ["After wudu", "وضو کے بعد کی دعا", "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، وَأَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ", "میں گواہی دیتا ہوں کہ اللہ کے سوا کوئی معبود نہیں، وہ اکیلا ہے، اس کا کوئی شریک نہیں، اور بے شک محمد ﷺ اس کے بندے اور رسول ہیں۔", "صحیح مسلم 234", "ALL"], ["For parents", "والدین کے لیے دعا", "رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا", "اے میرے رب! ان دونوں (والدین) پر رحم فرما جس طرح انہوں نے بچپن میں میری پرورش کی۔", "سورۃ الاسراء 17:24", "ALL"], ["Good of both worlds", "دنیا و آخرت کی بھلائی", "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ", "اے ہمارے رب! ہمیں دنیا میں بھی بھلائی عطا فرما اور آخرت میں بھی بھلائی عطا فرما، اور ہمیں آگ کے عذاب سے بچا۔", "سورۃ البقرہ 2:201", "ALL"], ["Travelling", "سفر کی دعا", "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ۔ اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى۔ اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا، وَاطْوِ عَنَّا بُعْدَهُ۔ اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ۔ اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ", "پاک ہے وہ ذات جس نے اس (سواری) کو ہمارے تابع کر دیا، حالانکہ ہم اسے قابو میں لانے والے نہ تھے، اور بے شک ہم اپنے رب کی طرف لوٹنے والے ہیں۔ اے اللہ! ہم اپنے اس سفر میں تجھ سے نیکی اور تقویٰ کا، اور ایسے عمل کا سوال کرتے ہیں جس سے تو راضی ہو۔ اے اللہ! ہمارا یہ سفر ہم پر آسان فرما اور اس کی دوری ہمارے لیے سمیٹ دے۔ اے اللہ! تو ہی سفر میں ساتھی ہے اور گھر والوں کا نگہبان ہے۔ اے اللہ! میں سفر کی مشقت، برے منظر اور مال و اہل میں بری واپسی سے تیری پناہ مانگتا ہوں۔", "سورۃ الزخرف 43:13-14 · صحیح مسلم 1342", "ALL"], ["Salawat", "درود شریف", "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ", "اے اللہ! محمد ﷺ اور آلِ محمد علیہم السلام پر درود بھیج۔", "سورۃ الاحزاب 33:56 · الکافی، کتاب الدعاء", "JAFARI"], ["Dua al-Faraj — for Imam Mahdi (aj)", "دعائے فرج — امام مہدی علیہ السلام کے لیے", "اللَّهُمَّ كُنْ لِوَلِيِّكَ الْحُجَّةِ بْنِ الْحَسَنِ، صَلَوَاتُكَ عَلَيْهِ وَعَلَى آبَائِهِ، فِي هَذِهِ السَّاعَةِ وَفِي كُلِّ سَاعَةٍ، وَلِيًّا وَحَافِظًا، وَقَائِدًا وَنَاصِرًا، وَدَلِيلًا وَعَيْنًا، حَتَّى تُسْكِنَهُ أَرْضَكَ طَوْعًا، وَتُمَتِّعَهُ فِيهَا طَوِيلًا", "اے اللہ! اپنے ولی، حجت بن حسن علیہ السلام کے لیے — تیری رحمتیں ہوں ان پر اور ان کے آباء پر — اس گھڑی اور ہر گھڑی میں سرپرست، محافظ، رہنما، مددگار، دلیل اور نگہبان بن جا، یہاں تک کہ تو انہیں اپنی زمین میں اطاعت کے ساتھ آباد کرے اور انہیں اس میں طویل عرصے تک فائدہ پہنچائے۔", "الکافی · مفاتیح الجنان", "JAFARI"], ["After azan", "اذان کے بعد کی دعا", "اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ، وَالصَّلَاةِ الْقَائِمَةِ، آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ، وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ", "اے اللہ! اس کامل پکار اور قائم ہونے والی نماز کے رب! محمد ﷺ کو وسیلہ اور بزرگی عطا فرما، اور انہیں اس مقامِ محمود پر پہنچا جس کا تو نے ان سے وعدہ فرمایا ہے۔", "صحیح البخاری 614", "SUNNI"], ["Sayyidul Istighfar — best seeking of forgiveness", "سید الاستغفار", "اللَّهُمَّ أَنْتَ رَبِّي، لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ", "اے اللہ! تو میرا رب ہے، تیرے سوا کوئی معبود نہیں۔ تو نے مجھے پیدا کیا اور میں تیرا بندہ ہوں، اور میں اپنی طاقت بھر تیرے عہد اور وعدے پر قائم ہوں۔ میں اپنے کیے ہوئے برے کاموں کے شر سے تیری پناہ مانگتا ہوں۔ مجھ پر تیری نعمتوں کا اقرار کرتا ہوں اور اپنے گناہ کا بھی اقرار کرتا ہوں، پس مجھے بخش دے، کیونکہ تیرے سوا کوئی گناہ نہیں بخشتا۔", "صحیح البخاری 6306", "SUNNI"]];
 const FIQAH = {
   JAFARI:{label:"Jafari",ur:"جعفری",fajr:16,maghrib:4,isha:14,asr:1,bg:"assets/bg_jafari.jpg.b64",azan:"assets/azan_jafari.m4a.b64",
     desc:"Jafari azan — «أشهد أن علياً ولي الله» · «حي على خير العمل» (Master Hussein Sobhdel)"},
@@ -364,6 +412,9 @@ function render(){
   }
   $("timetable").innerHTML=rows;
   $("mapsLink").href="https://www.google.com/maps/search/mosque/@"+place.lat+","+place.lon+",14z";
+  renderJummahRamadan(now,t,hij);
+  renderQibla();
+  renderDuas();
   // Settings state
   document.querySelectorAll("#fiqahSeg button").forEach(b=>b.classList.toggle("on",b.dataset.f===fiqah));
   $("adjVal").textContent=adjust;
@@ -478,6 +529,152 @@ $("useLocation").addEventListener("click",()=>useLocation(true));
     if(value!==null)$("users").textContent="👥 "+value+" people are using this app.";
   }catch(e){}
 })();
+
+// ---------- v1.15: Share ----------
+$("shareApp").addEventListener("click",async()=>{
+  const text="🕌 Namaz Times — exact namaz times for your location, azan, Qibla compass, tasbeeh, daily duas and Islamic calendar (Jafari · Hanafi · Shafi / Ahle Hadees).\n\nhttps://naseemabbasjanjua5-png.github.io/namaz-times/\n\nDedicated in loving memory of Late Ali Akbar — for his Esal-e-Sawab. 🤲\nمرحوم علی اکبر کے ایصالِ ثواب کے لیے — براہ کرم آگے بھی شیئر کریں۔";
+  if(navigator.share){ try{await navigator.share({title:"Namaz Times",text});}catch(e){} }
+  else{
+    try{ await navigator.clipboard.writeText(text); $("shareApp").textContent="✓ Link copied — paste karke share karein"; }
+    catch(e){ prompt("Copy this link:", "https://naseemabbasjanjua5-png.github.io/namaz-times/"); }
+    setTimeout(()=>$("shareApp").textContent="📤 Share app — Esal-e-Sawab",3000);
+  }
+});
+
+// ---------- v1.15: Jummah + Ramadan ----------
+function daysUntilRamadan(hij){
+  if(hij.month===9)return 0;
+  const today=hijriToJdn(hij.year,hij.month,hij.day);
+  return hijriToJdn(hij.month<9?hij.year:hij.year+1,9,1)-today;
+}
+function renderJummahRamadan(now,t,hij){
+  const friday=now.getDay()===5;
+  $("jummahCard").classList.toggle("hidden",!friday);
+  if(friday)$("jummahText").innerHTML="Aaj Jummah hai — Surah Al-Kahf ki tilawat aur durood shareef ki kasrat karein.<br>سورة الكهف کی تلاوت اور درود شریف کی کثرت کریں۔"+(fiqah==="JAFARI"?"<br>جمعہ کے دن ظہر / نمازِ جمعہ کا اہتمام کریں۔":"");
+  if(hij.month!==9){
+    $("ramadanHead").textContent="🌙 Ramadan in ~"+daysUntilRamadan(hij)+" days";
+    $("ramadanBody").textContent="رمضان قریب ہے — Sehri/Iftar card Ramadan mein khud aa jayega۔";
+    return;
+  }
+  $("ramadanHead").textContent="🌙 Ramadan Mubarak — رمضان مبارک";
+  const nowMin=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
+  let sehri,iftar,label,target;
+  const at=(dayOff,min)=>{const d=new Date(now);d.setDate(d.getDate()+dayOff);d.setHours(0,min,0,0);return d;};
+  if(nowMin<t[0]){sehri="Sehri ends (Fajr) — سحری ختم: "+fmt12(t[0]);iftar="Iftar (Maghrib) — افطار: "+fmt12(t[4]);label="Sehri ends in ";target=at(0,t[0]);}
+  else if(nowMin<t[4]){sehri="Sehri ended (Fajr) — سحری ختم ہوئی: "+fmt12(t[0]);iftar="Iftar (Maghrib) — افطار: "+fmt12(t[4]);label="Iftar in ";target=at(0,t[4]);}
+  else{
+    const tm=new Date(now);tm.setDate(tm.getDate()+1);
+    const tt=timesMinutes(tm.getFullYear(),tm.getMonth()+1,tm.getDate(),place.lat,place.lon,tzHours(),fiqah);
+    sehri="Tomorrow Sehri ends (Fajr) — کل سحری ختم: "+fmt12(tt[0]);iftar="Iftar was (Maghrib) — افطار ہوا: "+fmt12(t[4]);label="Sehri ends in ";target=at(1,tt[0]);
+  }
+  const diff=Math.max(0,Math.floor((target-now)/1000));
+  $("ramadanBody").innerHTML="<b>"+sehri+"</b><br><b>"+iftar+"</b><br>"+label+Math.floor(diff/3600)+":"+String(Math.floor(diff/60)%60).padStart(2,"0")+":"+String(diff%60).padStart(2,"0")+"<br><span class='small'>Sehri end shown as Fajr time; please stop eating a few minutes before (imsak ehtiyat).</span>";
+}
+
+// ---------- v1.15: Qibla ----------
+let qiblaHeading=null;
+function qiblaBearing(lat,lon){
+  const p=Math.PI/180,lat1=lat*p,lat2=21.4225*p,dl=(39.8262-lon)*p;
+  const y=Math.sin(dl)*Math.cos(lat2),x=Math.cos(lat1)*Math.sin(lat2)-Math.sin(lat1)*Math.cos(lat2)*Math.cos(dl);
+  return (Math.atan2(y,x)/p+360)%360;
+}
+function qiblaDistanceKm(lat,lon){
+  const p=Math.PI/180;
+  const a=Math.sin((21.4225-lat)*p/2)**2+Math.cos(lat*p)*Math.cos(21.4225*p)*Math.sin((39.8262-lon)*p/2)**2;
+  return 2*6371*Math.asin(Math.sqrt(a));
+}
+function renderQibla(){
+  const bearing=qiblaBearing(place.lat,place.lon);
+  const pts=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
+  $("qiblaText").textContent="Qibla: "+Math.round(bearing)+"° ("+pts[Math.round(bearing/22.5)%16]+") from north · Kaaba "+Math.round(qiblaDistanceKm(place.lat,place.lon)).toLocaleString()+" km · "+place.city+(qiblaHeading===null?" (live compass off — bearing shown)":"");
+  const c=$("qiblaDial"),ctx=c.getContext("2d"),cx=130,cy=130,r=112,heading=qiblaHeading||0;
+  ctx.clearRect(0,0,260,260);
+  ctx.strokeStyle="rgba(232,184,75,.8)";ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.stroke();
+  ctx.fillStyle="#f5f0e1";ctx.font="bold 17px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  ["N","E","S","W"].forEach((L,i)=>{
+    const a=(i*90-heading-90)*Math.PI/180;
+    ctx.fillStyle=i===0?"#ff6e5a":"#f5f0e1";
+    ctx.fillText(L,cx+Math.cos(a)*(r-18),cy+Math.sin(a)*(r-18));
+  });
+  const qa=(bearing-heading-90)*Math.PI/180,qx=cx+Math.cos(qa)*(r-44),qy=cy+Math.sin(qa)*(r-44);
+  ctx.strokeStyle="#e8b84b";ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(qx,qy);ctx.stroke();
+  ctx.fillStyle="#141416";ctx.fillRect(qx-13,qy-13,26,26);
+  ctx.fillStyle="#e8b84b";ctx.fillRect(qx-13,qy-6,26,4);
+  ctx.strokeStyle="#e8b84b";ctx.lineWidth=1.5;ctx.strokeRect(qx-13,qy-13,26,26);
+  ctx.fillStyle="#e8b84b";ctx.beginPath();ctx.arc(cx,cy,5,0,7);ctx.fill();
+  ctx.beginPath();ctx.moveTo(cx,cy-r-2);ctx.lineTo(cx-9,cy-r-14);ctx.lineTo(cx+9,cy-r-14);ctx.closePath();ctx.fill();
+}
+$("qiblaEnable").addEventListener("click",async()=>{
+  const start=()=>{
+    window.addEventListener("deviceorientationabsolute",onOrient,true);
+    window.addEventListener("deviceorientation",onOrient,true);
+    $("qiblaEnable").textContent="🧭 Live compass ON";
+  };
+  function onOrient(e){
+    let h=null;
+    if(typeof e.webkitCompassHeading==="number")h=e.webkitCompassHeading;
+    else if(e.absolute&&typeof e.alpha==="number")h=360-e.alpha;
+    else if(typeof e.alpha==="number")h=360-e.alpha;
+    if(h!==null){qiblaHeading=((h%360)+360)%360;renderQibla();}
+  }
+  if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){
+    try{ if(await DeviceOrientationEvent.requestPermission()==="granted")start();
+         else $("qiblaEnable").textContent="Compass permission denied — bearing shown above"; }
+    catch(e){ $("qiblaEnable").textContent="Compass not available — bearing shown above"; }
+  }else if("DeviceOrientationEvent" in window){ start(); }
+  else $("qiblaEnable").textContent="Compass not available — bearing shown above";
+});
+
+// ---------- v1.15: Tasbeeh ----------
+let tasbeeh={count:store.get("tasbeeh_count",0),target:store.get("tasbeeh_target",33),dhikr:store.get("tasbeeh_dhikr","سُبْحَانَ اللَّهِ")};
+function tasbeehSave(){store.set("tasbeeh_count",tasbeeh.count);store.set("tasbeeh_target",tasbeeh.target);store.set("tasbeeh_dhikr",tasbeeh.dhikr);}
+function tasbeehRender(){
+  $("tasbeehDhikr").textContent=tasbeeh.dhikr;
+  $("tasbeehCount").textContent=tasbeeh.count;
+  $("tasbeehTarget").textContent="Target: "+tasbeeh.target+(tasbeeh.count>=tasbeeh.target?"  ✓ mukammal — اللہ قبول فرمائے":"  ·  baqi "+(tasbeeh.target-tasbeeh.count));
+}
+$("tasbeehTap").addEventListener("click",()=>{
+  tasbeeh.count++;tasbeehSave();tasbeehRender();
+  if(navigator.vibrate)navigator.vibrate(tasbeeh.count===tasbeeh.target?350:25);
+});
+[["سُبْحَانَ اللَّهِ",33],["الْحَمْدُ لِلَّهِ",33],["اللَّهُ أَكْبَرُ",34]].forEach(([d,t])=>{
+  const b=document.createElement("button");b.textContent=d+" ×"+t;
+  b.addEventListener("click",()=>{tasbeeh={count:0,target:t,dhikr:d};tasbeehSave();tasbeehRender();});
+  $("tasbeehPresets").appendChild(b);
+});
+[33,99,100].forEach(t=>{
+  const b=document.createElement("button");b.textContent="Target "+t;
+  b.addEventListener("click",()=>{tasbeeh.target=t;tasbeehSave();tasbeehRender();});
+  $("tasbeehTargets").appendChild(b);
+});
+const resetBtn=document.createElement("button");resetBtn.textContent="↺ Reset";
+resetBtn.addEventListener("click",()=>{tasbeeh.count=0;tasbeehSave();tasbeehRender();});
+$("tasbeehTargets").appendChild(resetBtn);
+$("tasbeehSetCustom").addEventListener("click",()=>{
+  const v=$("tasbeehCustom").value.trim();if(!v)return;
+  tasbeeh.dhikr=v;tasbeeh.count=0;$("tasbeehCustom").value="";tasbeehSave();tasbeehRender();
+});
+tasbeehRender();
+
+// ---------- v1.15: Daily duas ----------
+let duaFiqahBuilt=null;
+function renderDuas(){
+  if(duaFiqahBuilt===fiqah)return;
+  duaFiqahBuilt=fiqah;
+  $("duaSub").textContent="روزانہ کی دعائیں — "+FIQAH[fiqah].ur;
+  const wanted=fiqah==="JAFARI"?"JAFARI":"SUNNI";
+  $("duaList").innerHTML=DUAS.filter(d=>d[5]==="ALL"||d[5]===wanted).map(d=>
+    '<button class="dua-head">▸ '+esc(d[0])+' · '+esc(d[1])+'</button>'+
+    '<div class="dua-body hidden"><div class="arabic">'+esc(d[2])+'</div>'+
+    '<div class="urdu">'+esc(d[3])+'</div><div class="ref urdu">— '+esc(d[4])+'</div></div>').join("");
+  document.querySelectorAll(".dua-head").forEach(h=>h.addEventListener("click",()=>{
+    const body=h.nextElementSibling,show=body.classList.contains("hidden");
+    body.classList.toggle("hidden",!show);
+    h.textContent=(show?"▾ ":"▸ ")+h.textContent.slice(2);
+  }));
+}
 
 // ---------- Init ----------
 setBackground();
