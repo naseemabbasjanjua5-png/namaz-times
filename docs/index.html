@@ -21,8 +21,23 @@ h1{margin:0;font-size:42px;letter-spacing:.5px;text-align:center}
 .city{font-size:26px;font-weight:700;margin-top:4px;text-align:center}
 .gdate{text-align:center;margin-top:10px;font-size:17px}
 .hdate{text-align:center;color:#e8b84b;font-size:27px;font-weight:700;margin-top:2px;line-height:1.5}
-.card{background:rgba(8,52,44,.88);border:1px solid rgba(232,184,75,.45);border-radius:22px;padding:18px;margin-top:16px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.card{background:rgba(6,44,36,.88);border:1px solid rgba(232,184,75,.45);border-radius:22px;padding:18px;margin-top:16px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+/* Card colour follows the fiqah theme, same palettes as the Android app */
+body[data-fiqah="HANAFI"] .card{background:rgba(7,46,38,.88)}
+body[data-fiqah="SHAFI"] .card{background:rgba(16,22,34,.88)}
+body[data-fiqah="SHAFI"] dialog{background:#101622}
 .card.mourning{background:rgba(24,24,24,.92)}
+.dedication{text-align:center;padding:28px 20px}
+.dedication .moon{color:#e8b84b;font-size:30px;line-height:1}
+.dedication .ded-title{font-size:34px;font-weight:800;letter-spacing:1px;margin-top:8px;color:#fff}
+.dedication .ded-gift{color:#e8b84b;font-weight:700;letter-spacing:2px;font-size:13px;margin-top:6px}
+.dedication .ded-line{height:1px;background:rgba(232,184,75,.75);margin:20px 6px}
+.dedication .ded-of{font-size:19px;font-weight:700}
+.dedication .ded-name{color:#e8b84b;font-size:32px;font-weight:800;margin-top:8px}
+.dedication .ded-esal{opacity:.92;margin-top:8px;font-size:16px}
+.dedication .ded-dua-title{color:#e8b84b;font-size:26px;font-weight:700;direction:rtl;line-height:1.8}
+.dedication .ded-dua{direction:rtl;font-size:25px;line-height:2.1;margin-top:6px}
+.dedication .ded-ameen{color:#e8b84b;font-weight:700;direction:rtl;font-size:20px;line-height:1.9;margin-top:10px}
 .card h2{margin:0 0 10px;font-size:20px}
 .center{text-align:center}
 .special-head{color:#e8b84b;font-size:23px;font-weight:800;text-align:center}
@@ -63,7 +78,7 @@ footer{text-align:center;margin-top:22px}
 .hidden{display:none}
 </style>
 </head>
-<body>
+<body data-fiqah="JAFARI">
 <div id="bg"></div><div id="scrim"></div>
 <div class="wrap">
 <header>
@@ -125,6 +140,20 @@ footer{text-align:center;margin-top:22px}
   <div class="divider"></div>
   <table><thead><tr><th>Date</th><th>Fajr</th><th>Zuhr</th><th>Asr</th><th>Maghrib</th><th>Isha</th></tr></thead>
   <tbody id="timetable"></tbody></table>
+</section>
+
+<section class="card dedication">
+  <div class="moon">☾</div>
+  <div class="ded-title">AZAN TIME</div>
+  <div class="ded-gift">A GIFT OF ETERNAL PRAYERS</div>
+  <div class="ded-line"></div>
+  <div class="ded-of">Dedicated in Loving Memory of</div>
+  <div class="ded-name">Late Ali Akbar</div>
+  <div class="ded-esal">For His Esal-e-Sawab</div>
+  <div class="ded-line"></div>
+  <div class="ded-dua-title">الدُّعَاء</div>
+  <div class="ded-dua">اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عَنْهُ، وَأَدْخِلْهُ الْجَنَّةَ</div>
+  <div class="ded-ameen">آمین یا رب العالمین</div>
 </section>
 
 <footer class="small">
@@ -273,6 +302,7 @@ async function setBackground(){
 
 // ---------- Render ----------
 function render(){
+  document.body.dataset.fiqah=fiqah; // card colours follow fiqah theme
   const now=new Date(), y=now.getFullYear(), m=now.getMonth()+1, d=now.getDate();
   const t=timesMinutes(y,m,d,place.lat,place.lon,tzHours(),fiqah);
   $("city").textContent="📍 "+place.city+(place.fallback?" (default)":"");
