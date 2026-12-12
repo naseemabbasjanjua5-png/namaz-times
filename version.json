@@ -1,8 +1,8 @@
 {
-  "versionCode": 10,
-  "versionName": "1.9",
+  "versionCode": 11,
+  "versionName": "1.10",
   "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "Cleaner main screen: centered title, location pin by your city, Urdu Hijri date, special day above Next namaz, credits moved to Settings.",
+  "notes": "Settings now shows how many people are using this app (anonymous counter, no personal data).",
   "released": "2026-12-12",
-  "sha256": "05a64ae80812d37c948250f52c672e1120676df94205fb14e9fb2043709f189b"
+  "sha256": "91cc4070614dc47afe5760b1b8cc154b4aa90b8392c616e750c7dc5e6099a6df"
 }

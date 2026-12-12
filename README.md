@@ -1,7 +1,8 @@
 # Namaz Times — Android app
 
 Exact namaz (prayer) times for wherever you are, with reminders
-10 minutes before each prayer. Free, no ads, no account, no tracking.
+10 minutes before each prayer. Free, no ads, no account. Anonymous install counter only —
+no personal data.
 
 ## Features
 - **Location first** — prayer times calculated on your phone from your
@@ -39,6 +40,9 @@ Exact namaz (prayer) times for wherever you are, with reminders
   mosque, 30-day timetable.
 - **Internet updates** — the app checks this repository for new
   versions and notifies you when an update is available.
+- **Anonymous install counter** (v1.10) — each device counts itself
+  once so we know how many people use the app; Settings shows the
+  total. No identifiers, no location, no personal data.
 
 ## Install
 1. Download `Namaz-Times.apk.b64` from this repository and decode it
