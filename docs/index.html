@@ -29,21 +29,29 @@ body[data-fiqah="HANAFI"] .card{background:rgba(7,46,38,.88)}
 body[data-fiqah="SHAFI"] .card{background:rgba(16,22,34,.88)}
 body[data-fiqah="SHAFI"] dialog{background:#101622}
 .card.mourning{background:rgba(24,24,24,.92)}
-.dedication{text-align:center;padding:28px 20px;background:rgba(10,22,44,.94)!important;border-color:rgba(231,206,139,.65)}
-.dedication .moon,.dedication .ded-gift,.dedication .ded-name,.dedication .ded-dua-title,.dedication .ded-ameen{color:#e7ce8b!important}
-.dedication .ded-esal{color:#c7ceda}
-.dedication .ded-line{background:rgba(231,206,139,.7)}
-.ded-photo{display:block;width:min(210px,58%);aspect-ratio:3/4;height:auto;object-fit:cover;margin:16px auto 4px;border-radius:50%;border:2px solid #e7ce8b}
-.dedication .moon{color:#e8b84b;font-size:30px;line-height:1}
-.dedication .ded-title{font-size:34px;font-weight:800;letter-spacing:1px;margin-top:8px;color:#fff}
-.dedication .ded-gift{color:#e8b84b;font-weight:700;letter-spacing:2px;font-size:13px;margin-top:6px}
-.dedication .ded-line{height:1px;background:rgba(232,184,75,.75);margin:20px 6px}
-.dedication .ded-of{font-size:19px;font-weight:700}
-.dedication .ded-name{color:#e8b84b;font-size:32px;font-weight:800;margin-top:8px}
-.dedication .ded-esal{opacity:.92;margin-top:8px;font-size:16px}
-.dedication .ded-dua-title{color:#e8b84b;font-size:26px;font-weight:700;direction:rtl;line-height:1.8}
-.dedication .ded-dua{direction:rtl;font-size:25px;line-height:2.1;margin-top:6px}
-.dedication .ded-ameen{color:#e8b84b;font-weight:700;direction:rtl;font-size:20px;line-height:1.9;margin-top:10px}
+/* v1.20: dedication much more compact, theme aligned per fiqah
+   (card background already follows fiqah: Jafari deep emerald,
+   Hanafi emerald, Shafi midnight navy; gold vs champagne accent) */
+.dedication{width:70%;margin-left:auto;margin-right:auto;text-align:center;padding:13px 11px;border-color:rgba(240,205,105,.55)}
+.dedication .moon,.dedication .ded-gift,.dedication .ded-name,.dedication .ded-dua-title,.dedication .ded-ameen{color:#f0cd69}
+.dedication .ded-esal,.dedication .ded-beloved{color:#c7ceda}
+.dedication .ded-line{background:rgba(240,205,105,.7)}
+body[data-fiqah="SHAFI"] .dedication{border-color:rgba(231,206,139,.65)}
+body[data-fiqah="SHAFI"] .dedication .moon,body[data-fiqah="SHAFI"] .dedication .ded-gift,body[data-fiqah="SHAFI"] .dedication .ded-name,body[data-fiqah="SHAFI"] .dedication .ded-dua-title,body[data-fiqah="SHAFI"] .dedication .ded-ameen{color:#e7ce8b}
+body[data-fiqah="SHAFI"] .dedication .ded-line{background:rgba(231,206,139,.7)}
+.ded-photo{display:block;width:min(108px,44%);aspect-ratio:3/4;height:auto;object-fit:cover;margin:8px auto 1px;border-radius:50%;border:2px solid #f0cd69}
+body[data-fiqah="SHAFI"] .ded-photo{border-color:#e7ce8b}
+.dedication .moon{font-size:17px;line-height:1}
+.dedication .ded-title{font-size:20px;font-weight:800;letter-spacing:1px;margin-top:5px;color:#fff}
+.dedication .ded-gift{font-weight:700;letter-spacing:2px;font-size:9.5px;margin-top:4px}
+.dedication .ded-line{height:1px;margin:10px 3px}
+.dedication .ded-of{font-size:13.5px;font-weight:700}
+.dedication .ded-name{font-size:20px;font-weight:800;margin-top:6px}
+.dedication .ded-beloved{font-style:italic;font-size:12.5px;margin-top:3px}
+.dedication .ded-esal{opacity:.92;margin-top:3px;font-size:12px}
+.dedication .ded-dua-title{font-size:17px;font-weight:700;direction:rtl;line-height:1.7}
+.dedication .ded-dua{direction:rtl;font-size:16.5px;line-height:1.95;margin-top:4px}
+.dedication .ded-ameen{font-weight:700;direction:rtl;font-size:14px;line-height:1.8;margin-top:7px}
 .card h2{margin:0 0 10px;font-size:20px}
 .center{text-align:center}
 .special-head{color:#e8b84b;font-size:23px;font-weight:800;text-align:center}
@@ -239,8 +247,9 @@ input.custom{flex:1;padding:12px;border-radius:12px;border:1px solid rgba(232,18
   <div class="ded-gift">A GIFT OF ETERNAL PRAYERS</div>
   <div class="ded-line"></div>
   <div class="ded-of">Dedicated in Loving Memory of</div>
-  <img class="ded-photo" id="dedPhoto" alt="Late Ali Akbar">
-  <div class="ded-name">Late Ali Akbar</div>
+  <img class="ded-photo" id="dedPhoto" alt="Ali Akbar">
+  <div class="ded-name">Ali Akbar</div>
+  <div class="ded-beloved">Beloved Late Father</div>
   <div class="ded-esal">For His Esal-e-Sawab</div>
   <div class="ded-line"></div>
   <div class="ded-dua-title">الدُّعَاء</div>
