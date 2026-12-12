@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Namaz Times">
+<title>Namaz Times — Prayer Times, Azan, Islamic Calendar</title>
+<meta name="description" content="Free Namaz Times web app for iPhone and browser: exact prayer times by location and fiqah (Jafari, Hanafi, Shafi), azan, Hijri date, special days and Farman-e-Namaz.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#f5f0e1;background:#07231f;min-height:100vh}
+#bg{position:fixed;inset:0;background-size:cover;background-position:center;z-index:-2;transition:opacity .4s}
+#scrim{position:fixed;inset:0;background:linear-gradient(180deg,rgba(4,26,22,.72),rgba(4,26,22,.88) 55%,rgba(3,20,17,.96));z-index:-1}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+header{position:relative;text-align:center;padding-top:6px}
+h1{margin:0;font-size:42px;letter-spacing:.5px;text-align:center}
+.gear{position:absolute;right:0;top:2px;width:38px;height:38px;border-radius:50%;border:0;background:#e8b84b;color:#24300f;font-size:18px;cursor:pointer}
+.city{font-size:26px;font-weight:700;margin-top:4px;text-align:center}
+.gdate{text-align:center;margin-top:10px;font-size:17px}
+.hdate{text-align:center;color:#e8b84b;font-size:27px;font-weight:700;margin-top:2px;line-height:1.5}
+.card{background:rgba(8,52,44,.88);border:1px solid rgba(232,184,75,.45);border-radius:22px;padding:18px;margin-top:16px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.card.mourning{background:rgba(24,24,24,.92)}
+.card h2{margin:0 0 10px;font-size:20px}
+.center{text-align:center}
+.special-head{color:#e8b84b;font-size:23px;font-weight:800;text-align:center}
+.special-ur{font-size:26px;text-align:center;line-height:1.9;direction:rtl}
+.special-sub{text-align:center;opacity:.9}
+.next{color:#e8b84b;font-size:30px;font-weight:800;text-align:center;line-height:1.35}
+.count{text-align:center;font-size:19px;margin-top:4px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.08);font-size:19px}
+.row:last-child{border-bottom:0}
+.row.today{color:#e8b84b;font-weight:800}
+.ur{direction:rtl;font-size:20px}
+button.btn{display:block;width:100%;padding:15px;margin-top:12px;border:0;border-radius:16px;background:#e8b84b;color:#24300f;font-size:17px;font-weight:800;cursor:pointer}
+button.btn.secondary{background:rgba(255,255,255,.12);color:#f5f0e1;border:1px solid rgba(232,184,75,.5)}
+.arabic{direction:rtl;text-align:right;font-size:24px;line-height:2}
+.urdu{direction:rtl;text-align:right;font-size:20px;line-height:2}
+.ref{color:#e8b84b;font-weight:700}
+.divider{height:1px;background:rgba(232,184,75,.5);margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 3px;text-align:center;border-bottom:1px solid rgba(255,255,255,.08);white-space:nowrap}
+th{color:#e8b84b}
+th:first-child,td:first-child{text-align:left}
+tr.today td{color:#e8b84b;font-weight:800}
+.up-item{padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.up-item:last-child{border-bottom:0}
+.up-ur{direction:rtl;text-align:right;font-size:21px;line-height:1.8}
+.up-meta{color:#e8b84b;font-weight:700}
+.small{font-size:13.5px;opacity:.85;line-height:1.55}
+a{color:#e8b84b}
+.mosque{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);text-decoration:none;color:#f5f0e1}
+dialog{border:1px solid rgba(232,184,75,.6);border-radius:22px;background:#0a3a31;color:#f5f0e1;max-width:92vw;width:480px;padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.seg{display:flex;gap:8px;margin:10px 0}
+.seg button{flex:1;padding:12px 4px;border-radius:12px;border:1px solid rgba(232,184,75,.6);background:transparent;color:#f5f0e1;font-weight:700;cursor:pointer}
+.seg button.on{background:#e8b84b;color:#24300f}
+.adj{display:flex;align-items:center;gap:12px}
+.adj button{width:52px;height:44px;border-radius:12px;border:0;background:#e8b84b;font-size:20px;font-weight:800;cursor:pointer}
+footer{text-align:center;margin-top:22px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div id="bg"></div><div id="scrim"></div>
+<div class="wrap">
+<header>
+  <h1>Namaz Times</h1>
+  <button class="gear" id="gear" aria-label="Settings">⚙</button>
+  <div class="city" id="city">📍 Hafizabad</div>
+  <div class="gdate" id="gdate"></div>
+  <div class="hdate" id="hdate"></div>
+</header>
+
+<section class="card" id="specialCard">
+  <div class="special-head" id="specialHead"></div>
+  <div class="special-ur" id="specialUr"></div>
+  <div class="special-sub" id="specialSub"></div>
+</section>
+
+<section class="card">
+  <div class="next" id="nextPrayer"></div>
+  <div class="count" id="countdown"></div>
+  <button class="btn" id="playAzan">▶ Play azan</button>
+  <button class="btn secondary hidden" id="stopAzan">⏹ Stop azan</button>
+  <div class="small center" id="azanDesc" style="margin-top:8px"></div>
+</section>
+
+<section class="card">
+  <h2>Today's namaz times</h2>
+  <div id="todayTimes"></div>
+  <div class="small" id="sunrise"></div>
+</section>
+
+<section class="card">
+  <h2 class="center" style="font-size:26px">🌙 فرمانِ نماز</h2>
+  <div class="center urdu" id="farmanSub" style="text-align:center"></div>
+  <div class="ref">📖 Quranic Verse</div>
+  <div class="arabic" id="verseAr"></div>
+  <div class="urdu" id="verseUr"></div>
+  <div class="ref urdu" id="verseRef"></div>
+  <div class="divider"></div>
+  <div class="ref urdu" id="farmanSpeaker"></div>
+  <div class="urdu" id="farmanUr"></div>
+  <div class="ref urdu" id="farmanSrc"></div>
+</section>
+
+<section class="card">
+  <h2>Upcoming special days</h2>
+  <div id="upcoming"></div>
+</section>
+
+<section class="card">
+  <h2>Nearest mosque</h2>
+  <button class="btn" id="findMosque">🕌 Find nearest mosque</button>
+  <div id="mosqueStatus" class="small" style="margin-top:8px"></div>
+  <div id="mosqueList"></div>
+  <a class="btn secondary" id="mapsLink" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Open mosque search in Maps</a>
+</section>
+
+<section class="card">
+  <h2 class="center" style="color:#e8b84b">Next 30 days timetable</h2>
+  <div class="divider"></div>
+  <table><thead><tr><th>Date</th><th>Fajr</th><th>Zuhr</th><th>Asr</th><th>Maghrib</th><th>Isha</th></tr></thead>
+  <tbody id="timetable"></tbody></table>
+</section>
+
+<footer class="small">
+  Free web version for iPhone &amp; browser. On iPhone tap Share → <b>Add to Home Screen</b> to use it like an app.<br>
+  Note: iOS does not allow full azan to play automatically in the background — tap ▶ Play azan to listen. Times, calendar and farman work fully.<br>
+  <span id="users"></span>
+</footer>
+</div>
+
+<dialog id="settings">
+  <h2 style="margin-top:0">⚙ Settings</h2>
+  <div><b>Fiqah</b></div>
+  <div class="seg" id="fiqahSeg">
+    <button data-f="JAFARI">Jafari</button>
+    <button data-f="HANAFI">Hanafi</button>
+    <button data-f="SHAFI">Shafi / Ahle Hadees</button>
+  </div>
+  <div style="margin-top:16px"><b>Islamic date adjustment</b> <span class="small">(for local moon sighting)</span></div>
+  <div class="adj" style="margin-top:8px">
+    <button id="adjMinus">−</button><b id="adjVal" style="font-size:20px;min-width:28px;text-align:center">0</b><button id="adjPlus">+</button>
+  </div>
+  <button class="btn secondary" id="useLocation">📍 Use my location</button>
+  <div class="small" id="locStatus" style="margin-top:8px"></div>
+  <div class="divider"></div>
+  <div class="small">
+    Times calculated in your browser from your location. Mosque list: OpenStreetMap (may be incomplete in some areas).
+    Background photos: Wikimedia Commons — Imam Reza shrine by khamenei.ir (CC BY 4.0); Kaaba &amp; Masjid an-Nabawi by Adli Wahid (CC BY-SA 4.0).
+    Azan recordings: Master Hussein Sobhdel (CC BY-SA 4.0), Sabah Fakhri (public domain), Aaqib Azeez via Atcovi (CC0),
+    Besim Azemi / Islamic Center Malmö (CC BY 3.0) — via Wikimedia Commons.
+    No ads, no account. Anonymous install counter only — no personal data.
+  </div>
+  <button class="btn" id="closeSettings">Done</button>
+</dialog>
+
+<script>
+"use strict";
+const DATA = {"special": {"HANAFI": [[1, 1, "Islamic New Year", "نیا اسلامی سال", "NEUTRAL"], [1, 10, "Youm-e-Ashura", "یومِ عاشورہ", "MOURNING"], [3, 12, "Eid Milad-un-Nabi ﷺ", "عید میلاد النبی ﷺ", "CELEBRATION"], [7, 27, "Shab-e-Miraj", "شبِ معراج", "CELEBRATION"], [8, 15, "Shab-e-Barat", "شبِ برات", "CELEBRATION"], [9, 1, "Start of Ramadan", "آغازِ رمضان", "CELEBRATION"], [9, 17, "Ghazwa-e-Badr", "غزوہ بدر", "NEUTRAL"], [9, 21, "Shahadat Hazrat Ali (RA)", "شہادت حضرت علیؓ", "MOURNING"], [9, 27, "Laylatul Qadr (commonly observed)", "لیلۃ القدر", "CELEBRATION"], [10, 1, "Eid al-Fitr", "عید الفطر", "CELEBRATION"], [12, 9, "Youm-e-Arafah", "یومِ عرفہ", "NEUTRAL"], [12, 10, "Eid al-Adha", "عید الاضحیٰ", "CELEBRATION"]], "SHAFI": [[1, 1, "Islamic New Year", "نیا اسلامی سال", "NEUTRAL"], [1, 10, "Youm-e-Ashura (fast)", "یومِ عاشورہ (روزہ)", "MOURNING"], [9, 1, "Start of Ramadan", "آغازِ رمضان", "CELEBRATION"], [9, 21, "Laylatul Qadr — odd nights of last Ashra", "لیلۃ القدر — آخری عشرے کی طاق راتیں", "CELEBRATION"], [9, 23, "Laylatul Qadr — odd nights of last Ashra", "لیلۃ القدر — آخری عشرے کی طاق راتیں", "CELEBRATION"], [9, 25, "Laylatul Qadr — odd nights of last Ashra", "لیلۃ القدر — آخری عشرے کی طاق راتیں", "CELEBRATION"], [9, 27, "Laylatul Qadr — odd nights of last Ashra", "لیلۃ القدر — آخری عشرے کی طاق راتیں", "CELEBRATION"], [9, 29, "Laylatul Qadr — odd nights of last Ashra", "لیلۃ القدر — آخری عشرے کی طاق راتیں", "CELEBRATION"], [10, 1, "Eid al-Fitr", "عید الفطر", "CELEBRATION"], [12, 9, "Youm-e-Arafah", "یومِ عرفہ", "NEUTRAL"], [12, 10, "Eid al-Adha", "عید الاضحیٰ", "CELEBRATION"]], "JAFARI": [[1, 9, "Tasua — Imam Husayn (as)", "تاسوعا — امام حسینؑ", "MOURNING"], [1, 10, "Ashura — Shahadat Imam Husayn (as), Hazrat Abbas, Ali Akbar, Ali Asghar & Qasim (as)", "عاشورہ — شہادت امام حسینؑ و شہدائے کربلا", "MOURNING"], [1, 25, "Shahadat Imam Zayn al-Abidin (as)", "شہادت امام زین العابدینؑ", "MOURNING"], [2, 2, "Shahadat Hazrat Zayd ibn Ali (as)", "شہادت حضرت زید بن علیؑ", "MOURNING"], [2, 7, "Wiladat Imam Musa al-Kazim (as)", "ولادت امام موسیٰ کاظمؑ", "CELEBRATION"], [2, 8, "Wafat Hazrat Salman al-Muhammadi (as)", "وفات حضرت سلمان محمدیؓ", "MOURNING"], [2, 13, "Shahadat Sayyida Sakina bint al-Husayn (sa)", "شہادت سیدہ سکینہ بنت الحسینؑ", "MOURNING"], [2, 17, "Shahadat Imam Ali ar-Reza (as)", "شہادت امام علی رضاؑ", "MOURNING"], [2, 20, "Arbaeen — Imam Husayn (as)", "اربعین — امام حسینؑ", "MOURNING"], [2, 23, "Wafat Sayyida Fatima bint Asad (sa)", "وفات سیدہ فاطمہ بنت اسدؑ", "MOURNING"], [2, 28, "Wafat Prophet Muhammad ﷺ & Shahadat Imam Hasan (as)", "وفات رسول اللہ ﷺ و شہادت امام حسنؑ", "MOURNING"], [3, 8, "Shahadat Imam Hasan al-Askari (as)", "شہادت امام حسن عسکریؑ", "MOURNING"], [3, 9, "Eid al-Zahra — Tajposhi Imam Mahdi (aj)", "عیدِ زہرا — تاج پوشی امام مہدیؑ", "CELEBRATION"], [3, 17, "Wiladat Prophet Muhammad ﷺ & Imam Ja'far as-Sadiq (as)", "ولادت رسول اللہ ﷺ و امام جعفر صادقؑ", "CELEBRATION"], [4, 10, "Wiladat Imam Hasan al-Askari (as)", "ولادت امام حسن عسکریؑ", "CELEBRATION"], [4, 10, "Wafat Hazrat Fatima Masumeh (sa)", "وفات حضرت فاطمہ معصومہؑ", "MOURNING"], [4, 20, "Wiladat Sayyida Sakina bint al-Husayn (sa)", "ولادت سیدہ سکینہ بنت الحسینؑ", "CELEBRATION"], [5, 5, "Wiladat Sayyida Zainab (sa)", "ولادت سیدہ زینبؑ", "CELEBRATION"], [5, 8, "Shahadat Hazrat Ja'far al-Tayyar (as)", "شہادت حضرت جعفر طیارؓ", "MOURNING"], [5, 13, "Shahadat Sayyida Fatima Zahra (sa) — first narration", "شہادت سیدہ فاطمہ زہراؑ", "MOURNING"], [6, 3, "Shahadat Sayyida Fatima Zahra (sa)", "شہادت سیدہ فاطمہ زہراؑ", "MOURNING"], [6, 13, "Wafat Sayyida Umm al-Banin (sa)", "وفات سیدہ ام البنینؑ", "MOURNING"], [6, 20, "Wiladat Sayyida Fatima Zahra (sa)", "ولادت سیدہ فاطمہ زہراؑ", "CELEBRATION"], [7, 1, "Wiladat Imam Muhammad al-Baqir (as)", "ولادت امام محمد باقرؑ", "CELEBRATION"], [7, 3, "Shahadat Imam Ali an-Naqi (as)", "شہادت امام علی نقیؑ", "MOURNING"], [7, 9, "Wiladat Hazrat Ali Asghar (as)", "ولادت حضرت علی اصغرؑ", "CELEBRATION"], [7, 10, "Wiladat Imam Muhammad at-Taqi (as)", "ولادت امام محمد تقیؑ", "CELEBRATION"], [7, 13, "Wiladat Imam Ali (as)", "ولادت امام علیؑ", "CELEBRATION"], [7, 15, "Shahadat Sayyida Zainab (sa)", "شہادت سیدہ زینبؑ", "MOURNING"], [7, 25, "Shahadat Imam Musa al-Kazim (as)", "شہادت امام موسیٰ کاظمؑ", "MOURNING"], [7, 27, "Mab'ath of Prophet Muhammad ﷺ", "مبعث رسول اللہ ﷺ", "CELEBRATION"], [8, 3, "Wiladat Imam Husayn (as)", "ولادت امام حسینؑ", "CELEBRATION"], [8, 4, "Wiladat Hazrat Abbas Alamdar (as)", "ولادت حضرت عباس علمدارؑ", "CELEBRATION"], [8, 5, "Wiladat Imam Zayn al-Abidin (as)", "ولادت امام زین العابدینؑ", "CELEBRATION"], [8, 7, "Wiladat Hazrat Qasim ibn Hasan (as)", "ولادت حضرت قاسم بن حسنؑ", "CELEBRATION"], [8, 11, "Wiladat Hazrat Ali Akbar (as)", "ولادت حضرت علی اکبرؑ", "CELEBRATION"], [8, 15, "Wiladat Imam Muhammad al-Mahdi (aj)", "ولادت امام محمد مہدیؑ", "CELEBRATION"], [9, 1, "Start of Ramadan", "آغازِ رمضان", "CELEBRATION"], [9, 7, "Wafat Hazrat Abu Talib (as)", "وفات حضرت ابو طالبؓ", "MOURNING"], [9, 10, "Wafat Sayyida Khadija al-Kubra (sa)", "وفات سیدہ خدیجہ الکبریٰؑ", "MOURNING"], [9, 15, "Wiladat Imam Hasan (as)", "ولادت امام حسنؑ", "CELEBRATION"], [9, 19, "Shab-e-Zarb — Imam Ali (as)", "شبِ ضربت — امام علیؑ", "MOURNING"], [9, 21, "Shahadat Imam Ali (as)", "شہادت امام علیؑ", "MOURNING"], [10, 1, "Eid al-Fitr", "عید الفطر", "CELEBRATION"], [10, 15, "Shahadat Hazrat Hamza (as)", "شہادت حضرت حمزہؓ", "MOURNING"], [10, 25, "Shahadat Imam Ja'far as-Sadiq (as)", "شہادت امام جعفر صادقؑ", "MOURNING"], [11, 1, "Wiladat Hazrat Fatima Masumeh (sa)", "ولادت حضرت فاطمہ معصومہؑ", "CELEBRATION"], [11, 11, "Wiladat Imam Ali ar-Reza (as)", "ولادت امام علی رضاؑ", "CELEBRATION"], [11, 29, "Shahadat Imam Muhammad at-Taqi (as)", "شہادت امام محمد تقیؑ", "MOURNING"], [12, 7, "Shahadat Imam Muhammad al-Baqir (as)", "شہادت امام محمد باقرؑ", "MOURNING"], [12, 9, "Day of Arafah", "یومِ عرفہ", "NEUTRAL"], [12, 9, "Shahadat Hazrat Muslim ibn Aqil (as)", "شہادت حضرت مسلم بن عقیلؑ", "MOURNING"], [12, 10, "Eid al-Adha", "عید الاضحیٰ", "CELEBRATION"], [12, 15, "Wiladat Imam Ali an-Naqi (as)", "ولادت امام علی نقیؑ", "CELEBRATION"], [12, 18, "Eid al-Ghadeer", "عیدِ غدیر", "CELEBRATION"], [12, 24, "Eid al-Mubahala", "عیدِ مباہلہ", "CELEBRATION"]]}, "verses": [["اتْلُ مَا أُوحِيَ إِلَيْكَ مِنَ الْكِتَابِ وَأَقِمِ الصَّلَاةَ ۖ إِنَّ الصَّلَاةَ تَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنكَرِ ۗ وَلَذِكْرُ اللَّهِ أَكْبَرُ ۗ وَاللَّهُ يَعْلَمُ مَا تَصْنَعُونَ", "جو کتاب آپ کی طرف وحی کی گئی ہے اسے پڑھیے اور نماز قائم کیجیے۔ بے شک نماز بے حیائی اور برائی سے روکتی ہے، اور اللہ کا ذکر سب سے بڑا ہے، اور اللہ جانتا ہے جو کچھ تم کرتے ہو۔", "سورۃ العنکبوت 29:45"], ["إِنَّنِي أَنَا اللَّهُ لَا إِلَٰهَ إِلَّا أَنَا فَاعْبُدْنِي وَأَقِمِ الصَّلَاةَ لِذِكْرِي", "بے شک میں ہی اللہ ہوں، میرے سوا کوئی معبود نہیں، پس میری عبادت کرو اور میرے ذکر کے لیے نماز قائم کرو۔", "سورۃ طٰہٰ 20:14"], ["وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ وَارْكَعُوا مَعَ الرَّاكِعِينَ", "اور نماز قائم کرو اور زکوٰۃ ادا کرو اور رکوع کرنے والوں کے ساتھ رکوع کرو۔", "سورۃ البقرہ 2:43"], ["وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى الْخَاشِعِينَ", "اور صبر اور نماز سے مدد لو، اور بے شک یہ (نماز) بھاری ہے مگر عاجزی کرنے والوں پر نہیں۔", "سورۃ البقرہ 2:45"], ["حَافِظُوا عَلَى الصَّلَوَاتِ وَالصَّلَاةِ الْوُسْطَىٰ وَقُومُوا لِلَّهِ قَانِتِينَ", "تمام نمازوں کی حفاظت کرو، خاص طور پر درمیانی نماز کی، اور اللہ کے سامنے عاجزی سے کھڑے ہو۔", "سورۃ البقرہ 2:238"], ["قَدْ أَفْلَحَ الْمُؤْمِنُونَ الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ", "یقیناً ایمان والے فلاح پا گئے، جو اپنی نماز میں خشوع و عاجزی اختیار کرتے ہیں۔", "سورۃ المؤمنون 23:1-2"], ["إِلَّا الْمُصَلِّينَ الَّذِينَ هُمْ عَلَىٰ صَلَاتِهِمْ دَائِمُونَ", "مگر نماز پڑھنے والے، جو اپنی نماز پر ہمیشگی اختیار کرتے ہیں۔", "سورۃ المعارج 70:22-23"]], "farman": {"JAFARI": [["امام علی علیہ السلام", "اللہ سے ڈرو، اللہ سے ڈرو نماز کے بارے میں، کیونکہ یہ تمہارے دین کا ستون ہے۔", "نہج البلاغہ، خط 47 (وصیت برائے امام حسن و امام حسین علیہما السلام)"], ["امام جعفر صادق علیہ السلام", "اے ابان! پانچ فرض نمازیں ہیں؛ جو ان کی حدود قائم کرے اور ان کے اوقات کی حفاظت کرے، وہ قیامت کے دن اللہ سے اس حال میں ملے گا کہ اس کے پاس اللہ کا عہد ہوگا جس کے ذریعے وہ اسے جنت میں داخل کرے گا…", "الکافی، جلد 3، کتاب الصلاۃ، باب 2، حدیث 1"], ["امام محمد باقر علیہ السلام", "بندے سے سب سے پہلے نماز کا حساب لیا جائے گا؛ اگر وہ قبول ہو گئی تو باقی اعمال بھی قبول ہوں گے… نماز اگر اپنے وقت کے آغاز میں اٹھائی جائے تو سفید و روشن ہو کر نمازی کے پاس لوٹتی ہے اور کہتی ہے: تم نے میری حفاظت کی، اللہ تمہاری حفاظت کرے۔", "الکافی، جلد 3، کتاب الصلاۃ، باب 2، حدیث 4"], ["امام محمد باقر علیہ السلام", "اپنی نماز کو ہلکا نہ سمجھو، کیونکہ نبی ﷺ نے اپنی وفات کے وقت فرمایا: جو اپنی نماز کو ہلکا سمجھے وہ مجھ سے نہیں ہے۔", "الکافی، جلد 3، کتاب الصلاۃ، باب 2، حدیث 7"], ["رسول اللہ ﷺ (روایت: امام جعفر صادق علیہ السلام)", "شیطان مومن سے اس وقت تک ڈرتا رہتا ہے جب تک وہ پانچ نمازوں کی حفاظت کرتا ہے؛ جب وہ انہیں ضائع کر دیتا ہے تو شیطان اس پر جری ہو جاتا ہے اور اسے بڑے گناہوں میں ڈال دیتا ہے۔", "الکافی، جلد 3، کتاب الصلاۃ، باب 2، حدیث 8"], ["امام علی علیہ السلام", "متقی لوگوں کے لیے نماز اللہ سے قرب حاصل کرنے کا ذریعہ ہے۔", "نہج البلاغہ، حکمت 136"], ["امام علی رضا علیہ السلام", "نماز ہر متقی کے لیے اللہ سے قرب حاصل کرنے کا ذریعہ ہے۔", "الکافی، جلد 3، کتاب الصلاۃ، فضیلتِ نماز، حدیث 6"]], "HANAFI": [["رسول اللہ ﷺ", "اگر تم میں سے کسی کے دروازے پر نہر ہو جس میں وہ ہر روز پانچ مرتبہ نہاتا ہو تو کیا اس پر کچھ میل باقی رہے گا؟ صحابہ نے عرض کیا: کچھ بھی باقی نہیں رہے گا۔ آپ ﷺ نے فرمایا: پانچوں نمازوں کی یہی مثال ہے؛ اللہ تعالیٰ ان کے ذریعے گناہوں کو مٹا دیتا ہے۔", "صحیح البخاری 528 (حضرت ابو ہریرہ رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "دین کی اصل اسلام ہے، اس کا ستون نماز ہے اور اس کی چوٹی جہاد ہے۔", "جامع الترمذی 2616 (حضرت معاذ بن جبل رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "پانچ نمازیں، جمعہ سے اگلے جمعہ تک اور رمضان سے اگلے رمضان تک، درمیان کے گناہوں کا کفارہ ہیں جب کبیرہ گناہوں سے بچا جائے۔", "صحیح مسلم 233 (حضرت ابو ہریرہ رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "اللہ کو سب سے محبوب عمل نماز ہے اپنے وقت پر؛ پھر والدین کے ساتھ حسنِ سلوک، پھر اللہ کی راہ میں جہاد۔", "صحیح البخاری 527 (حضرت عبداللہ بن مسعود رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "جو دو ٹھنڈے وقتوں کی نمازیں (فجر اور عصر) پڑھے گا وہ جنت میں داخل ہوگا۔", "صحیح البخاری 574 (حضرت ابو موسیٰ اشعری رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "پانچ نمازیں اللہ تعالیٰ نے فرض کی ہیں؛ جو ان کے لیے اچھی طرح وضو کرے، انہیں ان کے وقت پر پڑھے اور ان کے رکوع اور خشوع کو پورا کرے، اس کے لیے اللہ کا وعدہ ہے کہ وہ اسے بخش دے گا۔", "سنن ابی داؤد 425 (حضرت عبادہ بن صامت رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "جماعت کی نماز اکیلے کی نماز سے ستائیس درجے افضل ہے۔", "صحیح البخاری 645 · صحیح مسلم 650 (حضرت عبداللہ بن عمر رضی اللہ عنہما)"]], "SHAFI": [["رسول اللہ ﷺ", "اسلام کی بنیاد پانچ چیزوں پر ہے: گواہی کہ اللہ کے سوا کوئی معبود نہیں اور محمد ﷺ اللہ کے رسول ہیں، نماز قائم کرنا، زکوٰۃ ادا کرنا، حج کرنا اور رمضان کے روزے رکھنا۔", "صحیح البخاری 8 · صحیح مسلم 16 (حضرت عبداللہ بن عمر رضی اللہ عنہما)"], ["رسول اللہ ﷺ", "انسان اور شرک و کفر کے درمیان (فاصلہ) نماز چھوڑنا ہے۔", "صحیح مسلم 82 (حضرت جابر بن عبداللہ رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "قیامت کے دن بندے کے اعمال میں سب سے پہلے اس کی نماز کا حساب لیا جائے گا؛ اگر وہ درست ہوئی تو وہ فلاح پا گیا اور کامیاب ہوا، اور اگر وہ خراب ہوئی تو وہ ناکام اور خسارے میں رہا…", "جامع الترمذی 413 (حضرت ابو ہریرہ رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "جو اپنے گھر میں وضو کرے پھر اللہ کے گھروں میں سے کسی گھر کی طرف چل کر جائے تاکہ اللہ کے فرضوں میں سے کوئی فرض ادا کرے، تو اس کے دو قدموں میں سے ایک سے گناہ مٹتا ہے اور دوسرے سے درجہ بلند ہوتا ہے۔", "صحیح مسلم 666 (حضرت ابو ہریرہ رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "اللہ تعالیٰ فرماتا ہے: میں نے آپ کی امت پر پانچ نمازیں فرض کی ہیں اور میرا وعدہ ہے کہ جو ان کے اوقات پر ان کی حفاظت کرتے ہوئے میرے پاس آئے گا، میں اسے جنت میں داخل کروں گا؛ اور جو ان کی حفاظت نہ کرے، اس کے لیے میرا کوئی وعدہ نہیں۔", "سنن ابی داؤد 430 (حضرت ابو قتادہ رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "کیا میں تمہیں وہ چیز نہ بتاؤں جس سے اللہ گناہ مٹاتا اور درجے بلند کرتا ہے؟ مشقت کے باوجود کامل وضو کرنا، مسجدوں کی طرف زیادہ قدم چلنا، اور ایک نماز کے بعد دوسری نماز کا انتظار کرنا؛ یہی رباط ہے۔", "صحیح مسلم 251 (حضرت ابو ہریرہ رضی اللہ عنہ)"], ["رسول اللہ ﷺ", "فجر (کی فرض نماز) سے پہلے کی دو رکعتیں دنیا اور جو کچھ اس میں ہے اس سے بہتر ہیں۔", "صحیح مسلم 725 (حضرت عائشہ رضی اللہ عنہا)"]]}};
+const FIQAH = {
+  JAFARI:{label:"Jafari",ur:"جعفری",fajr:16,maghrib:4,isha:14,asr:1,bg:"assets/bg_jafari.jpg.b64",azan:"assets/azan_jafari.m4a.b64",
+    desc:"Jafari azan — «أشهد أن علياً ولي الله» · «حي على خير العمل» (Master Hussein Sobhdel)"},
+  HANAFI:{label:"Hanafi",ur:"حنفی",fajr:18,maghrib:0.833,isha:18,asr:2,bg:"assets/bg_hanafi.jpg.b64",azan:"assets/azan_hanafi.m4a.b64",fajrAzan:"assets/azan_sunni_fajr.m4a.b64",
+    desc:"Hanafi azan — Fajr «الصلاة خير من النوم» (Sabah Fakhri · Fajr: Besim Azemi)"},
+  SHAFI:{label:"Shafi / Ahle Hadees",ur:"شافعی / اہلِ حدیث",fajr:18,maghrib:0.833,isha:18,asr:1,bg:"assets/bg_shafi.jpg.b64",azan:"assets/azan_shafi.m4a.b64",fajrAzan:"assets/azan_sunni_fajr.m4a.b64",
+    desc:"Shafi / Ahle Hadees azan — Fajr «الصلاة خير من النوم» (Aaqib Azeez · Fajr: Besim Azemi)"}
+};
+const NAMES=["Fajr","Zuhr","Asr","Maghrib","Isha"];
+const URDU=["فجر","ظہر","عصر","مغرب","عشاء"];
+const IDX=[0,2,3,4,5]; // into times array [Fajr,Sunrise,Zuhr,Asr,Maghrib,Isha]
+const MONTHS_EN=["Muharram","Safar","Rabi al-Awwal","Rabi al-Thani","Jumada al-Ula","Jumada al-Akhirah","Rajab","Shaban","Ramadan","Shawwal","Dhul-Qadah","Dhul-Hijjah"];
+const MONTHS_UR=["محرم","صفر","ربیع الاول","ربیع الثانی","جمادی الاول","جمادی الثانی","رجب","شعبان","رمضان","شوال","ذوالقعدہ","ذوالحجہ"];
+
+// ---------- Prayer calculation (ported from PrayerCalculator.java) ----------
+const dsin=d=>Math.sin(d*Math.PI/180), dcos=d=>Math.cos(d*Math.PI/180), dtan=d=>Math.tan(d*Math.PI/180);
+const dasin=x=>Math.asin(x)*180/Math.PI, dacos=x=>Math.acos(Math.max(-1,Math.min(1,x)))*180/Math.PI;
+const datan2=(y,x)=>Math.atan2(y,x)*180/Math.PI, darccot=x=>Math.atan(1/x)*180/Math.PI;
+const fix360=a=>a-360*Math.floor(a/360), fix24=a=>a-24*Math.floor(a/24);
+function sunPosition(jd){
+  const d=jd-2451545.0;
+  const g=fix360(357.529+0.98560028*d), q=fix360(280.459+0.98564736*d);
+  const lng=fix360(q+1.915*dsin(g)+0.020*dsin(2*g));
+  const e=23.439-0.00000036*d;
+  const ra=fix24(datan2(dcos(e)*dsin(lng),dcos(lng))/15);
+  return [dasin(dsin(e)*dsin(lng)), q/15-ra];
+}
+function angleTime(jd,portion,lat,angle,afternoon){
+  const sun=sunPosition(jd+portion), noon=fix24(12-sun[1]);
+  const cosH=(-dsin(angle)-dsin(sun[0])*dsin(lat))/(dcos(sun[0])*dcos(lat));
+  const ha=dacos(cosH)/15;
+  return afternoon?noon+ha:noon-ha;
+}
+function asrTime(jd,portion,lat,factor){
+  const sun=sunPosition(jd+portion), noon=fix24(12-sun[1]);
+  const alt=darccot(factor+dtan(Math.abs(lat-sun[0])));
+  const cosH=(dsin(alt)-dsin(sun[0])*dsin(lat))/(dcos(sun[0])*dcos(lat));
+  return noon+dacos(cosH)/15;
+}
+function compute(jd,portion,lat,f){
+  const noon=fix24(12-sunPosition(jd+portion)[1]);
+  return [angleTime(jd,portion,lat,f.fajr,false),angleTime(jd,portion,lat,0.833,false),noon,
+          asrTime(jd,portion,lat,f.asr),angleTime(jd,portion,lat,f.maghrib,true),angleTime(jd,portion,lat,f.isha,true)];
+}
+function julian(y,m,d){ if(m<=2){y--;m+=12;} const a=Math.floor(y/100),b=2-a+Math.floor(a/4);
+  return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+b-1524.5; }
+function timesMinutes(y,m,d,lat,lon,tz,fiqahKey){
+  const f=FIQAH[fiqahKey], jd=julian(y,m,d)-lon/(15*24), approx=compute(jd,0.5,lat,f), out=[];
+  for(let i=0;i<6;i++){
+    const refined=compute(jd,approx[i]/24,lat,f)[i];
+    out.push(Math.round(fix24(refined+tz-lon/15)*60)%1440);
+  }
+  return out;
+}
+const fmt12=min=>{const h=Math.floor(min/60)%24,m=min%60;return ((h%12)||12)+":"+String(m).padStart(2,"0")+" "+(h<12?"AM":"PM");};
+const fmt24=min=>String(Math.floor(min/60)%24).padStart(2,"0")+":"+String(min%60).padStart(2,"0");
+
+// ---------- Hijri tabular civil calendar (ported from HijriDate.java) ----------
+function gregToJdn(y,m,d){const a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;
+  return d+Math.floor((153*mm+2)/5)+365*yy+Math.floor(yy/4)-Math.floor(yy/100)+Math.floor(yy/400)-32045;}
+function hijriFromJdn(jd){
+  let l=jd-1948440+10632; const n=Math.floor((l-1)/10631);
+  l=l-10631*n+354;
+  const j=Math.floor((10985-l)/5316)*Math.floor(50*l/17719)+Math.floor(l/5670)*Math.floor(43*l/15238);
+  l=l-Math.floor((30-j)/15)*Math.floor(17719*j/50)-Math.floor(j/16)*Math.floor(15238*j/43)+29;
+  const m=Math.floor(24*l/709), d=l-Math.floor(709*m/24), y=30*n+j-30;
+  return {year:y,month:m,day:d};
+}
+const hijriFromGreg=(y,m,d)=>hijriFromJdn(gregToJdn(y,m,d));
+function hijriToJdn(y,m,d){return d+Math.ceil(29.5*(m-1))+(y-1)*354+Math.floor((3+11*y)/30)+1948439;}
+function upcoming(fiqahKey,todayHijri,effGreg,count){
+  const todayJdn=hijriToJdn(todayHijri.year,todayHijri.month,todayHijri.day);
+  return DATA.special[fiqahKey].map(r=>{
+    let jdn=hijriToJdn(todayHijri.year,r[0],r[1]);
+    if(jdn<todayJdn)jdn=hijriToJdn(todayHijri.year+1,r[0],r[1]);
+    const daysUntil=jdn-todayJdn;
+    const g=new Date(effGreg); g.setDate(g.getDate()+daysUntil);
+    return {month:r[0],day:r[1],nameEn:r[2],nameUr:r[3],type:r[4],daysUntil,greg:g};
+  }).sort((a,b)=>a.daysUntil-b.daysUntil).slice(0,count);
+}
+
+// ---------- State ----------
+const store={
+  get(k,d){try{const v=localStorage.getItem("nt_"+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
+  set(k,v){try{localStorage.setItem("nt_"+k,JSON.stringify(v));}catch(e){}}
+};
+let fiqah=store.get("fiqah","JAFARI"); if(!FIQAH[fiqah])fiqah="JAFARI";
+let adjust=Math.max(-2,Math.min(2,store.get("adjust",0)));
+let place=store.get("place",{lat:32.07,lon:73.69,city:"Hafizabad",fallback:true});
+const tzHours=()=>-new Date().getTimezoneOffset()/60;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+// ---------- Base64 assets (photos + azan, lazy) ----------
+const assetCache={};
+async function assetUrl(path,mime){
+  if(assetCache[path])return assetCache[path];
+  const txt=await (await fetch(path)).text();
+  const bin=atob(txt.replace(/\s/g,"")), bytes=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([bytes],{type:mime}));
+  assetCache[path]=url; return url;
+}
+async function setBackground(){
+  try{ $("bg").style.backgroundImage="url("+await assetUrl(FIQAH[fiqah].bg,"image/jpeg")+")"; }catch(e){}
+}
+
+// ---------- Render ----------
+function render(){
+  const now=new Date(), y=now.getFullYear(), m=now.getMonth()+1, d=now.getDate();
+  const t=timesMinutes(y,m,d,place.lat,place.lon,tzHours(),fiqah);
+  $("city").textContent="📍 "+place.city+(place.fallback?" (default)":"");
+  $("gdate").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  // Hijri with Maghrib rollover + adjustment
+  const eff=new Date(now);
+  if(now.getHours()*60+now.getMinutes()>=t[4])eff.setDate(eff.getDate()+1);
+  eff.setDate(eff.getDate()+adjust);
+  const hij=hijriFromGreg(eff.getFullYear(),eff.getMonth()+1,eff.getDate());
+  $("hdate").textContent=hij.day+" "+MONTHS_UR[hij.month-1]+" "+hij.year+"ھ";
+  // Special days
+  const up=upcoming(fiqah,hij,eff,7), first=up[0];
+  const card=$("specialCard");
+  if(first.daysUntil===0){
+    $("specialHead").textContent="☾ Today — "+first.day+" "+MONTHS_EN[first.month-1];
+    $("specialSub").textContent="";
+    card.classList.toggle("mourning",first.type==="MOURNING");
+  }else{
+    $("specialHead").textContent="☾ Next special day — "+first.day+" "+MONTHS_EN[first.month-1];
+    $("specialSub").textContent=first.greg.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})+" · in "+first.daysUntil+" day"+(first.daysUntil===1?"":"s");
+    card.classList.remove("mourning");
+  }
+  $("specialUr").textContent=first.nameUr;
+  $("upcoming").innerHTML=up.filter(x=>x.daysUntil>0).slice(0,6).map(x=>
+    '<div class="up-item"><div class="up-ur">'+esc(x.nameUr)+'</div><div class="up-meta">'+x.day+" "+MONTHS_EN[x.month-1]+'</div>'+
+    '<div class="small">'+x.greg.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})+" · in "+x.daysUntil+" days</div></div>").join("");
+  // Next prayer + countdown
+  const nowMin=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
+  let nextIdx=-1;
+  for(let i=0;i<5;i++){ if(t[IDX[i]]>nowMin){nextIdx=i;break;} }
+  let target, label;
+  if(nextIdx>=0){ target=new Date(now); target.setHours(0,t[IDX[nextIdx]],0,0); label=NAMES[nextIdx]+" "+URDU[nextIdx]; }
+  else{
+    const tm=new Date(now); tm.setDate(tm.getDate()+1);
+    const tt=timesMinutes(tm.getFullYear(),tm.getMonth()+1,tm.getDate(),place.lat,place.lon,tzHours(),fiqah);
+    target=new Date(tm); target.setHours(0,tt[0],0,0); label="Fajr فجر (tomorrow)";
+  }
+  $("nextPrayer").textContent="Next: "+label+" — "+fmt12(target.getHours()*60+target.getMinutes());
+  const diff=Math.max(0,Math.floor((target-now)/1000));
+  $("countdown").textContent="in "+Math.floor(diff/3600)+":"+String(Math.floor(diff/60)%60).padStart(2,"0")+":"+String(diff%60).padStart(2,"0");
+  // Today's times
+  $("todayTimes").innerHTML=NAMES.map((n,i)=>
+    '<div class="row'+(i===nextIdx?" today":"")+'"><span>'+n+' <span class="ur">'+URDU[i]+'</span></span><b>'+fmt12(t[IDX[i]])+'</b></div>').join("");
+  $("sunrise").textContent="Sunrise (Fajr ends)  "+fmt12(t[1]);
+  $("azanDesc").textContent=FIQAH[fiqah].desc;
+  // Farman
+  const epochDay=Math.floor(Date.UTC(y,m-1,d)/86400000);
+  const idx=((epochDay%7)+7)%7, verse=DATA.verses[idx], far=DATA.farman[fiqah][idx];
+  $("farmanSub").textContent="آج کی آیت اور فرمان — "+FIQAH[fiqah].ur;
+  $("verseAr").textContent=verse[0]; $("verseUr").textContent=verse[1]; $("verseRef").textContent="— "+verse[2];
+  $("farmanSpeaker").textContent="فرمان — "+far[0]; $("farmanUr").textContent=far[1]; $("farmanSrc").textContent="— "+far[2];
+  // Timetable
+  let rows="";
+  for(let i=0;i<30;i++){
+    const dt=new Date(now); dt.setDate(dt.getDate()+i);
+    const tt=timesMinutes(dt.getFullYear(),dt.getMonth()+1,dt.getDate(),place.lat,place.lon,tzHours(),fiqah);
+    rows+='<tr'+(i===0?' class="today"':'')+'><td>'+dt.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+"</td>"+
+      IDX.map(k=>"<td>"+fmt24(tt[k])+"</td>").join("")+"</tr>";
+  }
+  $("timetable").innerHTML=rows;
+  $("mapsLink").href="https://www.google.com/maps/search/mosque/@"+place.lat+","+place.lon+",14z";
+  // Settings state
+  document.querySelectorAll("#fiqahSeg button").forEach(b=>b.classList.toggle("on",b.dataset.f===fiqah));
+  $("adjVal").textContent=adjust;
+}
+
+// ---------- Location ----------
+function useLocation(manual){
+  if(!navigator.geolocation){ if(manual)$("locStatus").textContent="Location not available in this browser — showing "+place.city+"."; return; }
+  if(manual)$("locStatus").textContent="Finding your location…";
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    const lat=pos.coords.latitude, lon=pos.coords.longitude;
+    let city="Your location";
+    try{
+      const r=await fetch("https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat="+lat+"&lon="+lon);
+      const j=await r.json(), a=j.address||{};
+      city=a.city||a.town||a.village||a.suburb||a.county||city;
+    }catch(e){}
+    place={lat,lon,city,fallback:false}; store.set("place",place);
+    if(manual)$("locStatus").textContent="📍 "+city;
+    render();
+  },()=>{ if(manual)$("locStatus").textContent="Location permission denied — showing "+place.city+"."; },
+  {timeout:10000,maximumAge:300000});
+}
+
+// ---------- Azan preview (tap-to-play; iOS requires user gesture) ----------
+let audio=null;
+$("playAzan").addEventListener("click",async()=>{
+  const now=new Date(), t=timesMinutes(now.getFullYear(),now.getMonth()+1,now.getDate(),place.lat,place.lon,tzHours(),fiqah);
+  const nowMin=now.getHours()*60+now.getMinutes();
+  const isFajrNext=nowMin<t[0]||nowMin>=t[5];
+  const f=FIQAH[fiqah], path=(isFajrNext&&f.fajrAzan)?f.fajrAzan:f.azan;
+  $("playAzan").textContent="Loading azan…";
+  try{
+    if(audio){audio.pause();}
+    audio=new Audio(await assetUrl(path,"audio/mp4"));
+    audio.onended=stopUi;
+    await audio.play();
+    $("playAzan").classList.add("hidden"); $("stopAzan").classList.remove("hidden");
+  }catch(e){ $("azanDesc").textContent="Could not play azan — check connection and tap again."; }
+  $("playAzan").textContent="▶ Play azan";
+});
+function stopUi(){$("playAzan").classList.remove("hidden");$("stopAzan").classList.add("hidden");}
+$("stopAzan").addEventListener("click",()=>{if(audio)audio.pause();stopUi();});
+
+// ---------- Nearest mosque (OpenStreetMap, same approach as Android) ----------
+function haversine(lat1,lon1,lat2,lon2){
+  const R=6371000, p=Math.PI/180;
+  const a=Math.sin((lat2-lat1)*p/2)**2+Math.cos(lat1*p)*Math.cos(lat2*p)*Math.sin((lon2-lon1)*p/2)**2;
+  return 2*R*Math.asin(Math.sqrt(a));
+}
+$("findMosque").addEventListener("click",async()=>{
+  const st=$("mosqueStatus"), list=$("mosqueList"); list.innerHTML="";
+  for(const radiusKm of [5,10,20]){
+    st.textContent="Searching mosques within "+radiusKm+" km…";
+    const found=[];
+    try{
+      const dLat=radiusKm/111, dLon=radiusKm/(111*Math.cos(place.lat*Math.PI/180));
+      const viewbox=[place.lon-dLon,place.lat+dLat,place.lon+dLon,place.lat-dLat].join(",");
+      for(const q of ["[place_of_worship]","mosque","masjid"]){
+        const url="https://nominatim.openstreetmap.org/search?q="+encodeURIComponent(q)+
+          "&format=jsonv2&limit=50&bounded=1&extratags=1&namedetails=1&viewbox="+encodeURIComponent(viewbox);
+        const rows=await (await fetch(url)).json();
+        for(const r of rows){
+          const extra=r.extratags||{}, religion=(extra.religion||"").toLowerCase(), building=(extra.building||"").toLowerCase();
+          const type=(r.type||"").toLowerCase();
+          const names=r.namedetails||{}, name=names.name||r.name||"";
+          const looksMosque=religion==="muslim"||religion==="islamic"||building==="mosque"||type==="mosque"||
+            /mosque|masjid|مسجد/i.test(name+" "+(r.display_name||""));
+          if(!looksMosque)continue;
+          const la=parseFloat(r.lat), lo=parseFloat(r.lon);
+          found.push({name:name||"Mosque",lat:la,lon:lo,dist:haversine(place.lat,place.lon,la,lo)});
+        }
+      }
+    }catch(e){}
+    const clean=found.filter(x=>x.dist<=radiusKm*1000)
+      .sort((a,b)=>a.dist-b.dist)
+      .filter((x,i,arr)=>arr.findIndex(y=>Math.abs(y.lat-x.lat)<0.0005&&Math.abs(y.lon-x.lon)<0.0005)===i)
+      .slice(0,10);
+    if(clean.length){
+      st.textContent="Found within "+radiusKm+" km (OpenStreetMap)"+(clean.length<3?" — map data may be incomplete here; Maps may show more.":"");
+      list.innerHTML=clean.map(x=>'<a class="mosque" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+
+        x.lat+","+x.lon+'"><span>🕌 '+esc(x.name)+'</span><b>'+(x.dist<1000?Math.round(x.dist)+" m":(x.dist/1000).toFixed(1)+" km")+"</b></a>").join("");
+      return;
+    }
+  }
+  st.textContent="No mosque found in OpenStreetMap within 20 km — try the Maps button below.";
+});
+
+// ---------- Settings ----------
+$("gear").addEventListener("click",()=>$("settings").showModal());
+$("closeSettings").addEventListener("click",()=>$("settings").close());
+document.querySelectorAll("#fiqahSeg button").forEach(b=>b.addEventListener("click",()=>{
+  fiqah=b.dataset.f; store.set("fiqah",fiqah); setBackground(); render();
+}));
+$("adjMinus").addEventListener("click",()=>{adjust=Math.max(-2,adjust-1);store.set("adjust",adjust);render();});
+$("adjPlus").addEventListener("click",()=>{adjust=Math.min(2,adjust+1);store.set("adjust",adjust);render();});
+$("useLocation").addEventListener("click",()=>useLocation(true));
+
+// ---------- Anonymous counter (same total as Android app) ----------
+(async()=>{
+  const base="https://abacus.jasoncameron.dev", ns="namaz-times-5d183d3c04b889ad";
+  try{
+    let value=null;
+    if(!store.get("counted",false)){
+      const r=await fetch(base+"/hit/"+ns+"/installs");
+      if(r.ok){value=(await r.json()).value;store.set("counted",true);}
+    }
+    if(value===null){
+      const r=await fetch(base+"/get/"+ns+"/installs");
+      if(r.ok)value=(await r.json()).value;
+    }
+    if(value!==null)$("users").textContent="👥 "+value+" people are using this app.";
+  }catch(e){}
+})();
+
+// ---------- Init ----------
+setBackground();
+render();
+setInterval(render,1000);
+useLocation(false);
+</script>
+</body>
+</html>
