@@ -1,8 +1,8 @@
 {
-  "versionCode": 9,
-  "versionName": "1.8",
+  "versionCode": 10,
+  "versionName": "1.9",
   "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "New Jafari azan: classic slow melodic Iranian azan by Master Hussein Sobhdel.",
+  "notes": "Cleaner main screen: centered title, location pin by your city, Urdu Hijri date, special day above Next namaz, credits moved to Settings.",
   "released": "2026-12-12",
-  "sha256": "15996c91bd582202666f8fcc552b40156000ef246d984c2adbd9ac6a1648dea5"
+  "sha256": "05a64ae80812d37c948250f52c672e1120676df94205fb14e9fb2043709f189b"
 }

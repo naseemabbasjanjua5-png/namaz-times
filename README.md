@@ -29,12 +29,14 @@ Exact namaz (prayer) times for wherever you are, with reminders
   in Settings (gear icon at the top); Stop from the notification.
 - **Jafari azan** (v1.8) — classic slow melodic Iranian azan by
   Master Hussein Sobhdel.
-- **Clean main screen** (v1.6, refined v1.7) — all settings (reminders,
-  azan, Islamic date adjustment, fiqah, updates) live behind the small
-  gear icon at the top-right; location updates automatically in the
-  background and only your city is shown. Roman Urdu words appear in
-  Urdu script. The special day section sits above the Next namaz
-  countdown.
+- **Clean main screen** (v1.6, refined v1.7–v1.9) — all settings
+  (reminders, azan, Islamic date adjustment, fiqah, updates) live
+  behind the small gear icon at the top-right; location updates
+  automatically in the background and only your city is shown, with a
+  location pin. Roman Urdu words appear in Urdu script; the Hijri
+  date is shown in Urdu script. Order: special day, Next namaz,
+  today's times, Farman-e-Namaz, upcoming special days, nearest
+  mosque, 30-day timetable.
 - **Internet updates** — the app checks this repository for new
   versions and notifies you when an update is available.
 
