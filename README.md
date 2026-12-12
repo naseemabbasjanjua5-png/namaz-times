@@ -30,6 +30,8 @@ no personal data.
   in Settings (gear icon at the top); Stop from the notification.
 - **Jafari azan** (v1.8) — classic slow melodic Iranian azan by
   Master Hussein Sobhdel.
+- **30-day timetable** (v1.12) — proper 6-column table with evenly
+  spaced, aligned Date/Fajr/Zuhr/Asr/Maghrib/Isha columns.
 - **Clean main screen** (v1.6, refined v1.7–v1.11) — all settings
   (reminders, azan, Islamic date adjustment, fiqah, updates) live
   behind the small gear icon at the top-right; location updates
