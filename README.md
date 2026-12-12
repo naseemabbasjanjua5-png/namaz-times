@@ -45,6 +45,11 @@ no personal data.
 - **Anonymous install counter** (v1.10) — each device counts itself
   once so we know how many people use the app; Settings shows the
   total. No identifiers, no location, no personal data.
+- **Dedication card** (v1.14) — at the end of the main screen:
+  "Azan Time — A Gift of Eternal Prayers", dedicated in loving
+  memory of Late Ali Akbar, for his Esal-e-Sawab, with dua.
+  Card colours follow the selected fiqah theme. Also on the
+  [web version](https://naseemabbasjanjua5-png.github.io/namaz-times/).
 
 ## Install
 1. Download `Namaz-Times.apk.b64` from this repository and decode it
