@@ -76,6 +76,11 @@ no personal data.
   copyrighted ones are not redistributed). Long texts like Dua
   Kumayl and Ziyarat-e-Ashura play phrase by phrase.
 
+- **Compact dedication** (v1.20) — the dedication section for
+  Ali Akbar (Beloved Late Father) is now much smaller and themed
+  per fiqah (Jafari/Hanafi emerald+gold, Shafi navy+champagne
+  gold), on Android and the web version.
+
 ## Install
 1. Download `Namaz-Times.apk.b64` from this repository and decode it
    (the app itself does this automatically when updating), or install
