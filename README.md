@@ -76,8 +76,8 @@ no personal data.
   copyrighted ones are not redistributed). Long texts like Dua
   Kumayl and Ziyarat-e-Ashura play phrase by phrase.
 
-- **Compact dedication** (v1.20) — the dedication section for
-  Ali Akbar (Beloved Late Father) is now much smaller and themed
+- **Compact dedication** (v1.20–v1.21) — the dedication section for
+  Ali Akbar (Beloved Late Father) is now one small section and themed
   per fiqah (Jafari/Hanafi emerald+gold, Shafi navy+champagne
   gold), on Android and the web version.
 
