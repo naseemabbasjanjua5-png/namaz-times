@@ -100,7 +100,8 @@ footer{text-align:center;margin-top:22px}
 .dua-ur{flex:1;text-align:right;direction:rtl;line-height:1.7}
 html[dir="rtl"] .dua-head{text-align:right}
 .dua-body{padding:4px 2px 12px}
-.listen-btn{display:block;width:100%;padding:12px;margin:8px 0 4px;border:0;border-radius:14px;background:#e8b84b;color:#24300f;font-size:16px;font-weight:800;cursor:pointer}
+.listen-btn{display:block;width:100%;padding:12px;margin:8px 0 4px;border:0;border-radius:14px;background:#e8b84b;color:#24300f;font-size:16px;font-weight:800;cursor:pointer;text-align:center;text-decoration:none;box-sizing:border-box}
+.yt-btn{background:#c0392b;color:#fff}
 .listen-note{font-size:12.5px;opacity:.85;margin:2px 2px 6px}
 .tasbeeh-count{font-size:64px;font-weight:800;text-align:center;line-height:1.1}
 .tasbeeh-dhikr{font-size:30px;color:#e8b84b;text-align:center;direction:rtl;line-height:1.9}
@@ -295,7 +296,7 @@ input.custom{flex:1;padding:12px;border-radius:12px;border:1px solid rgba(232,18
     Times calculated in your browser from your location. Mosque list: OpenStreetMap (may be incomplete in some areas).
     Background photos: Wikimedia Commons — Imam Reza shrine by khamenei.ir (CC BY 4.0); Kaaba &amp; Masjid an-Nabawi by Adli Wahid (CC BY-SA 4.0).
     Azan recordings: Master Hussein Sobhdel (CC BY-SA 4.0), Sabah Fakhri (public domain), Aaqib Azeez via Atcovi (CC0),
-    Dua/Ziyarat Listen uses your device's own Arabic text-to-speech voice (device voice, not a reciter recording).
+    Small duas carry an embedded male voiceover (AI-generated voice reading the Arabic text, not a reciter recording); big duas/ziyarat link to YouTube recitations by Ali Fani, Abather Alhalwachi and Mishary Rashid Alafasy, with your device's Arabic text-to-speech voice as offline option.
     Besim Azemi / Islamic Center Malmö (CC BY 3.0) — via Wikimedia Commons.
     No ads, no account. Anonymous install counter only — no personal data.
   </div>
@@ -778,11 +779,59 @@ $("tasbeehSetCustom").addEventListener("click",()=>{
 });
 tasbeehRender();
 
-// ---------- v1.19: Dua/Ziyarat listen (device voice TTS) ----------
-// No freely-licensed recitation recordings were found for Dua Kumayl /
-// Ziyarat Ashura (Wikimedia Commons / Openverse checked), and
-// copyrighted recitations must not be redistributed — so Listen uses
-// the device's own Arabic text-to-speech voice, clearly labelled.
+// ---------- v1.19/v1.23: Dua/Ziyarat audio ----------
+// Owner-approved plan (v1.23): SMALL duas carry an embedded male
+// voiceover (AI-generated voice, slow pace, gentle reverb — not a
+// reciter recording). BIG duas/ziyarat link out to YouTube
+// recitations (no copyrighted audio downloaded/redistributed);
+// device TTS remains the secondary offline option for big items.
+const DUA_AUDIO={
+"On waking up":"assets/dua_waking.m4a.b64",
+"Before sleep":"assets/dua_before_sleep.m4a.b64",
+"Morning & evening":"assets/dua_morning_evening.m4a.b64",
+"Leaving home":"assets/dua_leaving_home.m4a.b64",
+"Before eating":"assets/dua_before_eating.m4a.b64",
+"After eating":"assets/dua_after_eating.m4a.b64",
+"Entering the mosque":"assets/dua_entering_mosque.m4a.b64",
+"Leaving the mosque":"assets/dua_leaving_mosque.m4a.b64",
+"After wudu":"assets/dua_after_wudu.m4a.b64",
+"For parents":"assets/dua_for_parents.m4a.b64",
+"Good of both worlds":"assets/dua_both_worlds.m4a.b64",
+"Travelling":"assets/dua_travelling.m4a.b64",
+"Salawat":"assets/dua_salawat.m4a.b64",
+"Dua al-Faraj — for Imam Mahdi (aj)":"assets/dua_dua_faraj.m4a.b64",
+"After azan":"assets/dua_after_azan.m4a.b64",
+"Sayyidul Istighfar — best seeking of forgiveness":"assets/dua_sayyidul_istighfar.m4a.b64",
+"Ayat al-Kursi":"assets/ayat_al_kursi.m4a.b64",
+"Last Two Ayat of Surah Al-Baqarah":"assets/baqarah_last_two.m4a.b64",
+"Durood Ibrahim (Salawat Ibrahimiyyah)":"assets/durood_ibrahim.m4a.b64",
+"Dua After Fajr":"assets/dua_after_fajr.m4a.b64"};
+const DUA_YOUTUBE={
+"Ziyarat-e-Ashura":["https://youtu.be/Pt1e2uo-Fg0","Ali Fani"],
+"Dua Kumayl":["https://www.youtube.com/watch?v=Vq_IhRfQYwQ","Ali Fani, Mohsen Farahmand Azad & Sayed Mustafa Al Musawi"],
+"Ziyarat-e-Waritha":["https://www.youtube.com/watch?v=LE6mJRpnOBA","Abather Alhalwachi"],
+"Surah Al-Mulk (Tabarak)":["https://www.youtube.com/watch?v=mWbeC4sM5b0","Mishary Rashid Alafasy"]};
+let duaAudioEl=null,playingBtn=null;
+function stopDuaAudio(){
+  if(duaAudioEl){try{duaAudioEl.pause();}catch(e){} duaAudioEl=null;}
+  if(playingBtn)playingBtn.textContent=voiceoverLabel();
+  playingBtn=null;
+}
+async function playVoiceover(title,arabic,btn){
+  if(btn===playingBtn){stopSpeech();return;}
+  stopSpeech();
+  playingBtn=btn;btn.textContent=stopLabel();
+  try{
+    const url=await assetUrl(DUA_AUDIO[title],"audio/mp4");
+    if(playingBtn!==btn)return;
+    duaAudioEl=new Audio(url);
+    duaAudioEl.onended=()=>{if(playingBtn===btn)stopDuaAudio();};
+    duaAudioEl.onerror=()=>{if(playingBtn===btn){stopDuaAudio();speakArabic(arabic,btn);}};
+    await duaAudioEl.play();
+  }catch(e){
+    if(playingBtn===btn){stopDuaAudio();speakArabic(arabic,btn);}
+  }
+}
 function chunkArabic(text){
   const MAX=200;
   const s=String(text||"").replace(/ﷺ/g,"صلى الله عليه وسلم").replace(/\s+/g," ").trim();
@@ -809,14 +858,16 @@ function chunkArabic(text){
 }
 let speakingBtn=null;
 const listenLabel=()=>T("▶ Listen (device voice)","▶ سنیں (آلہ کی آواز)");
+const voiceoverLabel=()=>T("▶ Listen","▶ سنیں");
 const stopLabel=()=>T("⏹ Stop","⏹ روکیں");
 function stopSpeech(){
+  stopDuaAudio();
   if("speechSynthesis" in window)speechSynthesis.cancel();
-  if(speakingBtn)speakingBtn.textContent=listenLabel();
+  if(speakingBtn)speakingBtn.textContent=(speakingBtn.dataset.title&&DUA_AUDIO[speakingBtn.dataset.title])?voiceoverLabel():listenLabel();
   speakingBtn=null;
 }
 function speakArabic(text,btn){
-  if(btn===speakingBtn){stopSpeech();return;}
+  if(btn===speakingBtn||btn===playingBtn){stopSpeech();return;}
   stopSpeech();
   if(!("speechSynthesis" in window)){
     btn.textContent=T("Voice not available in this browser","اس براؤزر میں آواز دستیاب نہیں");
@@ -849,24 +900,43 @@ function duaHeadHtml(titleEn,titleUr){
     (ur()?'':'<span class="dua-en">'+esc(titleEn)+'</span>')+
     '<span class="dua-ur">'+esc(titleUr)+'</span></button>';
 }
-function listenHtml(){
-  return '<button class="listen-btn">'+listenLabel()+'</button>'+
-    '<div class="listen-note">'+T("Device voice reads the Arabic text — not a reciter recording.",
-      "آلہ کی آواز عربی متن پڑھتی ہے — یہ قاری کی ریکارڈنگ نہیں ہے۔")+'</div>';
+function listenHtml(title){
+  let h="";
+  if(DUA_YOUTUBE[title]){
+    h+='<a class="listen-btn yt-btn" href="'+DUA_YOUTUBE[title][0]+
+      '" target="_blank" rel="noopener">'+
+      T("▶ YouTube par sunein","▶ یوٹیوب پر سنیں")+'</a>';
+  }
+  const embedded=!!DUA_AUDIO[title];
+  h+='<button class="listen-btn">'+(embedded?voiceoverLabel():listenLabel())+'</button>';
+  let note;
+  if(embedded)note=T("Male voiceover reads the Arabic text (AI-generated voice — not a reciter recording).",
+      "مردانہ آواز عربی متن پڑھتی ہے (مصنوعی آواز — یہ قاری کی ریکارڈنگ نہیں ہے)۔");
+  else if(DUA_YOUTUBE[title])note=T("YouTube recitation: "+DUA_YOUTUBE[title][1]+
+      " (internet needed). Offline option below uses your device voice — not a reciter recording.",
+      "یوٹیوب تلاوت: "+DUA_YOUTUBE[title][1]+" (انٹرنیٹ درکار ہے)۔ نیچے آف لائن آپشن آلہ کی آواز استعمال کرتا ہے — یہ قاری کی ریکارڈنگ نہیں ہے۔");
+  else note=T("Device voice reads the Arabic text — not a reciter recording.",
+      "آلہ کی آواز عربی متن پڑھتی ہے — یہ قاری کی ریکارڈنگ نہیں ہے۔");
+  return h+'<div class="listen-note">'+note+'</div>';
 }
-function wireCollapsible(listEl,items,getArabic){
+function wireCollapsible(listEl,items,getArabic,getTitle){
   listEl.querySelectorAll(".dua-head").forEach((h,i)=>{
     h.addEventListener("click",()=>{
       const body=h.nextElementSibling,show=body.classList.contains("hidden");
       body.classList.toggle("hidden",!show);
       h.querySelector(".dua-arrow").textContent=show?"▾":"▸";
       if(!show){
-        const lb=body.querySelector(".listen-btn");
-        if(lb&&lb===speakingBtn)stopSpeech();
+        const lb=body.querySelector("button.listen-btn");
+        if(lb&&(lb===speakingBtn||lb===playingBtn))stopSpeech();
       }
     });
-    const lb=h.nextElementSibling.querySelector(".listen-btn");
-    if(lb)lb.addEventListener("click",()=>speakArabic(getArabic(items[i]),lb));
+    const lb=h.nextElementSibling.querySelector("button.listen-btn");
+    if(lb)lb.addEventListener("click",()=>{
+      const title=getTitle?getTitle(items[i]):null;
+      if(title)lb.dataset.title=title;
+      if(title&&DUA_AUDIO[title])playVoiceover(title,getArabic(items[i]),lb);
+      else speakArabic(getArabic(items[i]),lb);
+    });
   });
 }
 
@@ -882,9 +952,9 @@ function renderDuas(){
   const items=DUAS.filter(d=>d[5]==="ALL"||d[5]===wanted);
   $("duaList").innerHTML=items.map(d=>
     duaHeadHtml(d[0],d[1])+
-    '<div class="dua-body hidden">'+listenHtml()+'<div class="arabic">'+esc(d[2])+'</div>'+
+    '<div class="dua-body hidden">'+listenHtml(d[0])+'<div class="arabic">'+esc(d[2])+'</div>'+
     '<div class="urdu">'+esc(d[3])+'</div><div class="ref urdu">— '+esc(d[4])+'</div></div>').join("");
-  wireCollapsible($("duaList"),items,d=>d[2]);
+  wireCollapsible($("duaList"),items,d=>d[2],d=>d[0]);
 }
 
 
@@ -901,14 +971,14 @@ function renderZiyarat(){
   $("ziyaratList").innerHTML=items.map(i=>{
     const note=ur()?i.note_ur:i.note_en;
     return duaHeadHtml(i.title_en,i.title_ur)+
-    '<div class="dua-body hidden">'+listenHtml()+
+    '<div class="dua-body hidden">'+listenHtml(i.title_en)+
     (note?'<div class="small" style="margin-bottom:6px">'+esc(note)+'</div>':'')+
     '<div class="arabic">'+esc(i.arabic)+'</div>'+
     (i.urdu_is_summary?'<div class="ref urdu">'+T("Urdu summary of meaning:","اردو خلاصۂ مفہوم:")+'</div>':'')+
     '<div class="urdu">'+esc(i.urdu)+'</div>'+
     '<div class="ref urdu">— '+esc(ur()?i.source_ur:i.source_en)+'</div></div>';
   }).join("");
-  wireCollapsible($("ziyaratList"),items,i=>i.arabic);
+  wireCollapsible($("ziyaratList"),items,i=>i.arabic,i=>i.title_en);
 }
 
 // ---------- v1.19 first-visit fiqah + language chooser ----------
