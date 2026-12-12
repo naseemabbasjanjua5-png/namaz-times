@@ -80,6 +80,15 @@ no personal data.
   Ali Akbar (Beloved Late Father) is now one small horizontal card (photo left, text right, dua below) and themed
   per fiqah (Jafari/Hanafi emerald+gold, Shafi navy+champagne
   gold), on Android and the web version.
+- **Dua audio** (v1.23) — small duas (all daily duas + Ayat
+  al-Kursi, last two ayat of Al-Baqarah, Durood Ibrahim, dua
+  after Fajr) carry an embedded male voiceover (AI-generated
+  voice reading the Arabic text, slow pace — not a reciter
+  recording). Big duas/ziyarat (Ziyarat-e-Ashura, Dua Kumayl,
+  Ziyarat-e-Waritha, Surah Al-Mulk) have a primary
+  "▶ YouTube par sunein" button linking to recitations by Ali
+  Fani, Abather Alhalwachi and Mishary Rashid Alafasy, with the
+  device voice as offline option.
 
 ## Install
 1. Download `Namaz-Times.apk.b64` from this repository and decode it
@@ -104,8 +113,12 @@ Recordings from Wikimedia Commons (verified for fiqah-correct wording):
 - Shafi / Ahle Hadees azan — Aaqib Azeez (via Atcovi), CC0
 - Sunni Fajr azan — Besim Azemi / Islamic Center Malmö, CC BY 3.0
 
-Dua/Ziyarat Listen: device Arabic text-to-speech voice, not a
-recording.
+Dua voiceover (small duas): AI-generated male voice reading the
+Arabic text — not a reciter recording. Big duas/ziyarat link to
+YouTube recitations by Ali Fani (Ziyarat-e-Ashura, Dua Kumayl),
+Abather Alhalwachi (Ziyarat-e-Waritha) and Mishary Rashid Alafasy
+(Surah Al-Mulk); device Arabic text-to-speech remains the offline
+option for those.
 
 ## Photo credits
 Background photos from Wikimedia Commons:
