@@ -68,6 +68,14 @@ no personal data.
   Al-Mulk) with Arabic, Urdu translation and sources; new golden
   crescent app icon on deep emerald.
 
+- **Aligned duas + Listen** (v1.19) — Daily duas and Ziyarat lists
+  properly aligned (English left, Urdu right, no mixed wrapping);
+  every dua/ziyarat has ▶ Listen (device voice) / ⏹ Stop using the
+  phone's own Arabic text-to-speech voice (not a reciter recording;
+  no freely-licensed recitations exist for Kumayl/Ashura, and
+  copyrighted ones are not redistributed). Long texts like Dua
+  Kumayl and Ziyarat-e-Ashura play phrase by phrase.
+
 ## Install
 1. Download `Namaz-Times.apk.b64` from this repository and decode it
    (the app itself does this automatically when updating), or install
@@ -90,6 +98,9 @@ Recordings from Wikimedia Commons (verified for fiqah-correct wording):
 - Hanafi azan — Sabah Fakhri, public domain
 - Shafi / Ahle Hadees azan — Aaqib Azeez (via Atcovi), CC0
 - Sunni Fajr azan — Besim Azemi / Islamic Center Malmö, CC BY 3.0
+
+Dua/Ziyarat Listen: device Arabic text-to-speech voice, not a
+recording.
 
 ## Photo credits
 Background photos from Wikimedia Commons:
