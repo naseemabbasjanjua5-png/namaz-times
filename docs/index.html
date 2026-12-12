@@ -82,18 +82,51 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 .adj button{width:52px;height:44px;border-radius:12px;border:0;background:#e8b84b;font-size:20px;font-weight:800;cursor:pointer}
 footer{text-align:center;margin-top:22px}
 .hidden{display:none}
-.dua-head{width:100%;text-align:left;background:none;border:0;color:#e8b84b;font-size:17px;font-weight:700;padding:12px 2px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.08)}
+/* v1.19 aligned dua/ziyarat rows: arrow fixed, English left column,
+   Urdu right column (RTL) — no mixed-direction wrapping */
+.dua-head{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;color:#e8b84b;font-size:17px;font-weight:700;padding:12px 2px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.08)}
+.dua-arrow{flex:0 0 22px;text-align:center}
+.dua-en{flex:1;text-align:left;direction:ltr}
+.dua-ur{flex:1;text-align:right;direction:rtl;line-height:1.7}
+html[dir="rtl"] .dua-head{text-align:right}
 .dua-body{padding:4px 2px 12px}
+.listen-btn{display:block;width:100%;padding:12px;margin:8px 0 4px;border:0;border-radius:14px;background:#e8b84b;color:#24300f;font-size:16px;font-weight:800;cursor:pointer}
+.listen-note{font-size:12.5px;opacity:.85;margin:2px 2px 6px}
 .tasbeeh-count{font-size:64px;font-weight:800;text-align:center;line-height:1.1}
 .tasbeeh-dhikr{font-size:30px;color:#e8b84b;text-align:center;direction:rtl;line-height:1.9}
 .chiprow{display:flex;gap:8px;margin-top:10px}
 .chiprow button{flex:1;padding:11px 2px;border-radius:12px;border:1px solid rgba(232,184,75,.6);background:transparent;color:#f5f0e1;font-weight:700;cursor:pointer;font-size:14px}
 #qiblaDial{display:block;margin:0 auto}
+/* v1.19 first-visit fiqah chooser overlay */
+#onboard{position:fixed;inset:0;z-index:50;overflow-y:auto;background:linear-gradient(180deg,rgba(4,26,22,.94),rgba(3,20,17,.98));padding:34px 18px}
+#onboard .inner{max-width:520px;margin:0 auto;text-align:center}
+#onboard h1{font-size:40px}
+#onboard .sub{opacity:.92;margin-top:8px;line-height:1.55}
+#onboard h2{color:#e8b84b;margin:22px 0 10px}
+.ob-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;margin-top:12px;border-radius:18px;border:1px solid rgba(232,184,75,.45);background:rgba(6,44,36,.92);color:#f5f0e1;cursor:pointer}
+.ob-card.on{border:3px solid #e8b84b}
+.ob-card img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:0 0 64px;background:#0a3a31}
+.ob-name{font-size:20px;font-weight:800}
+.ob-desc{opacity:.85;font-size:14px;margin-top:2px}
+#obContinue:disabled{opacity:.45}
 input.custom{flex:1;padding:12px;border-radius:12px;border:1px solid rgba(232,184,75,.5);background:rgba(255,255,255,.08);color:#f5f0e1;font-size:16px;min-width:0}
 </style>
 </head>
 <body data-fiqah="JAFARI">
 <div id="bg"></div><div id="scrim"></div>
+<div id="onboard" class="hidden"><div class="inner">
+  <h1 id="obTitle">Namaz Times</h1>
+  <div class="sub" id="obSub">Exact namaz times for your location, with azan and reminders.</div>
+  <h2 id="obLangHead">Language / زبان</h2>
+  <div class="seg" id="obLangSeg">
+    <button data-lang="en">English</button>
+    <button data-lang="ur">اردو</button>
+  </div>
+  <h2 id="obFiqahHead">Choose your fiqah</h2>
+  <div id="obCards"></div>
+  <button class="btn" id="obContinue" disabled>Continue →</button>
+  <div class="small" id="obNote" style="margin-top:10px">You can change fiqah and language later in Settings (gear icon at the top).</div>
+</div></div>
 <div class="wrap">
 <header>
   <h1 id="appTitle">Namaz Times</h1>
@@ -249,6 +282,7 @@ input.custom{flex:1;padding:12px;border-radius:12px;border:1px solid rgba(232,18
     Times calculated in your browser from your location. Mosque list: OpenStreetMap (may be incomplete in some areas).
     Background photos: Wikimedia Commons — Imam Reza shrine by khamenei.ir (CC BY 4.0); Kaaba &amp; Masjid an-Nabawi by Adli Wahid (CC BY-SA 4.0).
     Azan recordings: Master Hussein Sobhdel (CC BY-SA 4.0), Sabah Fakhri (public domain), Aaqib Azeez via Atcovi (CC0),
+    Dua/Ziyarat Listen uses your device's own Arabic text-to-speech voice (device voice, not a reciter recording).
     Besim Azemi / Islamic Center Malmö (CC BY 3.0) — via Wikimedia Commons.
     No ads, no account. Anonymous install counter only — no personal data.
   </div>
@@ -413,7 +447,6 @@ function applyLang(){
   document.querySelectorAll("#fiqahSeg button").forEach(b=>{
     b.textContent=ur()?FIQAH[b.dataset.f].ur:FIQAH[b.dataset.f].label;
   });
-  duaFiqahBuilt=null; ziyaratBuilt=null;
   if(typeof tasbeehRender==="function")tasbeehRender();
 }
 
@@ -732,22 +765,113 @@ $("tasbeehSetCustom").addEventListener("click",()=>{
 });
 tasbeehRender();
 
+// ---------- v1.19: Dua/Ziyarat listen (device voice TTS) ----------
+// No freely-licensed recitation recordings were found for Dua Kumayl /
+// Ziyarat Ashura (Wikimedia Commons / Openverse checked), and
+// copyrighted recitations must not be redistributed — so Listen uses
+// the device's own Arabic text-to-speech voice, clearly labelled.
+function chunkArabic(text){
+  const MAX=200;
+  const s=String(text||"").replace(/ﷺ/g,"صلى الله عليه وسلم").replace(/\s+/g," ").trim();
+  if(!s)return [];
+  const phrases=[];let cur="";
+  for(const c of s){cur+=c;if("۔.،؛؟!?:".includes(c)){const p=cur.trim();if(p)phrases.push(p);cur="";}}
+  if(cur.trim())phrases.push(cur.trim());
+  const out=[];let acc="";
+  for(const phrase of phrases){
+    if(phrase.length>MAX){
+      if(acc){out.push(acc);acc="";}
+      let rest=phrase;
+      while(rest.length>MAX){
+        let cut=rest.lastIndexOf(" ",MAX);if(cut<=0)cut=MAX;
+        out.push(rest.slice(0,cut).trim());rest=rest.slice(cut).trim();
+      }
+      if(rest)acc=rest;
+    }else if(!acc){acc=phrase;}
+    else if(acc.length+1+phrase.length<=MAX){acc+=" "+phrase;}
+    else{out.push(acc);acc=phrase;}
+  }
+  if(acc)out.push(acc);
+  return out;
+}
+let speakingBtn=null;
+const listenLabel=()=>T("▶ Listen (device voice)","▶ سنیں (آلہ کی آواز)");
+const stopLabel=()=>T("⏹ Stop","⏹ روکیں");
+function stopSpeech(){
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+  if(speakingBtn)speakingBtn.textContent=listenLabel();
+  speakingBtn=null;
+}
+function speakArabic(text,btn){
+  if(btn===speakingBtn){stopSpeech();return;}
+  stopSpeech();
+  if(!("speechSynthesis" in window)){
+    btn.textContent=T("Voice not available in this browser","اس براؤزر میں آواز دستیاب نہیں");
+    return;
+  }
+  const chunks=chunkArabic(text);
+  if(!chunks.length)return;
+  const voices=speechSynthesis.getVoices();
+  const arVoice=voices.find(v=>/^ar([-_]|$)/i.test(v.lang||""));
+  speakingBtn=btn;btn.textContent=stopLabel();
+  chunks.forEach((chunk,i)=>{
+    const u=new SpeechSynthesisUtterance(chunk);
+    u.lang=arVoice?arVoice.lang:"ar";
+    if(arVoice)u.voice=arVoice;
+    u.rate=0.85;u.pitch=0.95;
+    if(i===chunks.length-1){
+      u.onend=()=>{if(speakingBtn===btn)stopSpeech();};
+      u.onerror=()=>{if(speakingBtn===btn)stopSpeech();};
+    }
+    speechSynthesis.speak(u);
+  });
+  if(voices.length&&!arVoice){
+    const note=btn.nextElementSibling;
+    if(note)note.textContent=T("No Arabic voice found on this device — install an Arabic voice in your device speech settings for correct pronunciation.",
+      "اس آلہ میں عربی آواز نہیں ملی — درست تلفظ کے لیے آلہ کی اسپیچ ترتیبات سے عربی آواز انسٹال کریں۔");
+  }
+}
+function duaHeadHtml(titleEn,titleUr){
+  return '<button class="dua-head"><span class="dua-arrow">▸</span>'+
+    (ur()?'':'<span class="dua-en">'+esc(titleEn)+'</span>')+
+    '<span class="dua-ur">'+esc(titleUr)+'</span></button>';
+}
+function listenHtml(){
+  return '<button class="listen-btn">'+listenLabel()+'</button>'+
+    '<div class="listen-note">'+T("Device voice reads the Arabic text — not a reciter recording.",
+      "آلہ کی آواز عربی متن پڑھتی ہے — یہ قاری کی ریکارڈنگ نہیں ہے۔")+'</div>';
+}
+function wireCollapsible(listEl,items,getArabic){
+  listEl.querySelectorAll(".dua-head").forEach((h,i)=>{
+    h.addEventListener("click",()=>{
+      const body=h.nextElementSibling,show=body.classList.contains("hidden");
+      body.classList.toggle("hidden",!show);
+      h.querySelector(".dua-arrow").textContent=show?"▾":"▸";
+      if(!show){
+        const lb=body.querySelector(".listen-btn");
+        if(lb&&lb===speakingBtn)stopSpeech();
+      }
+    });
+    const lb=h.nextElementSibling.querySelector(".listen-btn");
+    if(lb)lb.addEventListener("click",()=>speakArabic(getArabic(items[i]),lb));
+  });
+}
+
 // ---------- v1.15: Daily duas ----------
 let duaFiqahBuilt=null;
 function renderDuas(){
-  if(duaFiqahBuilt===fiqah)return;
-  duaFiqahBuilt=fiqah;
+  const key=fiqah+"|"+lang;
+  if(duaFiqahBuilt===key)return;
+  duaFiqahBuilt=key;
+  stopSpeech();
   $("duaSub").textContent="روزانہ کی دعائیں — "+FIQAH[fiqah].ur;
   const wanted=fiqah==="JAFARI"?"JAFARI":"SUNNI";
-  $("duaList").innerHTML=DUAS.filter(d=>d[5]==="ALL"||d[5]===wanted).map(d=>
-    '<button class="dua-head">▸ '+(ur()?esc(d[1]):esc(d[0])+' · '+esc(d[1]))+'</button>'+
-    '<div class="dua-body hidden"><div class="arabic">'+esc(d[2])+'</div>'+
+  const items=DUAS.filter(d=>d[5]==="ALL"||d[5]===wanted);
+  $("duaList").innerHTML=items.map(d=>
+    duaHeadHtml(d[0],d[1])+
+    '<div class="dua-body hidden">'+listenHtml()+'<div class="arabic">'+esc(d[2])+'</div>'+
     '<div class="urdu">'+esc(d[3])+'</div><div class="ref urdu">— '+esc(d[4])+'</div></div>').join("");
-  document.querySelectorAll(".dua-head").forEach(h=>h.addEventListener("click",()=>{
-    const body=h.nextElementSibling,show=body.classList.contains("hidden");
-    body.classList.toggle("hidden",!show);
-    h.textContent=(show?"▾ ":"▸ ")+h.textContent.slice(2);
-  }));
+  wireCollapsible($("duaList"),items,d=>d[2]);
 }
 
 
@@ -760,27 +884,85 @@ function renderZiyarat(){
   ziyaratBuilt=key;
   $("ziyaratSub").textContent=T("Ziyarat & special duas — ","زیارت و خاص دعائیں — ")+FIQAH[fiqah].ur;
   const items=fiqah==="JAFARI"?ZIYARAT.jafari:ZIYARAT.sunni;
+  stopSpeech();
   $("ziyaratList").innerHTML=items.map(i=>{
     const note=ur()?i.note_ur:i.note_en;
-    return '<button class="dua-head">▸ '+(ur()?esc(i.title_ur):esc(i.title_en)+' · '+esc(i.title_ur))+'</button>'+
-    '<div class="dua-body hidden">'+
+    return duaHeadHtml(i.title_en,i.title_ur)+
+    '<div class="dua-body hidden">'+listenHtml()+
     (note?'<div class="small" style="margin-bottom:6px">'+esc(note)+'</div>':'')+
     '<div class="arabic">'+esc(i.arabic)+'</div>'+
     (i.urdu_is_summary?'<div class="ref urdu">'+T("Urdu summary of meaning:","اردو خلاصۂ مفہوم:")+'</div>':'')+
     '<div class="urdu">'+esc(i.urdu)+'</div>'+
     '<div class="ref urdu">— '+esc(ur()?i.source_ur:i.source_en)+'</div></div>';
   }).join("");
-  document.querySelectorAll("#ziyaratList .dua-head").forEach(h=>h.addEventListener("click",()=>{
-    const body=h.nextElementSibling,show=body.classList.contains("hidden");
-    body.classList.toggle("hidden",!show);
-    h.textContent=(show?"▾ ":"▸ ")+h.textContent.slice(2);
+  wireCollapsible($("ziyaratList"),items,i=>i.arabic);
+}
+
+// ---------- v1.19 first-visit fiqah + language chooser ----------
+// First visit: choose fiqah (and language) BEFORE the main screen,
+// like the Android onboarding. Existing users (fiqah already saved)
+// are not asked again.
+let obSelected=null;
+const OB_DESC={JAFARI:["Holy shrine theme · Maghrib after sunset","مقدس روضہ تھیم · مغرب غروب کے بعد"],
+HANAFI:["Madina theme · Karachi timetable","مدینہ تھیم · کراچی اوقات"],
+SHAFI:["Makkah theme · standard Asr","مکہ تھیم · معیاری عصر"]};
+function obTexts(){
+  $("obTitle").textContent=T("Namaz Times","نماز کے اوقات");
+  $("obSub").textContent=T("Exact namaz times for your location, with azan and reminders.",
+    "آپ کی جگہ کے لیے نماز کے درست اوقات، اذان اور یاد دہانی کے ساتھ۔");
+  $("obFiqahHead").textContent=T("Choose your fiqah","اپنا فقہ منتخب کریں");
+  $("obContinue").textContent=T("Continue →","آگے بڑھیں ←");
+  $("obNote").textContent=T("You can change fiqah and language later in Settings (gear icon at the top).",
+    "آپ بعد میں ترتیبات (اوپر والے گیئر آئیکن) سے فقہ اور زبان تبدیل کر سکتے ہیں۔");
+  document.querySelectorAll("#obLangSeg button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+  document.querySelectorAll(".ob-card").forEach(c=>{
+    const f=c.dataset.f;
+    c.querySelector(".ob-name").textContent=(ur()?FIQAH[f].ur:FIQAH[f].label)+(f===obSelected?"  ✓":"");
+    c.querySelector(".ob-desc").textContent=ur()?OB_DESC[f][1]:OB_DESC[f][0];
+    c.classList.toggle("on",f===obSelected);
+  });
+  $("obContinue").disabled=!obSelected;
+}
+function initOnboarding(){
+  let savedFiqah=null;
+  try{savedFiqah=localStorage.getItem("nt_fiqah");}catch(e){}
+  if(store.get("onboarded",false)||savedFiqah){
+    if(!store.get("onboarded",false))store.set("onboarded",true);
+    return;
+  }
+  const wrap=$("obCards");
+  ["JAFARI","HANAFI","SHAFI"].forEach(f=>{
+    const b=document.createElement("button");
+    b.className="ob-card";b.dataset.f=f;
+    b.innerHTML='<img alt=""><span><span class="ob-name"></span><div class="ob-desc"></div></span>';
+    b.addEventListener("click",()=>{
+      obSelected=f;fiqah=f;setBackground();obTexts();
+    });
+    wrap.appendChild(b);
+    assetUrl(FIQAH[f].bg,"image/jpeg").then(u=>{b.querySelector("img").src=u;}).catch(()=>{});
+  });
+  document.querySelectorAll("#obLangSeg button").forEach(b=>b.addEventListener("click",()=>{
+    lang=b.dataset.lang;store.set("lang",lang);
+    document.documentElement.lang=ur()?"ur":"en";
+    document.documentElement.dir=ur()?"rtl":"ltr";
+    obTexts();
   }));
+  $("obContinue").addEventListener("click",()=>{
+    if(!obSelected)return;
+    fiqah=obSelected;
+    store.set("fiqah",fiqah);store.set("lang",lang);store.set("onboarded",true);
+    $("onboard").classList.add("hidden");
+    setBackground();render();useLocation(false);
+  });
+  $("onboard").classList.remove("hidden");
+  obTexts();
 }
 
 // ---------- Init ----------
 setBackground();
 assetUrl("assets/dedication_photo.jpg.b64","image/jpeg").then(u=>{const i=$("dedPhoto");if(i)i.src=u;}).catch(()=>{});
 assetUrl("assets/icon.png.b64","image/png").then(u=>{const l=$("appleIcon");if(l)l.href=u;}).catch(()=>{});
+initOnboarding();
 render();
 setInterval(render,1000);
 useLocation(false);
