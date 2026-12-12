@@ -21,6 +21,12 @@ Exact namaz (prayer) times for wherever you are, with reminders
   farman/hadith about namaz according to your fiqah, with references.
 - **Nearest mosque** finder with distance and directions.
 - **Reminders** 10 minutes before Fajr, Zuhr, Asr, Maghrib and Isha.
+- **Azan at exact namaz time** (v1.5) — full azan recording according
+  to your fiqah: Jafari azan includes "Ashhadu anna Aliyyan
+  waliyyullah" and "Hayya 'ala khayril 'amal"; Hanafi and
+  Shafi / Ahle Hadees azan (different voices) include
+  "As-salatu khayrun minan-nawm" in Fajr. Toggle + Play azan preview
+  on the main screen; Stop from the notification.
 - **Internet updates** — the app checks this repository for new
   versions and notifies you when an update is available.
 
@@ -37,6 +43,13 @@ Exact namaz (prayer) times for wherever you are, with reminders
 `version.json` in this repository describes the latest release.
 Installed apps (v1.4+) check it automatically and notify the user
 when a newer version is published here.
+
+## Azan audio credits
+Recordings from Wikimedia Commons (verified for fiqah-correct wording):
+- Jafari azan — Saeed Hatamzadeh-Varmazyar, CC BY-SA 4.0
+- Hanafi azan — Sabah Fakhri, public domain
+- Shafi / Ahle Hadees azan — Aaqib Azeez (via Atcovi), CC0
+- Sunni Fajr azan — Besim Azemi / Islamic Center Malmö, CC BY 3.0
 
 ## Photo credits
 Background photos from Wikimedia Commons:
