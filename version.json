@@ -1,8 +1,8 @@
 {
-  "versionCode": 7,
-  "versionName": "1.6",
+  "versionCode": 8,
+  "versionName": "1.7",
   "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "Settings moved to the gear icon at the top of the screen. Location now updates automatically in the background (no Refresh button), and longitude/latitude are no longer shown — just your city. Roman Urdu words are now shown in Urdu script.",
+  "notes": "Settings gear icon is now small and neatly aligned at the top. The special day section has moved above the Next namaz countdown.",
   "released": "2026-12-12",
-  "sha256": "68fcdad99640b2b07fa9c548855b82fcd564eb70e6b125bade32a8752835d6c7"
+  "sha256": "66fe3174010e7fe08f18e33b3fc86475b3a5b51139a01816851451d4937f242f"
 }

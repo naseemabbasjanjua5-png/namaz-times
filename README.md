@@ -27,10 +27,12 @@ Exact namaz (prayer) times for wherever you are, with reminders
   Shafi / Ahle Hadees azan (different voices) include
   "As-salatu khayrun minan-nawm" in Fajr. Toggle + Play azan preview
   in Settings (gear icon at the top); Stop from the notification.
-- **Clean main screen** (v1.6) — all settings (reminders, azan,
-  Islamic date adjustment, fiqah, updates) live behind the gear icon
-  at the top-right; location updates automatically in the background
-  and only your city is shown. Roman Urdu words appear in Urdu script.
+- **Clean main screen** (v1.6, refined v1.7) — all settings (reminders,
+  azan, Islamic date adjustment, fiqah, updates) live behind the small
+  gear icon at the top-right; location updates automatically in the
+  background and only your city is shown. Roman Urdu words appear in
+  Urdu script. The special day section sits above the Next namaz
+  countdown.
 - **Internet updates** — the app checks this repository for new
   versions and notifies you when an update is available.
 
