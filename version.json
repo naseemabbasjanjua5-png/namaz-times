@@ -1,8 +1,1 @@
-{
-  "versionCode": 11,
-  "versionName": "1.10",
-  "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "Settings now shows how many people are using this app (anonymous counter, no personal data).",
-  "released": "2026-12-12",
-  "sha256": "91cc4070614dc47afe5760b1b8cc154b4aa90b8392c616e750c7dc5e6099a6df"
-}
+{"apkUrl":"https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64","notes":"Smaller Settings gear button at the top-right.","released":"2026-12-12","sha256":"d11b00ef31d1710cb1af79cba1549a096bb16e853913f4c392d98a6691772ca2","versionCode":12,"versionName":"1.11"}

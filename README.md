@@ -30,7 +30,7 @@ no personal data.
   in Settings (gear icon at the top); Stop from the notification.
 - **Jafari azan** (v1.8) — classic slow melodic Iranian azan by
   Master Hussein Sobhdel.
-- **Clean main screen** (v1.6, refined v1.7–v1.9) — all settings
+- **Clean main screen** (v1.6, refined v1.7–v1.11) — all settings
   (reminders, azan, Islamic date adjustment, fiqah, updates) live
   behind the small gear icon at the top-right; location updates
   automatically in the background and only your city is shown, with a
