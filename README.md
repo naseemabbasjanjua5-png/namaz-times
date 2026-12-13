@@ -4,6 +4,8 @@ Exact namaz (prayer) times for wherever you are, with reminders
 10 minutes before each prayer. Free, no ads, no account. Anonymous install counter only —
 no personal data.
 
+Latest version: v1.25 — azan/reminder alarm-clock fix + Settings azan check & test buttons.
+
 ## Features
 - **Location first** — prayer times calculated on your phone from your
   GPS location and timezone, correct anywhere in the world.
