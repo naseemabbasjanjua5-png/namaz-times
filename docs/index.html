@@ -64,6 +64,17 @@ body[data-fiqah="SHAFI"] .ded-photo{border-color:#e7ce8b}
 .row{display:flex;justify-content:space-between;align-items:center;padding:9px 2px;border-bottom:1px solid rgba(255,255,255,.08);font-size:19px}
 .row:last-child{border-bottom:0}
 .row.today{color:#e8b84b;font-weight:800}
+.timecol{text-align:right}.timecol b{display:block;font-size:19px}
+.timecol .ends{display:block;font-size:12px;opacity:.75;font-weight:400}
+.sunbar{margin-top:12px}.sunlabels{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#e8b84b;font-weight:700;font-size:13px}
+.sunlabels span{max-width:49%}
+.suntrack{display:flex;align-items:center;gap:4px;margin-top:6px}
+.sunelapsed{height:12px;border-radius:7px;background:linear-gradient(90deg,#f0a03c,#fad76e)}
+.sunremain{height:12px;border-radius:7px;background:rgba(255,255,255,.28)}
+.sunday{text-align:center;font-size:12px;opacity:.8;margin-top:4px}
+td .end{display:block;font-size:10px;opacity:.7}
+.fiqh-body{white-space:pre-line;line-height:1.75;font-size:15px;padding:6px 2px 10px}
+.fiqh-body.ur{direction:rtl;text-align:right}
 .ur{direction:rtl;font-size:20px}
 button.btn{display:block;width:100%;padding:15px;margin-top:12px;border:0;border-radius:16px;background:#e8b84b;color:#24300f;font-size:17px;font-weight:800;cursor:pointer}
 button.btn.secondary{background:rgba(255,255,255,.12);color:#f5f0e1;border:1px solid rgba(232,184,75,.5)}
@@ -174,7 +185,8 @@ input.custom{flex:1;padding:12px;border-radius:12px;border:1px solid rgba(232,18
 <section class="card">
   <h2 id="todayHead">Today's namaz times</h2>
   <div id="todayTimes"></div>
-  <div class="small" id="sunrise"></div>
+  <div class="small" id="waqtNote" style="margin-top:8px"></div>
+  <div class="sunbar" id="sunBar"></div>
 </section>
 
 <section class="card">
@@ -244,6 +256,13 @@ input.custom{flex:1;padding:12px;border-radius:12px;border:1px solid rgba(232,18
   <div id="ziyaratList"></div>
 </section>
 
+<section class="card">
+  <h2 id="fiqhHead">Wuzu, Ghusl &amp; Namaz-e-Janaza — وضو، غسل، نمازِ جنازہ</h2>
+  <div class="center urdu" id="fiqhSub" style="text-align:center"></div>
+  <div id="fiqhList"></div>
+  <div class="small center" id="fiqhFoot" style="margin-top:8px"></div>
+</section>
+
 <section class="card dedication">
   <div class="ded-top">
     <img class="ded-photo" id="dedPhoto" alt="Ali Akbar">
@@ -296,7 +315,7 @@ input.custom{flex:1;padding:12px;border-radius:12px;border:1px solid rgba(232,18
     Times calculated in your browser from your location. Mosque list: OpenStreetMap (may be incomplete in some areas).
     Background photos: Wikimedia Commons — Imam Reza shrine by khamenei.ir (CC BY 4.0); Kaaba &amp; Masjid an-Nabawi by Adli Wahid (CC BY-SA 4.0).
     Azan recordings: Master Hussein Sobhdel (CC BY-SA 4.0), Sabah Fakhri (public domain), Aaqib Azeez via Atcovi (CC0),
-    Small duas carry an embedded male voiceover (AI-generated voice reading the Arabic text, not a reciter recording); big duas/ziyarat link to YouTube recitations by Ali Fani, Abather Alhalwachi and Mishary Rashid Alafasy, with your device's Arabic text-to-speech voice as offline option.
+    Small duas: real recitation by Muhammad Jumah for OpenDua (CC BY 4.0, opendua.org) for 17 duas; 3 duas use an AI-generated voice (labelled in the app); big duas/ziyarat link to YouTube recitations by Ali Fani, Abather Alhalwachi and Mishary Rashid Alafasy, with your device's Arabic text-to-speech voice as offline option.
     Besim Azemi / Islamic Center Malmö (CC BY 3.0) — via Wikimedia Commons.
     No ads, no account. Anonymous install counter only — no personal data.
   </div>
@@ -349,13 +368,13 @@ function asrTime(jd,portion,lat,factor){
 function compute(jd,portion,lat,f){
   const noon=fix24(12-sunPosition(jd+portion)[1]);
   return [angleTime(jd,portion,lat,f.fajr,false),angleTime(jd,portion,lat,0.833,false),noon,
-          asrTime(jd,portion,lat,f.asr),angleTime(jd,portion,lat,f.maghrib,true),angleTime(jd,portion,lat,f.isha,true)];
+          asrTime(jd,portion,lat,f.asr),angleTime(jd,portion,lat,f.maghrib,true),angleTime(jd,portion,lat,f.isha,true),angleTime(jd,portion,lat,0.833,true)];
 }
 function julian(y,m,d){ if(m<=2){y--;m+=12;} const a=Math.floor(y/100),b=2-a+Math.floor(a/4);
   return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+b-1524.5; }
 function timesMinutes(y,m,d,lat,lon,tz,fiqahKey){
   const f=FIQAH[fiqahKey], jd=julian(y,m,d)-lon/(15*24), approx=compute(jd,0.5,lat,f), out=[];
-  for(let i=0;i<6;i++){
+  for(let i=0;i<7;i++){
     const refined=compute(jd,approx[i]/24,lat,f)[i];
     out.push(Math.round(fix24(refined+tz-lon/15)*60)%1440);
   }
@@ -363,6 +382,18 @@ function timesMinutes(y,m,d,lat,lon,tz,fiqahKey){
 }
 const fmt12=min=>{const h=Math.floor(min/60)%24,m=min%60;return ((h%12)||12)+":"+String(m).padStart(2,"0")+" "+(h<12?"AM":"PM");};
 const fmt24=min=>String(Math.floor(min/60)%24).padStart(2,"0")+":"+String(min%60).padStart(2,"0");
+// v1.26 waqt end (intiha), fiqah-correct — mirrors PrayerCalculator.java
+const midnightShari=(t,nextFajr)=>t[6]+Math.floor(((nextFajr+1440)-t[6])/2);
+const thirdNight=(t,nextFajr)=>t[6]+Math.floor(((nextFajr+1440)-t[6])/3);
+function endMinutes(t,fiqahKey,nextFajr){
+  const mid=midnightShari(t,nextFajr);
+  if(fiqahKey==="JAFARI")return[t[1],t[6],t[6],mid,mid];
+  return[t[1],t[3],t[6],t[5],nextFajr+1440];
+}
+function tomorrowFajr(now){
+  const tm=new Date(now);tm.setDate(tm.getDate()+1);
+  return timesMinutes(tm.getFullYear(),tm.getMonth()+1,tm.getDate(),place.lat,place.lon,tzHours(),fiqah)[0];
+}
 
 // ---------- Hijri tabular civil calendar (ported from HijriDate.java) ----------
 function gregToJdn(y,m,d){const a=Math.floor((14-m)/12),yy=y+4800-a,mm=m+12*a-3;
@@ -435,6 +466,7 @@ function applyLang(){
   set("ttHead","Next 30 days timetable","اگلے 30 دن کے اوقات");
   set("ziyaratHead","Ziyarat & special duas — زیارت و خاص دعائیں","زیارت و خاص دعائیں");
   set("duasHead","Daily duas — روزانہ کی دعائیں","روزانہ کی دعائیں");
+  set("fiqhHead","Wuzu, Ghusl & Namaz-e-Janaza — وضو، غسل، نمازِ جنازہ","وضو، غسل اور نمازِ جنازہ");
   set("thDate","Date","تاریخ");set("thFajr","Fajr","فجر");set("thZuhr","Zuhr","ظہر");
   set("thAsr","Asr","عصر");set("thMaghrib","Maghrib","مغرب");set("thIsha","Isha","عشاء");
   set("settingsHead","⚙ Settings","⚙ ترتیبات");
@@ -508,10 +540,23 @@ function render(){
    $("nextPrayer").textContent=T("Next: ","اگلی نماز: ")+label+" — "+fmt12(target.getHours()*60+target.getMinutes());
   const diff=Math.max(0,Math.floor((target-now)/1000));
   $("countdown").textContent=T("in ","")+Math.floor(diff/3600)+":"+String(Math.floor(diff/60)%60).padStart(2,"0")+":"+String(diff%60).padStart(2,"0")+(ur()?" میں":"");
-  // Today's times
-  $("todayTimes").innerHTML=NAMES.map((n,i)=>
-    '<div class="row'+(i===nextIdx?" today":"")+'"><span>'+n+' <span class="ur">'+URDU[i]+'</span></span><b>'+fmt12(t[IDX[i]])+'</b></div>').join("");
-  $("sunrise").textContent=T("Sunrise (Fajr ends)  ","طلوعِ آفتاب (فجر ختم)  ")+fmt12(t[1]);
+  // Today's times — v1.26 start + waqt end per fiqah
+  const nextFajr=tomorrowFajr(now), ends=endMinutes(t,fiqah,nextFajr);
+  $("todayTimes").innerHTML='<div class="row small"><span>'+T("Namaz","نماز")+'</span><span>'+T("Start → End (waqt)","آغاز ← اختتام (وقت)")+'</span></div>'
+    +NAMES.map((n,i)=>
+    '<div class="row'+(i===nextIdx?" today":"")+'"><span>'+n+' <span class="ur">'+URDU[i]+'</span></span><span class="timecol"><b>'+fmt12(t[IDX[i]])+'</b><span class="ends">'+T("ends ","اختتام ")+fmt12(ends[i])+'</span></span></div>').join("");
+  $("waqtNote").textContent=fiqah==="JAFARI"
+    ?T("Jafari: Zuhr+Asr share one waqt (zawal to sunset) and Maghrib+Isha share one waqt till midnight-e-shari ("+fmt12(midnightShari(t,nextFajr))+"). Praying each at its own beginning is best.",
+       "جعفری: ظہر و عصر کا مشترکہ وقت (زوال تا غروب) اور مغرب و عشاء کا مشترکہ وقت نصف شبِ شرعی ("+fmt12(midnightShari(t,nextFajr))+") تک ہے۔ ہر نماز اس کے آغاز میں پڑھنا افضل ہے۔")
+    :T("Isha waqt lasts till Fajr; best before the first third of the night ("+fmt12(thirdNight(t,nextFajr))+"); delaying past midnight-e-shari ("+fmt12(midnightShari(t,nextFajr))+") without excuse is makruh (Hanafi).",
+       "عشاء کا وقت فجر تک ہے؛ بہتر ہے کہ ثلثِ شب ("+fmt12(thirdNight(t,nextFajr))+") سے پہلے پڑھ لیں؛ نصف شبِ شرعی ("+fmt12(midnightShari(t,nextFajr))+") سے بلا عذر تاخیر مکروہ ہے (حنفی)۔");
+  // v1.26 Tuloo-e-Aftab / Ghuroob-e-Aftab bar
+  const prog=Math.max(0,Math.min(1,(nowMin-t[1])/Math.max(1,t[6]-t[1])));
+  const dayLen=Math.max(0,t[6]-t[1]);
+  $("sunBar").innerHTML='<div class="sunlabels"><span>🌅 '+T("Tuloo-e-Aftab ","طلوعِ آفتاب ")+fmt12(t[1])+'</span><span>'+T("Ghuroob-e-Aftab ","غروبِ آفتاب ")+fmt12(t[6])+' 🌇</span></div>'
+    +'<div class="suntrack"><div class="sunelapsed" style="flex:'+Math.max(0.02,prog)+'"></div><span>☀</span><div class="sunremain" style="flex:'+Math.max(0.02,1-prog)+'"></div></div>'
+    +'<div class="sunday">'+T("Day length: ","دن کی مدت: ")+Math.floor(dayLen/60)+T("h "," گھنٹے ")+(dayLen%60)+T("m"," منٹ")
+    +(nowMin<t[1]?T(" · sunrise is ahead"," · طلوع ابھی باقی ہے"):nowMin>t[6]?T(" · sun has set"," · سورج غروب ہو چکا"):T(" · sun is up"," · سورج نکلا ہوا ہے"))+'</div>';
   $("azanDesc").textContent=FIQAH[fiqah].desc;
   // Farman
   const epochDay=Math.floor(Date.UTC(y,m-1,d)/86400000);
@@ -524,8 +569,11 @@ function render(){
   for(let i=0;i<30;i++){
     const dt=new Date(now); dt.setDate(dt.getDate()+i);
     const tt=timesMinutes(dt.getFullYear(),dt.getMonth()+1,dt.getDate(),place.lat,place.lon,tzHours(),fiqah);
+    const nd=new Date(dt);nd.setDate(nd.getDate()+1);
+    const nf=timesMinutes(nd.getFullYear(),nd.getMonth()+1,nd.getDate(),place.lat,place.lon,tzHours(),fiqah)[0];
+    const ee=endMinutes(tt,fiqah,nf);
     rows+='<tr'+(i===0?' class="today"':'')+'><td>'+dt.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+"</td>"+
-      IDX.map(k=>"<td>"+fmt24(tt[k])+"</td>").join("")+"</tr>";
+      IDX.map((k,j)=>"<td>"+fmt24(tt[k])+'<span class="end">–'+fmt24(ee[j])+"</span></td>").join("")+"</tr>";
   }
   $("timetable").innerHTML=rows;
   $("mapsLink").href="https://www.google.com/maps/search/mosque/@"+place.lat+","+place.lon+",14z";
@@ -533,6 +581,7 @@ function render(){
   renderQibla();
   renderDuas();
   renderZiyarat();
+  renderFiqhGuide();
   // Settings state
   document.querySelectorAll("#fiqahSeg button").forEach(b=>b.classList.toggle("on",b.dataset.f===fiqah));
   $("adjVal").textContent=adjust;
@@ -785,6 +834,7 @@ tasbeehRender();
 // reciter recording). BIG duas/ziyarat link out to YouTube
 // recitations (no copyrighted audio downloaded/redistributed);
 // device TTS remains the secondary offline option for big items.
+const AI_VOICE={"For parents":1,"Salawat":1,"Dua al-Faraj — for Imam Mahdi (aj)":1};
 const DUA_AUDIO={
 "On waking up":"assets/dua_waking.m4a.b64",
 "Before sleep":"assets/dua_before_sleep.m4a.b64",
@@ -910,7 +960,9 @@ function listenHtml(title){
   const embedded=!!DUA_AUDIO[title];
   h+='<button class="listen-btn">'+(embedded?voiceoverLabel():listenLabel())+'</button>';
   let note;
-  if(embedded)note=T("Male voiceover reads the Arabic text (AI-generated voice — not a reciter recording).",
+  if(embedded&&!AI_VOICE[title])note=T("Real recitation by Muhammad Jumah for OpenDua (CC BY 4.0). May include opening/closing phrases from Hisn al-Muslim.",
+    "اصل تلاوت: محمد جمعہ برائے OpenDua (CC BY 4.0)۔ حصن المسلم کی ابتدائی/اختتامی عبارات شامل ہو سکتی ہیں۔");
+  else if(embedded)note=T("Male voiceover reads the Arabic text (AI-generated voice — not a reciter recording).",
       "مردانہ آواز عربی متن پڑھتی ہے (مصنوعی آواز — یہ قاری کی ریکارڈنگ نہیں ہے)۔");
   else if(DUA_YOUTUBE[title])note=T("YouTube recitation: "+DUA_YOUTUBE[title][1]+
       " (internet needed). Offline option below uses your device voice — not a reciter recording.",
@@ -942,6 +994,23 @@ function wireCollapsible(listEl,items,getArabic,getTitle){
 
 // ---------- v1.15: Daily duas ----------
 let duaFiqahBuilt=null;
+// ---------- v1.26: per-fiqah Wuzu/Ghusl/Janaza guide ----------
+const FIQH_GUIDE={"JAFARI": [["Wuzu — method (Jafari)", "وضو کا طریقہ (جعفری)", "Wajib: wash face and arms; wipe (masah) front of head and top of feet. Feet are wiped, not washed.\n1. Niyyah of qurbah (nearness to Allah) in the heart.\n2. Wash face top to bottom: hairline to chin, width = thumb to middle finger. Once wajib, twice mustahab, thrice haram.\n3. Wash right arm elbow to fingertips, then left arm the same (top to bottom wajib).\n4. Masah of head: with wetness left on the hand (no fresh water), wipe the front quarter of the head.\n5. Masah of feet: with remaining wetness wipe top of right foot toes to ankle (right hand), then left foot (left hand). Masah over socks/shoes is invalid.\nOrder (tartib) and continuity (muwalat) are wajib. No barrier (nail polish etc.) on skin. Mustahab before: wash hands, rinse mouth/nose, Bismillah.", "واجب: چہرہ اور بازو دھونا؛ سر کے اگلے حصے اور پاؤں کے اوپر مسح۔ پاؤں دھوئے نہیں جاتے، مسح کیا جاتا ہے۔\n1. دل میں قربتِ الٰہی کی نیت۔\n2. چہرہ اوپر سے نیچے: بالوں کی جڑ سے ٹھوڑی تک، چوڑائی انگوٹھے سے درمیانی انگلی تک۔ ایک بار واجب، دو بار مستحب، تین بار حرام۔\n3. پہلے دایاں بازو کہنی سے انگلیوں تک، پھر بایاں بازو اسی طرح۔\n4. سر کا مسح: ہاتھ کی بچی تری سے (نیا پانی نہ لیں) سر کے اگلے چوتھائی حصے پر۔\n5. پاؤں کا مسح: اسی تری سے دائیں پاؤں کے اوپر انگلیوں سے ٹخنے تک، پھر بائیں پاؤں پر۔ موزوں پر مسح درست نہیں۔\nترتیب اور موالات واجب ہیں۔ جلد پر رکاوٹ (نیل پالش وغیرہ) نہ ہو۔", "Sistani, Islamic Laws, Ablution Rulings 235-258 — sistani.org"], ["Ghusl — method (Jafari)", "غسل کا طریقہ (جعفری)", "When wajib: janabah; hayd ends; nifas ends; istihadah (per its rules); touching a dead body after it cooled; ghusl of the deceased; vow/oath.\nTartibi (sequential): 1) Niyyah of qurbah. 2) Wash head and neck completely. 3) Then wash the body — right side then left is better.\nIrtimasi (immersive): with niyyah, immerse the whole body in water at once so water reaches every part.\nContinuity is not required. Remove barriers; water must be pure and lawful.\nAfter ghusl-e-janabah no separate wuzu is needed for namaz.", "واجب کب ہے: جنابت؛ حیض ختم ہونے پر؛ نفاس ختم ہونے پر؛ استحاضہ (اپنے احکام کے مطابق)؛ میت کو چھونے پر؛ میت کو غسل دینا؛ نذر/قسم۔\nترتیبی: 1) قربت کی نیت۔ 2) سر اور گردن مکمل دھوئیں۔ 3) پھر بدن — دایاں پہلو پہلے، پھر بایاں بہتر ہے۔\nارتماسی: نیت کے ساتھ پورا بدن ایک ساتھ پانی میں ڈبو دیں کہ ہر حصے تک پانی پہنچ جائے۔\nموالات شرط نہیں۔ غسلِ جنابت کے بعد نماز کے لیے الگ وضو ضروری نہیں۔", "Sistani, Obligatory Ghusl & Rulings 356-359 — sistani.org"], ["Namaz-e-Janaza (Jafari)", "نمازِ جنازہ (جعفری)", "Wajib for every deceased Muslim (and Muslim child who completed 6 years). After ghusl, tahnit (camphor) and kafan. Standing facing qibla, body on its back in front, head to the right. No ruku, sujud, tashahhud or salam. Wuzu is not required (mustahab). 5 takbeers:\n1. Takbeer → Shahadatayn: Ashhadu an la ilaha illallah wa anna Muhammadan rasulullah.\n2. Takbeer → Salawat: Allahumma salli 'ala Muhammadin wa aali Muhammad.\n3. Takbeer → Allahummaghfir lil-mu'minina wal-mu'minat.\n4. Takbeer → man: Allahummaghfir li-hadhal mayyit; woman: Allahummaghfir li-hadhihil mayyitah.\n5. Takbeer → prayer ends (no salam).\nRaising hands at each takbeer is mustahab. Imam leads with the guardian's (wali's) consent. The body must be present — no janaza-e-ghaybana in this form.", "ہر مسلمان میت (اور 6 سال مکمل کرنے والے مسلمان بچے) پر واجب۔ غسل، حنوط اور کفن کے بعد قبلہ رخ کھڑے ہو کر، میت سامنے پشت کے بل، سر دائیں طرف۔ رکوع، سجدہ، تشہد، سلام نہیں۔ وضو شرط نہیں، مستحب ہے۔ 5 تکبیریں:\n1. تکبیر → شہادتین: أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللهُ وَأَنَّ مُحَمَّدًا رَسُولُ اللهِ\n2. تکبیر → صلوات: اَللّٰهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ وَآلِ مُحَمَّدٍ\n3. تکبیر → اَللّٰهُمَّ اغْفِرْ لِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ\n4. تکبیر → مرد: اَللّٰهُمَّ اغْفِرْ لِهٰذَا الْمَيِّتِ؛ عورت: اَللّٰهُمَّ اغْفِرْ لِهٰذِهِ الْمَيِّتَةِ\n5. تکبیر → نماز ختم (سلام نہیں)۔\nامام ولی کی اجازت سے پڑھائے۔ میت کا سامنے ہونا شرط ہے — غائبانہ جنازہ اس صورت میں نہیں۔", "Sistani, Salat al-Mayyit Rulings 582-600 — sistani.org"]], "HANAFI": [["Wuzu — method (Hanafi)", "وضو کا طریقہ (حنفی)", "Fard are 4 (Qur'an 5:6): 1) wash whole face once (hairline to below chin, earlobe to earlobe); 2) wash both arms including elbows once; 3) masah of at least one-quarter of the head once; 4) wash both feet including ankles once. A hair's breadth left dry = wuzu invalid.\nSunnah method: niyyah + Bismillah; hands to wrists x3; miswak; rinse mouth x3; water into nose x3; face x3; right arm x3 then left; masah of whole head once + ears with same wetness; right foot x3 then left (between toes, heels).\nIntention, order and continuity are sunnah, not fard, in Hanafi fiqh.", "فرض 4 ہیں (سورۃ المائدہ 5:6): 1) پورا چہرہ ایک بار؛ 2) دونوں بازو کہنیوں سمیت ایک بار؛ 3) سر کے چوتھائی حصے کا مسح؛ 4) دونوں پاؤں ٹخنوں سمیت ایک بار۔ بال برابر جگہ خشک رہ جائے تو وضو نہیں ہوتا۔\nسنت طریقہ: نیت و بسم اللہ؛ ہاتھ گٹوں تک 3 بار؛ مسواک؛ کلی 3 بار؛ ناک میں پانی 3 بار؛ چہرہ 3 بار؛ دایاں پھر بایاں بازو 3،3 بار؛ پورے سر و کانوں کا مسح ایک بار؛ دایاں پھر بایاں پاؤں 3،3 بار (انگلیوں کے درمیان اور ایڑیاں)۔\nنیت، ترتیب اور تسلسل سنت ہیں، فرض نہیں۔", "Nur al-Idah / al-Hidaya, Kitab al-Taharat"], ["Ghusl — method (Hanafi)", "غسل کا طریقہ (حنفی)", "When fard: janabah (intercourse; semen discharged with desire, awake or wet dream); hayd ends; nifas ends. Semen without desire = wuzu only. Sunnah ghusl: Jumu'ah, both Eids, ihram, Arafah.\nFard are 3: 1) rinse whole mouth; 2) water into nose up to soft bone; 3) wash entire body once — every hair and skin, no dry spot.\nSunnah method: niyyah + Bismillah; wash hands; wash private parts and impurity; full wuzu; water over head x3, right side x3, left side x3; rub body. The wuzu inside ghusl counts for namaz.", "فرض کب ہے: جنابت (ہمبستری، یا شہوت کے ساتھ منی کا اخراج)؛ حیض ختم ہونے پر؛ نفاس ختم ہونے پر۔ بغیر شہوت منی نکلے تو صرف وضو۔ سنت غسل: جمعہ، عیدین، احرام، عرفہ۔\nفرض 3 ہیں: 1) پورے منہ میں کلی؛ 2) ناک کے نرم حصے تک پانی؛ 3) پورا بدن ایک بار دھونا — کوئی جگہ خشک نہ رہے۔\nسنت طریقہ: نیت و بسم اللہ؛ ہاتھ دھوئیں؛ شرمگاہ و نجاست دھوئیں؛ مکمل وضو؛ سر پر 3 بار، دائیں پہلو پر 3 بار، بائیں پہلو پر 3 بار پانی بہائیں اور بدن ملیں۔ غسل کے اندر کا وضو نماز کے لیے کافی ہے۔", "al-Hidaya / Nur al-Idah, Kitab al-Taharah"], ["Namaz-e-Janaza (Hanafi)", "نمازِ جنازہ (حنفی)", "Fard-e-kifayah. Wuzu and qibla required; rows behind imam; no ruku/sujud. Imam stands level with the chest of the deceased. Hands raised only at the first takbeer. 4 takbeers:\n1. Takbeer → Sana quietly: Subhanakallahumma wa bihamdika wa tabarakasmuka wa ta'ala jadduka wa jalla thana'uka wa la ilaha ghayruk.\n2. Takbeer → Durood-e-Ibrahimi (as in tashahhud).\n3. Takbeer → dua: Allahummaghfir li-hayyina wa mayyitina wa shahidina wa gha'ibina wa saghirina wa kabirina wa dhakarina wa unthana; Allahumma man ahyaytahu minna fa-ahyihi 'alal-Islam, wa man tawaffaytahu minna fa-tawaffahu 'alal-iman.\n4. Takbeer → salam right, then left: As-salamu 'alaykum wa rahmatullah.\nTakbeers are fard; recitations sunnah. No Fatiha as qira'at. Who leads: ruler/deputy, then local masjid imam, then guardian/relatives. Janaza-e-ghaybana is not permitted in Hanafi fiqh — body must be present.", "فرضِ کفایہ۔ وضو اور قبلہ شرط؛ امام میت کے سینے کے برابر کھڑا ہو؛ صفیں امام کے پیچھے؛ رکوع سجدہ نہیں۔ ہاتھ صرف پہلی تکبیر پر اٹھائیں۔ 4 تکبیریں:\n1. تکبیر → ثناء: سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَىٰ جَدُّكَ وَجَلَّ ثَنَاؤُكَ وَلَا إِلٰهَ غَيْرُكَ\n2. تکبیر → درودِ ابراہیمی۔\n3. تکبیر → دعا: اَللّٰهُمَّ اغْفِرْ لِحَيِّنَا وَمَيِّتِنَا وَشَاهِدِنَا وَغَائِبِنَا وَصَغِيرِنَا وَكَبِيرِنَا وَذَكَرِنَا وَأُنْثَانَا، اَللّٰهُمَّ مَنْ أَحْيَيْتَهُ مِنَّا فَأَحْيِهِ عَلَى الْإِسْلَامِ وَمَنْ تَوَفَّيْتَهُ مِنَّا فَتَوَفَّهُ عَلَى الْإِيمَانِ\n4. تکبیر → دائیں پھر بائیں سلام: السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ\nامامت کا زیادہ حق: حاکم/نائب، پھر مقامی مسجد کے امام، پھر ولی/قریبی رشتہ دار۔ حنفی فقہ میں غائبانہ جنازہ جائز نہیں — میت کا موجود ہونا ضروری ہے۔", "Nur al-Idah / al-Hidaya, Bab al-Jana'iz"]], "SHAFI": [["Wuzu — method (Shafi)", "وضو کا طریقہ (شافعی)", "Fard are 6: 1) niyyah in the heart as water first washes the face; 2) wash whole face; 3) wash both arms including elbows; 4) wipe any part of the head; 5) wash both feet including ankles; 6) order (tartib) as above. Continuity (muwalat) is sunnah, not fard.\nSunnah method: Bismillah; hands to wrists x3; miswak; rinse mouth and nose x3; face x3 (niyyah with first wash); right arm x3 then left; wipe whole head once and ears with fresh wetness; right foot x3 then left.", "فرض 6 ہیں: 1) چہرہ دھوتے وقت دل میں نیت؛ 2) پورا چہرہ دھونا؛ 3) دونوں بازو کہنیوں سمیت دھونا؛ 4) سر کے کسی حصے کا مسح؛ 5) دونوں پاؤں ٹخنوں سمیت دھونا؛ 6) اسی ترتیب سے کرنا۔ تسلسل (موالات) سنت ہے، فرض نہیں۔\nسنت طریقہ: بسم اللہ؛ ہاتھ 3 بار؛ مسواک؛ کلی و ناک 3،3 بار؛ چہرہ 3 بار (نیت پہلے دھونے کے ساتھ)؛ دایاں پھر بایاں بازو 3،3 بار؛ پورے سر و کانوں کا مسح؛ دایاں پھر بایاں پاؤں 3،3 بار۔", "Safinat al-Naja; Reliance of the Traveller (Umdat al-Salik)"], ["Ghusl — method (Shafi)", "غسل کا طریقہ (شافعی)", "When fard: janabah (intercourse; semen discharge with or without desire); hayd ends; nifas ends. Washing the deceased is fard-e-kifayah on the living.\nFard are 2: 1) niyyah at the start of washing; 2) water over the entire body — all skin and hair (roots included), no dry spot, no barrier. Mouth/nose rinsing is sunnah, not fard.\nSunnah method: Bismillah; wash hands; wash private parts/impurity; complete wuzu; water over head x3 to the roots; right side then left, rubbing; check navel, ears, folds, between toes.", "فرض کب ہے: جنابت (ہمبستری، یا منی کا اخراج خواہ شہوت کے ساتھ ہو یا بغیر)؛ حیض ختم ہونے پر؛ نفاس ختم ہونے پر۔ میت کو غسل دینا زندوں پر فرضِ کفایہ ہے۔\nفرض 2 ہیں: 1) شروع میں نیت؛ 2) پورے بدن پر پانی بہانا — تمام جلد و بال (جڑوں سمیت)، کوئی جگہ خشک نہ رہے۔ کلی اور ناک میں پانی سنت ہے، فرض نہیں۔\nسنت طریقہ: بسم اللہ؛ ہاتھ دھوئیں؛ شرمگاہ و نجاست دھوئیں؛ مکمل وضو؛ سر پر 3 بار پانی؛ دایاں پھر بایاں پہلو مل کر دھوئیں۔", "Reliance of the Traveller; Safinat al-Naja"], ["Namaz-e-Janaza (Shafi / Ahle Hadees)", "نمازِ جنازہ (شافعی / اہلِ حدیث)", "Fard-e-kifayah. Wuzu, qibla, standing in rows. Imam at the head of a male deceased, middle of a female. Hands raised at every takbeer. 4 takbeers:\n1. Takbeer → Surah al-Fatiha quietly (pillar in Shafi fiqh).\n2. Takbeer → salawat on the Prophet (Durood-e-Ibrahimi is best).\n3. Takbeer → dua for the deceased: Allahummaghfir lahu warhamhu wa 'afihi wa'fu 'anhu wa akrim nuzulahu wa wassi' mudkhalahu... (feminine pronouns for a woman).\n4. Takbeer → short dua (Allahumma la tahrimna ajrahu wa la taftinna ba'dahu waghfir lana wa lahu), then salam right and left.\nWho leads: relatives by closeness, then ruler (Shafi); local imam / person appointed by family (Ahle Hadees practice). Janaza-e-ghaybana is permitted in Shafi fiqh and Ahle Hadees practice (Prophet's prayer for al-Najashi).", "فرضِ کفایہ۔ وضو، قبلہ اور صفوں میں کھڑا ہونا شرط۔ امام مرد میت کے سر کے برابر، عورت میت کے درمیان کے برابر کھڑا ہو۔ ہر تکبیر پر ہاتھ اٹھائیں۔ 4 تکبیریں:\n1. تکبیر → سورۃ الفاتحہ آہستہ سے۔\n2. تکبیر → درودِ ابراہیمی۔\n3. تکبیر → میت کے لیے دعا: اَللّٰهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ وَعَافِهِ وَاعْفُ عَنْهُ وَأَكْرِمْ نُزُلَهُ وَوَسِّعْ مُدْخَلَهُ… (عورت کے لیے مؤنث صیغے)۔\n4. تکبیر → مختصر دعا: اَللّٰهُمَّ لَا تَحْرِمْنَا أَجْرَهُ وَلَا تَفْتِنَّا بَعْدَهُ وَاغْفِرْ لَنَا وَلَهُ، پھر دائیں اور بائیں سلام۔\nامامت کا زیادہ حق (شافعی): قریبی رشتہ دار، پھر حاکم۔ غائبانہ جنازہ شافعی فقہ و اہلِ حدیث عمل میں جائز ہے (نجاشی کے جنازے کی بنیاد پر)۔", "Reliance of the Traveller; Safinat al-Naja"]]};
+let fiqhBuilt="";
+function renderFiqhGuide(){
+  const key=fiqah+"|"+lang;
+  if(fiqhBuilt===key)return;
+  fiqhBuilt=key;
+  $("fiqhSub").textContent=T("Method according to ","طریقہ بمطابق ")+FIQAH[fiqah].label+" — "+FIQAH[fiqah].ur;
+  $("fiqhList").innerHTML=FIQH_GUIDE[fiqah].map(t=>
+    duaHeadHtml(t[0],t[1])+
+    '<div class="dua-body hidden"><div class="fiqh-body'+(ur()?" ur":"")+'">'+esc(ur()?t[3]:t[2])+'</div>'+
+    '<div class="ref'+(ur()?" urdu":"")+'">— '+esc(t[4])+'</div></div>').join("");
+  wireCollapsible($("fiqhList"),FIQH_GUIDE[fiqah],t=>"",t=>t[0]);
+  $("fiqhFoot").textContent=T("Follow your own scholar / marja for personal rulings.",
+    "ذاتی مسائل میں اپنے عالم / مرجع کی پیروی کریں۔");
+}
+
 function renderDuas(){
   const key=fiqah+"|"+lang;
   if(duaFiqahBuilt===key)return;
