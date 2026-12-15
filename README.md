@@ -4,7 +4,7 @@ Exact namaz (prayer) times for wherever you are, with reminders
 10 minutes before each prayer. Free, no ads, no account. Anonymous install counter only —
 no personal data.
 
-Latest version: v1.25 — azan/reminder alarm-clock fix + Settings azan check & test buttons.
+Latest version: v1.26 — real reciter voice for duas (Muhammad Jumah for OpenDua, CC BY 4.0), per-fiqah Wuzu/Ghusl/Namaz-e-Janaza guide, waqt end times, Tuloo/Ghuroob-e-Aftab bar.
 
 ## Features
 - **Location first** — prayer times calculated on your phone from your
