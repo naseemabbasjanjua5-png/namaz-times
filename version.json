@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "Naya v1.28: Quran Pak Urdu tarjuma offline, Namaz steps faceless expandable, Subah/Shaam Azkar, 99 Names, Zakat/Khums calculator, Hijri Calendar Imamia Jantri 2027 ke saath, Auto Silent mode, aur shiny emerald/gold theme realistic logo ke saath.",
+  "notes": "Naya v1.29: alignment theek — fonts balance, bottom bar lock aur fit (Home, Quran, Azkar, Qibla, Duas, Settings), AM/PM chota, ikhtatam row ke andar, shiny theme wohi.",
   "released": "2026-12-19",
-  "sha256": "9f4a8f5765e8fd0de48d78c7331cdff08f944e85357f97fd89488fb46fa65e53",
-  "versionCode": 32,
-  "versionName": "1.28"
+  "sha256": "67478d4713f5191e4403939bc46fd15544d522b30e4eba49e39e2f7663af5dcf",
+  "versionCode": 34,
+  "versionName": "1.29"
 }
