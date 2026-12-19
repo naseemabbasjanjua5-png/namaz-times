@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "Naya v1.32: har cheez ka alag tab (Home, Farman, Quran, Qibla, Azkar/Tasbih, Duas, More), tabs har screen par lock, compact aligned design, prayer/azan accuracy aur reliability fixes.",
+  "notes": "Naya v1.33: Canva arch Home design (diamond theme, arch Next card, timeline), Appearance/Text Size settings, Urdu mein bhi Home tab left se start, gold pill tabs lock.",
   "released": "2026-12-19",
-  "sha256": "a6fdf1b0c98901208e587db3e693f71465ec069baadcebae56a10116c309be58",
-  "versionCode": 40,
-  "versionName": "1.32"
+  "sha256": "2259db15cc1441ec88ceb87c9029feec9b1a3afcb485915eb299d5c20ac89ae2",
+  "versionCode": 42,
+  "versionName": "1.33"
 }
