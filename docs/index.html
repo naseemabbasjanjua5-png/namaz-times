@@ -689,6 +689,12 @@ table{font-size:12.5px!important}th,td{padding:5px 2px!important;line-height:1.5
 #bottomBar button{height:62px!important}
 @media (max-width:380px){#todayTimes .p-chev{display:none}}
 @media (max-width:360px){#bottomBar{left:max(6px,env(safe-area-inset-left));right:max(6px,env(safe-area-inset-right))}}
+
+/* v1.34 splash greeting (owner approved): السلام علیکم loading screen */
+#splash{position:fixed;inset:0;z-index:999;background:#042620;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .45s ease}
+#splash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#splash .splash-text{position:relative;color:#fff;font-family:"Noto Nastaliq Urdu",serif;font-size:44px;line-height:2;text-align:center}
+#splash.hide{opacity:0;pointer-events:none}
 </style>
 <style id="home-time-spacing-qc">
 #todayTimes .prayer-row{gap:5px!important;padding:4px 6px!important;min-height:48px}
@@ -906,6 +912,12 @@ html[dir="ltr"] #bottomBar button span{direction:ltr}
 </style>
 </head>
 <body data-fiqah="JAFARI">
+<div id="splash" role="img" aria-label="السلام علیکم — نماز کے اوقات میں خوش آمدید"><div class="splash-text">السلام علیکم</div></div>
+<script>
+(function(){var el=document.getElementById("splash");if(!el)return;
+fetch("assets/splash_greeting.jpg.b64").then(function(r){return r.ok?r.text():Promise.reject()}).catch(function(){return fetch("https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/docs/assets/splash_greeting.jpg.b64").then(function(r){return r.text()})}).then(function(t){var img=document.createElement("img");img.alt="";img.src="data:image/jpeg;base64,"+t.replace(/\s+/g,"");el.insertBefore(img,el.firstChild)}).catch(function(){});
+setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()},500)},1500);})();
+</script>
 <div id="bg"></div><div id="scrim"></div>
 <div id="onboard" class="hidden"><div class="inner">
   <h1 id="obTitle">Namaz Times</h1>
