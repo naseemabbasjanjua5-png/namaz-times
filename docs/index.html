@@ -697,6 +697,213 @@ table{font-size:12.5px!important}th,td{padding:5px 2px!important;line-height:1.5
 #todayTimes .p-main .ends-label,#todayTimes .p-main .ends-time{min-height:20px!important;line-height:1.25!important}
 /* owner 19Dec: tight start/end vertical gap */#todayTimes .prayer-row{min-height:42px!important;padding:2px 6px!important}#todayTimes .timecol{line-height:.95!important}#todayTimes .timecol b{line-height:.95!important;display:block}#todayTimes .ends{min-height:18px!important;line-height:1.15!important;margin-top:0!important}#todayTimes .ends-label,#todayTimes .ends-time{min-height:18px!important;line-height:1.15!important}
 .prow{min-height:54px!important;padding-top:4px!important;padding-bottom:4px!important}.ends{min-height:22px!important;line-height:1.15!important;margin-top:0!important;overflow:visible!important}</style>
+
+<style id="appearance">
+/* Appearance (owner 19 Dec 2026): Theme / Accent / Text Size.
+   Display only — fiqah, times and content never change.
+   Defaults (fiqah theme, gold accent, 1.00x) match v1.32. */
+body{--accent:#f0cd69;--accent-border:rgba(240,205,105,.65);
+ --accent-soft:rgba(240,205,105,.16);--btn1:#ffe9a8;--btn2:#e8b84b;
+ --btn3:#b88620;--btn-text:#24300f;--ink:#f5f0e1;
+ --app-scale:1;--quran-scale:1}
+body[data-accent="emerald"]{--accent:#57c98a;--accent-border:rgba(87,201,138,.65);
+ --accent-soft:rgba(87,201,138,.16);--btn1:#2fae7d;--btn2:#0e7a5a;
+ --btn3:#095c44;--btn-text:#ffffff}
+body[data-accent="maroon"]{--accent:#e08a97;--accent-border:rgba(224,138,151,.65);
+ --accent-soft:rgba(224,138,151,.16);--btn1:#b03a4d;--btn2:#8e2434;
+ --btn3:#671826;--btn-text:#ffffff}
+body[data-accent="teal"]{--accent:#4fd1c5;--accent-border:rgba(79,209,197,.65);
+ --accent-soft:rgba(79,209,197,.16);--btn1:#17a398;--btn2:#0f766e;
+ --btn3:#0a5751;--btn-text:#ffffff}
+body[data-appearance="light"]{--ink:#1c2b24;color:#1c2b24;
+ background:radial-gradient(120% 60% at 50% 0%,#fbf7ea 0%,#eef5ee 48%,#dcebe0 100%)}
+body[data-appearance="light"][data-accent="gold"]{--accent:#8a6414;
+ --accent-border:rgba(138,100,20,.55);--accent-soft:rgba(138,100,20,.12)}
+body[data-appearance="light"][data-accent="emerald"]{--accent:#09664a;
+ --accent-border:rgba(9,102,74,.55);--accent-soft:rgba(9,102,74,.12)}
+body[data-appearance="light"][data-accent="maroon"]{--accent:#7a1f2b;
+ --accent-border:rgba(122,31,43,.55);--accent-soft:rgba(122,31,43,.12)}
+body[data-appearance="light"][data-accent="teal"]{--accent:#0d6666;
+ --accent-border:rgba(13,102,102,.55);--accent-soft:rgba(13,102,102,.12)}
+body[data-appearance="dark"]{background:radial-gradient(120% 60% at 50% 0%,#262a31 0%,#1a1d22 48%,#111318 100%)}
+body[data-appearance="light"] #bg,body[data-appearance="dark"] #bg{display:none}
+body[data-appearance="light"] #scrim{background:linear-gradient(180deg,rgba(251,247,234,.25),rgba(220,235,224,.45))}
+body[data-appearance="dark"] #scrim{background:linear-gradient(180deg,rgba(23,25,29,.35),rgba(17,19,24,.75))}
+body[data-appearance="light"] .card{background:linear-gradient(135deg,#fffdf7 0%,#f7faf3 55%,#edf4ec 100%)!important;
+ color:#1c2b24;box-shadow:0 8px 24px rgba(28,43,36,.14),inset 0 1px 0 #ffffff}
+body[data-appearance="dark"] .card{background:linear-gradient(135deg,#2b2f37 0%,#21242b 55%,#171a1f 100%)!important}
+body[data-display="HANAFI"] .card{background:linear-gradient(135deg,rgba(15,92,74,.94) 0%,rgba(7,56,46,.95) 48%,rgba(4,36,30,.97) 100%)}
+body[data-display="SHAFI"] .card{background:linear-gradient(135deg,rgba(34,48,72,.94) 0%,rgba(16,26,42,.95) 48%,rgba(8,14,24,.97) 100%)}
+body[data-display="JAFARI"] .card{background:linear-gradient(135deg,rgba(16,96,78,.94) 0%,rgba(7,54,44,.95) 48%,rgba(4,34,28,.97) 100%)}
+.card,dialog,#bottomBar{border-color:var(--accent-border)!important}
+body[data-appearance="light"] dialog{background:linear-gradient(150deg,#fffdf7,#eef5ee);color:#1c2b24}
+body[data-appearance="dark"] dialog{background:linear-gradient(150deg,#2b2f37,#171a1f);color:#f5f0e1}
+body[data-appearance="light"] #bottomBar{background:linear-gradient(135deg,rgba(255,253,247,.98),rgba(232,242,233,.98))!important;
+ box-shadow:0 12px 30px rgba(28,43,36,.22)}
+body[data-appearance="dark"] #bottomBar{background:linear-gradient(135deg,rgba(40,44,52,.98),rgba(20,22,27,.99))!important}
+#bottomBar button{color:var(--ink)}
+#bottomBar button.on{color:var(--accent);background:var(--accent-soft);
+ box-shadow:inset 0 0 0 1px var(--accent-border)}
+#bottomBar button.on::after{background:var(--accent)}
+.hdate,.special-head,.next,.next-label,.next-time,.sunlabels,.wuzu-hint,
+.wuzu-title,.dua-head,.tasbeeh-dhikr,.azkar-title,.v128-surah-title,
+.surah-no,.name-no,.hijri-dow,.dedication .ded-gift,.dedication .ded-name,
+.dedication .ded-dua-title,.dedication .ded-ameen,.next-chip,
+#todayTimes .p-main .ends-label{color:var(--accent)!important}
+button.btn,.btn,.listen-btn,.azkar-count,.seg button.on,.adj button{
+ background:linear-gradient(135deg,var(--btn1) 0%,var(--btn2) 52%,var(--btn3) 100%)!important;
+ color:var(--btn-text)!important}
+.btn.secondary{background:var(--accent-soft)!important;color:var(--ink)!important;
+ border:1px solid var(--accent-border)!important}
+.seg button,.chiprow button{border-color:var(--accent-border)!important;color:var(--ink)}
+.chiprow button.on{background:var(--accent-soft)!important;color:var(--accent)!important}
+input.custom,.v128-in{border-color:var(--accent-border)!important;color:var(--ink)}
+body[data-appearance="light"] input.custom,body[data-appearance="light"] .v128-in{
+ background:rgba(255,255,255,.75)}
+body[data-appearance="light"] .dedication .ded-title,
+body[data-appearance="light"] .dedication .ded-dua{color:#1c2b24}
+body[data-appearance="light"] .dedication .ded-of,
+body[data-appearance="light"] .dedication .ded-beloved,
+body[data-appearance="light"] .dedication .ded-esal{color:#43564c}
+.dedication .ded-line{background:var(--accent-border)!important}
+.dedication{border-color:var(--accent-border)!important}
+body[data-appearance="light"] .row,body[data-appearance="light"] .dua-head,
+body[data-appearance="light"] td,body[data-appearance="light"] th{
+ border-color:rgba(28,43,36,.12)!important}
+body[data-appearance="light"] .more-tile{color:#1c2b24}
+.more-tile{border-color:var(--accent-border)}
+/* Text Size: App Text scales layout proportionally (zoom), so
+   nothing overlaps at Extra Large; Quran & Duas counter-scale
+   to their own separate size. */
+.wrap,#bottomBar,dialog,#onboard{zoom:var(--app-scale)}
+body{padding-bottom:calc(92px * var(--app-scale) + env(safe-area-inset-bottom))!important}
+.arabic{font-size:calc(24px * var(--quran-scale) / var(--app-scale))!important}
+.urdu{font-size:calc(20px * var(--quran-scale) / var(--app-scale))!important}
+.v128-surah-title{font-size:calc(22px * var(--quran-scale) / var(--app-scale))!important}
+.dedication .ded-dua,.dedication .ded-dua-title{
+ font-size:calc(17px * var(--quran-scale) / var(--app-scale))!important}
+.dedication .ded-ameen{font-size:calc(14.5px * var(--quran-scale) / var(--app-scale))!important}
+.appear-head{margin-top:18px;text-align:center}
+.appear-sub{margin-top:12px;text-align:center}
+.appear-note{text-align:center}
+</style>
+
+<style id="home-redesign">
+/* Home redesign direction (owner 19 Dec 2026): next prayer and
+   time prominent, prayer names larger, ikhtitam readable,
+   Jafari note better size/line spacing. Existing design/QC. */
+.next-card .next{font-size:34px!important;line-height:1.9!important}
+html[dir="rtl"] .next-card .next{font-size:32px!important;line-height:1.95!important}
+.next-time{font-size:42px!important;font-weight:800;line-height:1.25!important}
+.next-card .count{font-size:19px!important}
+.p-name{font-size:19px!important;line-height:1.8!important}
+html[dir="rtl"] .p-name{font-size:20px!important;line-height:1.9!important}
+#todayTimes .timecol b{font-size:20px!important}
+#todayTimes .p-main .ends{font-size:14px!important;line-height:1.7!important;min-height:24px!important}
+html[dir="rtl"] #todayTimes .p-main .ends{font-size:15px!important;line-height:1.9!important}
+#waqtNote{font-size:14.5px!important;line-height:2!important;padding:6px 8px!important}
+html[dir="rtl"] #waqtNote{font-size:16px!important;line-height:2.25!important}
+/* Clipping fix (19 Dec 2026): fixed heights + overflow:hidden cut
+   Nastaleeq descenders. Heights become minimums, text can grow. */
+#todayTimes .p-main .ends{height:auto!important;min-height:30px!important;overflow:visible!important}
+#todayTimes .p-main .ends-label,#todayTimes .p-main .ends-time{height:auto!important;min-height:30px!important}
+.next-card .count{line-height:1.9!important;padding:2px 10px 6px!important}
+html[dir="rtl"] .next-chip{line-height:2.1!important;padding-top:7px!important;padding-bottom:9px!important}
+#bottomBar button{height:auto!important;min-height:62px!important;overflow:visible!important}
+#bottomBar button span{height:auto!important;min-height:28px!important;overflow:visible!important}
+html[dir="rtl"] .seg button{line-height:1.9!important;padding-top:9px!important;padding-bottom:11px!important}
+</style>
+
+<style id="canva-arch">
+/* Owner-approved Canva arch Home design (19 Dec 2026) + Appearance.
+   Diamond dark-green ground, arch Next card, 24h timeline, rows
+   time-left / ikhtitam-centre / name-right (Urdu; LTR mirrors),
+   gold pill selected tab, Home FIRST ON LEFT even in Urdu RTL. */
+#scrim{background-image:
+ linear-gradient(45deg,rgba(120,220,180,.055) 25%,transparent 25%,transparent 75%,rgba(120,220,180,.055) 75%),
+ linear-gradient(-45deg,rgba(120,220,180,.055) 25%,transparent 25%,transparent 75%,rgba(120,220,180,.055) 75%),
+ linear-gradient(180deg,rgba(4,26,22,.72),rgba(4,26,22,.88) 55%,rgba(3,20,17,.96));
+ background-size:52px 70px,52px 70px,100% 100%;
+ background-position:0 0,26px 35px,0 0}
+body[data-appearance="light"] #scrim{background-image:
+ linear-gradient(45deg,rgba(11,107,79,.06) 25%,transparent 25%,transparent 75%,rgba(11,107,79,.06) 75%),
+ linear-gradient(-45deg,rgba(11,107,79,.06) 25%,transparent 25%,transparent 75%,rgba(11,107,79,.06) 75%),
+ linear-gradient(180deg,rgba(251,247,234,.25),rgba(220,235,224,.45));
+ background-size:52px 70px,52px 70px,100% 100%;background-position:0 0,26px 35px,0 0}
+body[data-appearance="dark"] #scrim{background-image:
+ linear-gradient(45deg,rgba(212,175,55,.05) 25%,transparent 25%,transparent 75%,rgba(212,175,55,.05) 75%),
+ linear-gradient(-45deg,rgba(212,175,55,.05) 25%,transparent 25%,transparent 75%,rgba(212,175,55,.05) 75%),
+ linear-gradient(180deg,rgba(23,25,29,.35),rgba(17,19,24,.75));
+ background-size:52px 70px,52px 70px,100% 100%;background-position:0 0,26px 35px,0 0}
+.card{border-radius:20px!important}
+#specialCard.gold-pill{border-radius:999px!important;padding:10px 18px!important;
+ background:linear-gradient(135deg,var(--btn1),var(--btn2) 55%,var(--btn3))!important;color:var(--btn-text)!important}
+#specialCard.gold-pill .special-head,#specialCard.gold-pill .special-ur,
+#specialCard.gold-pill .special-sub{color:var(--btn-text)!important;text-align:center}
+.next-card{border-radius:120px 120px 22px 22px!important;padding:26px 18px 16px!important;text-align:center}
+.next-main{display:block!important;text-align:center}
+.next-left{text-align:center}
+.next-label{text-align:center;color:var(--accent)!important}
+.next-card .next{font-size:40px!important;line-height:1.95!important;text-align:center}
+html[dir="rtl"] .next-card .next{font-size:38px!important}
+.next-time{font-size:54px!important;font-weight:800;line-height:1.2!important;text-align:center;color:var(--accent)!important}
+.next-time .ampm{font-size:.42em;font-weight:700}
+.count-pill{display:inline-block;margin-top:8px;padding:4px 22px 8px;border-radius:999px;
+ border:1.5px solid var(--accent-border);background:rgba(0,0,0,.35)}
+body[data-appearance="light"] .count-pill{background:rgba(255,255,255,.55)}
+.count-pill .count{font-size:19px!important;font-weight:700;line-height:1.9!important;color:var(--ink)}
+.ring-wrap,.next-progress{display:none!important}
+#timelineCard{padding:12px 16px 8px!important;direction:ltr}
+.timeline-track{position:relative;height:8px;border-radius:99px;margin:12px 14px 6px;
+ background:rgba(255,255,255,.16)}
+body[data-appearance="light"] .timeline-track{background:rgba(24,43,35,.18)}
+.timeline-seg{position:absolute;top:0;height:8px;border-radius:99px;background:var(--accent);opacity:.9}
+.timeline-knob{position:absolute;top:50%;width:20px;height:20px;border-radius:50%;
+ transform:translate(-50%,-50%);background:#fff3cd;border:3px solid var(--accent);
+ box-shadow:0 0 0 3px rgba(4,32,27,.85)}
+.timeline-labels{display:flex;direction:ltr;font-size:11.5px;opacity:.85}
+.timeline-labels span{flex:1;text-align:center;white-space:nowrap}
+.timeline-labels span:first-child{text-align:left}
+.timeline-labels span:last-child{text-align:right}
+#todayTimes .prayer-row{display:flex!important;direction:ltr;align-items:center;gap:8px;
+ min-height:56px!important;padding:6px 10px!important;flex-wrap:nowrap!important}
+#todayTimes .timecol{flex:0 0 104px!important;min-width:0!important}
+#todayTimes .timecol b{font-size:21px!important;color:var(--accent)!important;white-space:nowrap}
+#todayTimes .timecol .ampm{font-size:.58em}
+#todayTimes .ends{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;
+ white-space:nowrap;overflow:visible!important;font-size:14px!important;opacity:.9}
+html[dir="rtl"] #todayTimes .ends{direction:rtl;font-size:15px!important}
+#todayTimes .p-name{flex:0 0 92px;font-size:23px!important;line-height:1.9!important;white-space:nowrap}
+html[dir="rtl"] #todayTimes .p-name{text-align:right!important}
+html[dir="ltr"] #todayTimes .p-name{text-align:left!important}
+html[dir="rtl"] #todayTimes .timecol{text-align:left!important}
+html[dir="ltr"] #todayTimes .timecol{text-align:right!important}
+html[dir="ltr"] #todayTimes .timecol{order:3}
+html[dir="ltr"] #todayTimes .ends{order:2}
+html[dir="ltr"] #todayTimes .p-name{order:1}
+html[dir="rtl"] #todayTimes .timecol{order:1}
+html[dir="rtl"] #todayTimes .ends{order:2}
+html[dir="rtl"] #todayTimes .p-name{order:3}
+.next-badge{font-size:10px;vertical-align:middle}
+.sunlabels{display:flex;direction:ltr;gap:8px}
+.sunlabels span{flex:1;text-align:center;white-space:nowrap}
+.sunlabels .ampm{font-size:.7em}
+/* Bottom bar: Home first on LEFT always, even Urdu RTL (owner). */
+#bottomBar{direction:ltr!important;border-radius:28px!important}
+#bottomBar button span{direction:rtl}
+html[dir="ltr"] #bottomBar button span{direction:ltr}
+#bottomBar button.on{background:linear-gradient(135deg,var(--btn1),var(--btn2) 55%,var(--btn3))!important;
+ color:var(--btn-text)!important;border-radius:22px!important;opacity:1!important;
+ box-shadow:inset 0 0 0 1px var(--accent-border)}
+#bottomBar button.on::after{display:none!important}
+@media (max-width:380px){
+ #todayTimes .timecol{flex-basis:92px!important}
+ #todayTimes .p-name{flex-basis:76px;font-size:20px!important}
+ #todayTimes .timecol b{font-size:18px!important}
+ .next-time{font-size:46px!important}
+ .next-card{border-radius:90px 90px 20px 20px!important}
+}
+</style>
 </head>
 <body data-fiqah="JAFARI">
 <div id="bg"></div><div id="scrim"></div>
@@ -747,17 +954,20 @@ table{font-size:12.5px!important}th,td{padding:5px 2px!important;line-height:1.5
       <div class="next-label" id="nextLabel">NEXT NAMAZ</div>
       <div class="next" id="nextPrayer"></div>
       <div class="next-time" id="nextTime"></div>
-      <div><span class="next-chip" id="nextChip"></span></div>
+      <div><span class="count-pill"><span class="count" id="countdown"></span></span></div>
+      <div class="hidden"><span class="next-chip" id="nextChip"></span></div>
     </div>
-    <div class="ring-wrap" aria-hidden="true">
-      <svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="52"></circle><circle class="ring-fg" id="ringFg" cx="60" cy="60" r="52"></circle></svg>
-      <div class="ring-centre"><div class="ring-in" id="ringIn">in</div><div class="count" id="countdown"></div></div>
-    </div>
+    <div class="ring-wrap hidden" aria-hidden="true"><span id="ringIn"></span></div>
   </div>
   <div class="next-progress"><span id="nextProgressFill"></span></div>
   <button class="btn" id="playAzan"><img class="inline-ico" data-icon="play" alt="">▶ Play azan</button>
   <button class="btn secondary hidden" id="stopAzan">⏹ Stop azan</button>
   <div class="small center" id="azanDesc" style="margin-top:8px"></div>
+</section>
+
+<section class="card" id="timelineCard" dir="ltr">
+  <div class="timeline-track" id="timelineTrack"></div>
+  <div class="timeline-labels"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
 </section>
 
 <section class="card">
@@ -935,6 +1145,43 @@ table{font-size:12.5px!important}th,td{padding:5px 2px!important;line-height:1.5
     <button data-lang="en">English</button>
     <button data-lang="ur">اردو</button>
   </div>
+
+  <div class="appear-head"><b id="appearanceLabel">Appearance</b></div>
+  <div class="appear-sub"><b id="themeLabel">Theme</b></div>
+  <div class="seg" id="themeSeg">
+    <button data-theme="fiqah">Fiqah (Default)</button>
+    <button data-theme="madina">Madina</button>
+    <button data-theme="makkah">Makkah</button>
+    <button data-theme="shrine">Holy Shrine</button>
+    <button data-theme="light">Light</button>
+    <button data-theme="dark">Classic Dark</button>
+    <button data-theme="system">System (follow device)</button>
+  </div>
+  <div class="small appear-note" id="themeNote">Theme changes the display only — your fiqah, namaz times and content stay the same.</div>
+  <div class="appear-sub"><b id="accentLabel">Accent</b></div>
+  <div class="seg" id="accentSeg">
+    <button data-accent="gold">Gold</button>
+    <button data-accent="emerald">Emerald</button>
+    <button data-accent="maroon">Maroon</button>
+    <button data-accent="teal">Teal</button>
+  </div>
+  <div class="appear-sub"><b id="textSizeLabel">Text Size</b></div>
+  <div class="appear-sub"><b id="appTextLabel">App Text</b></div>
+  <div class="seg" id="appTextSeg">
+    <button data-size="0">Small (0.85×)</button>
+    <button data-size="1">Default (1.00×)</button>
+    <button data-size="2">Large (1.15×)</button>
+    <button data-size="3">Extra Large (1.30×)</button>
+  </div>
+  <div class="appear-sub"><b id="quranTextLabel">Quran &amp; Duas Text</b></div>
+  <div class="seg" id="quranTextSeg">
+    <button data-size="0">Small</button>
+    <button data-size="1">Default</button>
+    <button data-size="2">Large</button>
+    <button data-size="3">Extra Large</button>
+  </div>
+  <div class="small appear-note" id="appTextPreview">App text preview — Fajr 5:44 AM</div>
+  <div class="arabic" style="text-align:center">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
   <div style="margin-top:16px"><b id="adjLabel">Islamic date adjustment</b> <span class="small" id="adjNote">(for local moon sighting)</span></div>
   <div class="adj" style="margin-top:8px">
     <button id="adjMinus">−</button><b id="adjVal" style="font-size:20px;min-width:28px;text-align:center">0</b><button id="adjPlus">+</button>
@@ -1161,6 +1408,29 @@ const digits=v=>{v=String(v);
 const gapNote=()=>(lang==="en"||lang==="ur")?"":'<div class="small">'+esc(T("Translation in your language is not available yet — showing Urdu translation.","آپ کی زبان میں ترجمہ ابھی دستیاب نہیں — اردو ترجمہ دکھایا جا رہا ہے۔"))+'</div>';
 const localeTag=()=>({en:"en-GB",ur:"ur-PK-u-nu-latn",ar:"ar",fr:"fr",es:"es",tr:"tr",id:"id",ms:"ms",bn:"bn",ja:"ja"}[lang]||"en-GB");
 let fiqah=store.get("fiqah","JAFARI"); if(!FIQAH[fiqah])fiqah="JAFARI";
+// Appearance (owner 19 Dec 2026): display only, defaults = v1.32.
+let themeMode=store.get("theme_mode","fiqah");
+if(!["fiqah","madina","makkah","shrine","light","dark","system"].includes(themeMode))themeMode="fiqah";
+let accentName=store.get("accent","gold");
+if(!["gold","emerald","maroon","teal"].includes(accentName))accentName="gold";
+const TEXT_SCALES=[0.85,1,1.15,1.30];
+let appTextIdx=Math.max(0,Math.min(3,store.get("app_text_size",1)|0));
+let quranTextIdx=Math.max(0,Math.min(3,store.get("quran_text_size",1)|0));
+const displayFiqah=()=>themeMode==="madina"?"HANAFI":themeMode==="makkah"?"SHAFI":themeMode==="shrine"?"JAFARI":fiqah;
+const resolvedTheme=()=>themeMode==="light"?"light":themeMode==="dark"?"dark":
+  themeMode==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):"photo";
+function applyAppearance(){
+  document.body.dataset.appearance=resolvedTheme();
+  document.body.dataset.accent=accentName;
+  document.body.dataset.display=displayFiqah();
+  document.body.style.setProperty("--app-scale",TEXT_SCALES[appTextIdx]);
+  document.body.style.setProperty("--quran-scale",TEXT_SCALES[quranTextIdx]);
+  document.querySelectorAll("#themeSeg button").forEach(b=>b.classList.toggle("on",b.dataset.theme===themeMode));
+  document.querySelectorAll("#accentSeg button").forEach(b=>b.classList.toggle("on",b.dataset.accent===accentName));
+  document.querySelectorAll("#appTextSeg button").forEach(b=>b.classList.toggle("on",+b.dataset.size===appTextIdx));
+  document.querySelectorAll("#quranTextSeg button").forEach(b=>b.classList.toggle("on",+b.dataset.size===quranTextIdx));
+}
+if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if(themeMode==="system"){applyAppearance();setBackground();}});
 let adjust=Math.max(-2,Math.min(2,store.get("adjust",0)));
 let place=store.get("place",{lat:32.07,lon:73.69,city:"Hafizabad",fallback:true});
 if(!place||typeof place!=="object")place={lat:32.07,lon:73.69,city:"Hafizabad",fallback:true};
@@ -1184,10 +1454,12 @@ async function assetUrl(path,mime){
 }
 async function setBackground(){
   try{ const bg=$("bg");
-    bg.style.backgroundImage="url("+await assetUrl(FIQAH[fiqah].bg,"image/jpeg")+")";
+    if(resolvedTheme()!=="photo"){bg.style.backgroundImage="none";return;}
+    const df=displayFiqah();
+    bg.style.backgroundImage="url("+await assetUrl(FIQAH[df].bg,"image/jpeg")+")";
     // Jafari Najaf night photo: show it full-width at the top, never
     // cropped (owner: pic poori ani chaiye); other themes cover.
-    if(fiqah==="JAFARI"){bg.style.backgroundSize="100% auto";bg.style.backgroundPosition="top center";bg.style.backgroundRepeat="no-repeat";}
+    if(df==="JAFARI"){bg.style.backgroundSize="100% auto";bg.style.backgroundPosition="top center";bg.style.backgroundRepeat="no-repeat";}
     else{bg.style.backgroundSize="cover";bg.style.backgroundPosition="center";bg.style.backgroundRepeat="no-repeat";}
   }catch(e){}
 }
@@ -1236,6 +1508,21 @@ function applyLang(){
   set("fiqahLabel","Fiqah","فقہ");
   set("langLabel","Language","زبان");
   set("adjLabel","Islamic date adjustment","اسلامی تاریخ کی تبدیلی");
+  set("appearanceLabel","Appearance","ظاہری شکل");
+  set("themeLabel","Theme","تھیم");
+  set("accentLabel","Accent","رنگ");
+  set("textSizeLabel","Text Size","متن کا سائز");
+  set("appTextLabel","App Text","ایپ کا متن");
+  set("quranTextLabel","Quran & Duas Text","قرآن و دعاؤں کا متن");
+  set("themeNote","Theme changes the display only — your fiqah, namaz times and content stay the same.","تھیم صرف ظاہری شکل بدلتا ہے — آپ کا فقہ، نماز کے اوقات اور مواد ویسا ہی رہتا ہے۔");
+  set("appTextPreview","App text preview — Fajr 5:44 AM","ایپ متن کی جھلک — فجر 5:44 AM");
+  const themeNames={fiqah:["Fiqah (Default)","فقہ (طے شدہ)"],madina:["Madina","مدینہ"],makkah:["Makkah","مکہ"],shrine:["Holy Shrine","مقدس روضہ"],light:["Light","روشن"],dark:["Classic Dark","کلاسک گہرا"],system:["System (follow device)","سسٹم (آلہ کے مطابق)"]};
+  document.querySelectorAll("#themeSeg button").forEach(b=>{const n=themeNames[b.dataset.theme];if(n)b.textContent=T(n[0],n[1]);});
+  const accentNames={gold:["Gold","سنہرا"],emerald:["Emerald","زمردی"],maroon:["Maroon","عنابی"],teal:["Teal","فیروزی"]};
+  document.querySelectorAll("#accentSeg button").forEach(b=>{const n=accentNames[b.dataset.accent];if(n)b.textContent=T(n[0],n[1]);});
+  const sizeNames=[["Small","چھوٹا"],["Default","طے شدہ"],["Large","بڑا"],["Extra Large","بہت بڑا"]];
+  document.querySelectorAll("#appTextSeg button").forEach(b=>{b.textContent=T(sizeNames[+b.dataset.size][0],sizeNames[+b.dataset.size][1])+" ("+["0.85","1.00","1.15","1.30"][+b.dataset.size]+"×)";});
+  document.querySelectorAll("#quranTextSeg button").forEach(b=>{b.textContent=T(sizeNames[+b.dataset.size][0],sizeNames[+b.dataset.size][1]);});
   set("adjNote","(for local moon sighting)","(مقامی چاند کے مطابق)");
   set("playAzan","▶  Play azan","▶  اذان سنیں");
   set("stopAzan","Stop azan","⏹ اذان روکیں");
@@ -1279,7 +1566,8 @@ function applyLang(){
 // ---------- Render ----------
 function render(){
   applyLang();
-  document.body.dataset.fiqah=fiqah; // card colours follow fiqah theme
+  applyAppearance();
+  document.body.dataset.fiqah=fiqah; // content follows fiqah; display theme separate
   const now=new Date(), y=now.getFullYear(), m=now.getMonth()+1, d=now.getDate();
   const t=timesMinutes(y,m,d,place.lat,place.lon,tzHours(now),fiqah);
   $("city").textContent="📍 "+place.city+(place.fallback?T(" (default)"," (طے شدہ)"):"");
@@ -1297,10 +1585,11 @@ function render(){
     $("specialHead").textContent=T("☾  Today — ","☾ آج — ")+digits(first.day+" "+hijriMonth(first.month));
     $("specialSub").textContent="";
     card.classList.toggle("mourning",first.type==="MOURNING");
+    card.classList.toggle("gold-pill",first.type==="CELEBRATION");
   }else{
     $("specialHead").textContent=T("☾  Next special day — ","☾ اگلا خاص دن — ")+digits(first.day+" "+hijriMonth(first.month));
     $("specialSub").textContent=digits(first.greg.toLocaleDateString(localeTag(),{weekday:"short",day:"numeric",month:"short",year:"numeric"})+T("  ·  in ","  ·  ")+first.daysUntil+" "+(first.daysUntil===1?T("day","دن بعد"):T("days","دن بعد")));
-    card.classList.remove("mourning");
+    card.classList.remove("mourning"); card.classList.remove("gold-pill");
   }
   $("specialUr").textContent=T(first.nameEn,first.nameUr);
   $("upcoming").innerHTML=up.filter(x=>x.daysUntil>0).slice(0,6).map(x=>
@@ -1324,25 +1613,31 @@ function render(){
     targetMin=1440+tt[0]; prevMin=t[IDX[4]];
   }
   $("nextLabel").textContent=T("NEXT NAMAZ","اگلی نماز");
-  $("nextPrayer").textContent=digits(label);
+  $("nextPrayer").textContent=digits(label+(nextIdx<0?T(" (tomorrow)"," (کل)"):""));
   $("nextTime").innerHTML=digits(fmt12s(target.getHours()*60+target.getMinutes()));
   $("nextChip").innerHTML=digits((nextIdx<0?T("Tomorrow · ","کل · "):"")+T("Ends ","اختتام "))+"<bdi>"+digits(fmt12s(ends[nextIdx>=0?nextIdx:0]))+"</bdi>";
   $("ringIn").textContent=T("in","میں");
   const diff=Math.max(0,Math.floor((target-now)/1000));
-  $("countdown").textContent=digits(Math.floor(diff/3600)+":"+String(Math.floor(diff/60)%60).padStart(2,"0")+":"+String(diff%60).padStart(2,"0"));
+  const ch=Math.floor(diff/3600), cm=Math.floor(diff/60)%60, cs=diff%60;
+  $("countdown").textContent=digits(ch>0?TF("in %sh %sm","باقی %s گھنٹے %s منٹ",ch,cm):TF("in %sm %ss","باقی %s منٹ %s سیکنڈ",cm,cs));
   const frac=Math.max(0,Math.min(1,(nowMin-prevMin)/Math.max(1,targetMin-prevMin)));
   const ring=$("ringFg"); if(ring)ring.style.strokeDashoffset=String(326.7*(1-frac));
   const fill=$("nextProgressFill"); if(fill)fill.style.width=(frac*100).toFixed(1)+"%";
   // Today's times — round gold icons, end times, Next badge
   const badgeIdx=nextIdx>=0?nextIdx:0; // tomorrow Fajr still gets the badge
+  // Canva arch rows: Urdu time-left / ikhtitam-centre / name-right;
+  // LTR mirrors via CSS order. AM/PM small, after the time.
   $("todayTimes").innerHTML=NAMES.map((n,i)=>
     '<div class="row prayer-row'+(i===badgeIdx?" today":"")+'">'
-    +'<span class="p-ico">'+PRAYER_ICONS[i]+'</span>'
-    +'<span class="p-main"><span class="p-name">'+esc(prayerName(i))+'</span>'
-    +'<span class="ends"><span class="ends-label">'+digits(T("Ends","اختتام"))+'</span><bdi class="ends-time">'+digits(fmt12s(ends[i]))+'</bdi></span></span>'
     +'<span class="timecol"><b>'+digits(fmt12s(t[IDX[i]]))+'</b></span>'
-    +(i===badgeIdx?'<span class="next-badge">\u25cf '+esc(T("Next","اگلی"))+'</span>':'<span class="p-chev" aria-hidden="true">\u203a</span>')
+    +'<span class="ends"><span class="ends-label">'+digits(T("Ends","اختتام"))+'</span><bdi class="ends-time">'+digits(fmt12s(ends[i]))+'</bdi></span>'
+    +'<span class="p-name">'+esc(prayerName(i))+(i===badgeIdx?' <span class="next-badge">\u25cf</span>':'')+'</span>'
     +'</div>').join("");
+  // 24h timeline: gold waqt segments + now knob (LTR always)
+  $("timelineTrack").innerHTML=IDX.map((k,i)=>{
+    const st=Math.max(0,Math.min(1440,t[k])), en=Math.max(st,Math.min(1440,ends[i]));
+    return '<span class="timeline-seg" style="left:'+(st/14.4)+'%;width:'+Math.max(0.6,(en-st)/14.4)+'%"></span>';
+  }).join("")+'<span class="timeline-knob" style="left:'+(Math.max(0,Math.min(1439,nowMin))/14.4)+'%"></span>';
   $("waqtNote").textContent=fiqah==="JAFARI"
     ?T("Jafari: Zuhr+Asr share one waqt (zawal to sunset) and Maghrib+Isha share one waqt till midnight-e-shari ("+fmt12(midnightShari(t,nextFajr))+"). Praying each at its own beginning is best.",
        "جعفری: ظہر و عصر کا مشترکہ وقت (زوال تا غروب) اور مغرب و عشاء کا مشترکہ وقت نصف شبِ شرعی ("+fmt12(midnightShari(t,nextFajr))+") تک ہے۔ ہر نماز اس کے آغاز میں پڑھنا افضل ہے۔")
@@ -1351,7 +1646,11 @@ function render(){
   // v1.26 Tuloo-e-Aftab / Ghuroob-e-Aftab bar
   const prog=Math.max(0,Math.min(1,(nowMin-t[1])/Math.max(1,t[6]-t[1])));
   const dayLen=Math.max(0,t[6]-t[1]);
-  $("sunBar").innerHTML='<div class="sunlabels"><span>🌅 '+T("Sunrise ","طلوعِ آفتاب ")+fmt12(t[1])+'</span><span>'+T("Sunset ","غروبِ آفتاب ")+fmt12(t[6])+' 🌇</span></div>'
+  const riseLbl=T("Sunrise ","طلوعِ آفتاب ")+'<bdi>'+fmt12s(t[1])+'</bdi>';
+  const setLbl=T("Sunset ","غروبِ آفتاب ")+'<bdi>'+fmt12s(t[6])+'</bdi>';
+  $("sunBar").innerHTML='<div class="sunlabels">'+(document.documentElement.dir==="rtl"
+    ?'<span>'+setLbl+'</span><span>'+riseLbl+'</span>'
+    :'<span>'+riseLbl+'</span><span>'+setLbl+'</span>')+'</div>'
     +'<div class="suntrack"><div class="sunelapsed" style="flex:'+Math.max(0.02,prog)+'"></div><span>☀</span><div class="sunremain" style="flex:'+Math.max(0.02,1-prog)+'"></div></div>'
     +'<div class="sunday">'+T("Day length: ","دن کی مدت: ")+Math.floor(dayLen/60)+T("h "," گھنٹے ")+(dayLen%60)+T("m"," منٹ")
     +(nowMin<t[1]?T("  ·  sunrise is ahead","  ·  طلوع ابھی باقی ہے"):nowMin>t[6]?T("  ·  sun has set","  ·  سورج غروب ہو چکا"):T("  ·  sun is up","  ·  سورج نکلا ہوا ہے"))+'</div>';
@@ -1474,6 +1773,18 @@ $("gear").addEventListener("click",()=>$("settings").showModal());
 $("closeSettings").addEventListener("click",()=>$("settings").close());
 document.querySelectorAll("#fiqahSeg button").forEach(b=>b.addEventListener("click",()=>{
   fiqah=b.dataset.f; store.set("fiqah",fiqah); setBackground(); render();
+}));
+document.querySelectorAll("#themeSeg button").forEach(b=>b.addEventListener("click",()=>{
+  themeMode=b.dataset.theme;store.set("theme_mode",themeMode);applyAppearance();setBackground();
+}));
+document.querySelectorAll("#accentSeg button").forEach(b=>b.addEventListener("click",()=>{
+  accentName=b.dataset.accent;store.set("accent",accentName);applyAppearance();
+}));
+document.querySelectorAll("#appTextSeg button").forEach(b=>b.addEventListener("click",()=>{
+  appTextIdx=+b.dataset.size;store.set("app_text_size",appTextIdx);applyAppearance();
+}));
+document.querySelectorAll("#quranTextSeg button").forEach(b=>b.addEventListener("click",()=>{
+  quranTextIdx=+b.dataset.size;store.set("quran_text_size",quranTextIdx);applyAppearance();
 }));
 $("adjMinus").addEventListener("click",()=>{adjust=Math.max(-2,adjust-1);store.set("adjust",adjust);render();});
 $("adjPlus").addEventListener("click",()=>{adjust=Math.min(2,adjust+1);store.set("adjust",adjust);render();});
@@ -2895,7 +3206,7 @@ document.querySelectorAll("img[data-icon]").forEach(im=>{assetUrl("assets/icon_"
 document.querySelectorAll("img[data-nav]").forEach(im=>{assetUrl("assets/nav_"+im.dataset.nav+".jpg.b64","image/jpeg").then(u=>{im.src=u;}).catch(()=>{});});
 // One tab = one screen (owner final 19 Dec 2026): Home, Farman,
 // Quran, Qibla, Azkar+Tasbeeh, Duas, More grid; every extra own screen.
-const TAB_SECTIONS={top:["specialCard","jummahCard","ramadanCard","nextCard","todayHead"],
+const TAB_SECTIONS={top:["specialCard","jummahCard","ramadanCard","nextCard","timelineCard","todayHead"],
 farman:["farmanHead"],quranHead:["quranCard"],qiblaHead:["qiblaHead"],
 azkarHead:["azkarCard","tasbeehHead"],duasHead:["duasHead","ziyaratHead"],
 more:["moreCard"],special:["upcomingHead"],steps:["stepsCard"],wuzu:["fiqhHead"],
