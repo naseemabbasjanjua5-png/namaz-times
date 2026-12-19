@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "Naya v1.29: alignment theek — fonts balance, bottom bar lock aur fit (Home, Quran, Azkar, Qibla, Duas, Settings), AM/PM chota, ikhtatam row ke andar, shiny theme wohi.",
+  "notes": "Naya v1.30: Namaz ke tareeqe aur Wuzu steps mein white suit character add — har step ki saaf tasveer, theme wohi shiny.",
   "released": "2026-12-19",
-  "sha256": "67478d4713f5191e4403939bc46fd15544d522b30e4eba49e39e2f7663af5dcf",
-  "versionCode": 34,
-  "versionName": "1.29"
+  "sha256": "358d726c5f546388719cc9e073a972d5a85178c7f8fbb730a95b5ae0eabe1158",
+  "versionCode": 36,
+  "versionName": "1.30"
 }
