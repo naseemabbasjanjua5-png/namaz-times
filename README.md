@@ -4,7 +4,7 @@ Exact namaz (prayer) times for wherever you are, with reminders
 10 minutes before each prayer. Free, no ads, no account. Anonymous install counter only —
 no personal data.
 
-Latest version: v1.26 — real reciter voice for duas (Muhammad Jumah for OpenDua, CC BY 4.0), per-fiqah Wuzu/Ghusl/Namaz-e-Janaza guide, waqt end times, Tuloo/Ghuroob-e-Aftab bar.
+Latest version: v1.27 — clean home with bottom bar (Home/Qibla/Duas/Settings icons), full-language versions (English, Urdu Nastaleeq, Arabic, French, Spanish, Turkish, Indonesian, Malay, Bengali, Japanese; more languages in Settings), Imam Ali shrine Najaf night photo for Jafari, faceless expandable Wuzu steps with full detail per fiqah.
 
 ## Features
 - **Location first** — prayer times calculated on your phone from your
@@ -12,7 +12,7 @@ Latest version: v1.26 — real reciter voice for duas (Muhammad Jumah for OpenDu
 - **Choose your fiqah at app start** — Jafari, Hanafi, or
   Shafi / Ahle Hadees — each with its own calculation method, background
   photo and theme:
-  - Jafari: holy shrine (Imam Reza shrine, Mashhad)
+  - Jafari: Imam Ali shrine, Najaf at night (Ali Kazal / Pexels)
   - Hanafi: Madina (Masjid an-Nabawi)
   - Shafi / Ahle Hadees: Makkah (Kaaba)
 - **Islamic (Hijri) date** by the lunar calendar, changing at Maghrib,

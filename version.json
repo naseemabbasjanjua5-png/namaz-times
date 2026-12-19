@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "Naya v1.26: duaon mein asal qari ki awaz (Muhammad Jumah, OpenDua), har fiqah ke mutabiq Wuzu, Ghusl aur Namaz-e-Janaza ka tareeqa, har namaz ke start ke saath waqt ka end time, aur Tuloo-e-Aftab / Ghuroob-e-Aftab bar.",
-  "released": "2026-12-15",
-  "sha256": "bfb072d14ba52d46a9f79f441071861e9bb74ac2948a1d96774b4f9ba5ced290",
-  "versionCode": 28,
-  "versionName": "1.26"
+  "notes": "Naya v1.27: saaf home screen neeche Home/Qibla/Duas/Settings bar ke saath, har language poori usi language mein (English, Urdu Nastaleeq, Arabic, French, Spanish, Turkish, Indonesian, Malay, Bengali, Japanese), Jafari ke liye Imam Ali (as) haram Najaf ki raat wali clear photo, aur Wuzu ke steps faceless pics ke saath — har step par click karein to mukammal detail khulti hai, har fiqah ke mutabiq.",
+  "released": "2026-12-19",
+  "sha256": "2a9d73a98f16be160269e9827f800759407db322062733ecb7e6c74b548a6684",
+  "versionCode": 30,
+  "versionName": "1.27"
 }
