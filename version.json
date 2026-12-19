@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "Naya v1.34: app khulte hi السلام علیکم greeting splash screen, golden masjid logo ke saath.",
-  "released": "2026-12-19",
-  "sha256": "8caffae1dae268b329c050d2da4facc1c0e278e690c769ffd3223e34373cdfe4",
-  "versionCode": 44,
-  "versionName": "1.34"
+  "notes": "Naya v1.35: Premium Home design — mehrab card, gold active row, Amiri Bold times, vector icons.",
+  "released": "2026-12-20",
+  "sha256": "7909a3138f6717f41abb23f74e22127b9659e8412bbc76be386cc6785a683cce",
+  "versionCode": 46,
+  "versionName": "1.35"
 }
