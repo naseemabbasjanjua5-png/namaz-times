@@ -478,6 +478,58 @@ html[dir="rtl"] .p-chev{transform:scaleX(-1)}
  .p-name{font-size:20px}
  #todayTimes .prayer-row .timecol b{font-size:20px}
 }
+
+/* v1.28 fix (owner 19 Dec 2026): fonts ~14% smaller, bottom bar LOCKED */
+h1{font-size:36px}.head-titles h1{font-size:32px}.city{font-size:22px}
+.head-titles .city{font-size:17px}.gdate{font-size:15px}.head-dates .gdate{font-size:13.5px}
+.hdate{font-size:23px}.head-dates .hdate{font-size:18px}
+.card h2{font-size:17px}.next{font-size:26px}.next-card .next{font-size:40px}
+html[dir="rtl"] .next-card .next{font-size:34px}.next-card .count{font-size:20px}
+.count{font-size:16px}.next-time{font-size:38px}.row{font-size:16px}.timecol b{font-size:16px}
+.p-name{font-size:20px}#todayTimes .timecol b{font-size:21px}
+html[dir="rtl"] .p-name{font-size:21px}
+body{font-size:15px;padding-bottom:132px}
+#bottomBar{position:fixed!important;z-index:999;left:12px;right:12px;
+ bottom:calc(10px + env(safe-area-inset-bottom))}
+#bottomBar button{font-size:11px;min-width:0;padding:6px 1px 4px}
+#bottomBar .nav-ico{width:30px;height:30px;border-radius:9px}
+#bottomBar{padding:6px;box-sizing:border-box}
+#bottomBar button{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:68px;box-sizing:border-box;margin:0 2px;overflow:hidden}
+#bottomBar .nav-ico{width:28px;height:28px;flex:none;margin:0}
+#bottomBar button span{display:block;width:100%;height:26px;line-height:26px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[dir="rtl"] #bottomBar button span{font-family:"Noto Nastaliq Urdu",serif;line-height:26px}
+#bottomBar button.on::after{bottom:3px}
+body{padding-bottom:140px}
+h2[id],section[id]{scroll-margin-top:12px}
+/* Quran fonts unchanged (owner): Arabic/translation keep original size */
+.arabic{font-size:24px}.urdu{font-size:20px}.v128-surah-title{font-size:22px}
+/* compact home balance (owner screenshots 19 Dec 2026) */
+.brand-logo{width:52px;height:52px}header.home-head .gear{width:42px;height:42px}
+.head-titles h1{font-size:28px}.head-titles .city{font-size:17px}
+.head-dates{margin-top:2px}.head-dates .gdate{font-size:15px}.head-dates .hdate{font-size:18px}
+.card{padding:14px 16px;margin:10px 0}
+.special-head{font-size:15px}.special-ur{font-size:20px}
+.next-card{padding:14px 16px}.next-card .next{font-size:34px}html[dir="rtl"] .next-card .next{font-size:30px}
+.next-time{font-size:32px}.ring-wrap,.ring-wrap svg{width:104px;height:104px}
+.next-card .count{font-size:18px}.next-progress{margin-top:10px}
+#todayTimes .prayer-row{padding:7px 8px;margin-top:6px}.p-ico{width:42px;height:42px}
+.p-name{font-size:18px}html[dir="rtl"] .p-name{font-size:19px}
+#todayTimes .prayer-row .timecol b{font-size:19px}
+.arabic{font-size:24px}.urdu{font-size:20px}.v128-surah-title{font-size:22px}
+/* header logo removed (owner): title/date centred, gear stays */
+.head-titles h1,.head-titles .city{text-align:center}
+.head-top{justify-content:center;position:relative}
+header.home-head .gear{position:absolute;right:0;top:50%;transform:translateY(-50%)}
+/* prayer rows fix (owner 19 Dec 2026): AM/PM smaller, ikhtitam inside row */
+.ampm{font-size:.58em;font-weight:700;letter-spacing:.02em}
+#todayTimes .prayer-row{overflow:hidden}
+#todayTimes .p-main{flex:1 1 auto;min-width:0;text-align:center}
+#todayTimes .p-name{white-space:nowrap;line-height:1.35}
+html[dir="rtl"] .p-name{line-height:1.7}
+#todayTimes .p-main .ends{white-space:nowrap;line-height:1.5;margin-top:0}
+html[dir="rtl"] #todayTimes .p-main .ends{line-height:1.85;font-size:14px}
+#todayTimes .prayer-row .timecol{flex:0 0 92px;text-align:center;white-space:nowrap}
+.next-time .ampm,.next-chip .ampm{font-size:.58em}
 </style>
 </head>
 <body data-fiqah="JAFARI">
@@ -495,7 +547,6 @@ html[dir="rtl"] .p-chev{transform:scaleX(-1)}
 <div class="wrap">
 <header class="home-head">
   <div class="head-top">
-    <img class="brand-logo" data-nav="home" alt="" aria-hidden="true">
     <div class="head-titles">
       <h1 id="appTitle">Namaz Times</h1>
       <div class="city" id="city">📍 Hafizabad</div>
@@ -786,6 +837,7 @@ function timesMinutes(y,m,d,lat,lon,tz,fiqahKey){
   return out;
 }
 const fmt12=min=>{const h=Math.floor(min/60)%24,m=min%60;return ((h%12)||12)+":"+String(m).padStart(2,"0")+" "+(h<12?"AM":"PM");};
+const fmt12s=min=>fmt12(min).replace(/ (AM|PM)$/, ' <span class="ampm">$1</span>');
 const fmt24=min=>String(Math.floor(min/60)%24).padStart(2,"0")+":"+String(min%60).padStart(2,"0");
 // v1.26 waqt end (intiha), fiqah-correct — mirrors PrayerCalculator.java
 const midnightShari=(t,nextFajr)=>t[6]+Math.floor(((nextFajr+1440)-t[6])/2);
@@ -966,7 +1018,7 @@ function applyLang(){
   set("dedBeloved","Beloved Late Father","پیارے مرحوم والد");
   set("dedEsal","For His Esal-e-Sawab","ان کے ایصالِ ثواب کے لیے");
   set("tasbeehSetCustom","Set","مقرر کریں");
-  set("navHome","Home","ہوم");set("navQibla","Qibla","قبلہ");
+  set("navHome","Home","ہوم");set("navQuran","Quran","قرآن");set("navAzkar","Azkar","اذکار");set("navQibla","Qibla","قبلہ");
   set("navDuas","Duas","دعائیں");set("navSettings","Settings","ترتیبات");
   set("obLangHead","Language","زبان");
   const ft=$("footerText");
@@ -1029,8 +1081,8 @@ function render(){
   }
   $("nextLabel").textContent=T("NEXT NAMAZ","اگلی نماز");
   $("nextPrayer").textContent=digits(label);
-  $("nextTime").textContent=digits(fmt12(target.getHours()*60+target.getMinutes()));
-  $("nextChip").innerHTML=digits((nextIdx<0?T("Tomorrow · ","کل · "):"")+T("Ends ","اختتام "))+"<bdi>"+digits(fmt12(ends[nextIdx>=0?nextIdx:0]))+"</bdi>";
+  $("nextTime").innerHTML=digits(fmt12s(target.getHours()*60+target.getMinutes()));
+  $("nextChip").innerHTML=digits((nextIdx<0?T("Tomorrow · ","کل · "):"")+T("Ends ","اختتام "))+"<bdi>"+digits(fmt12s(ends[nextIdx>=0?nextIdx:0]))+"</bdi>";
   $("ringIn").textContent=T("in","میں");
   const diff=Math.max(0,Math.floor((target-now)/1000));
   $("countdown").textContent=digits(Math.floor(diff/3600)+":"+String(Math.floor(diff/60)%60).padStart(2,"0")+":"+String(diff%60).padStart(2,"0"));
@@ -1043,8 +1095,8 @@ function render(){
     '<div class="row prayer-row'+(i===badgeIdx?" today":"")+'">'
     +'<span class="p-ico">'+PRAYER_ICONS[i]+'</span>'
     +'<span class="p-main"><span class="p-name">'+esc(prayerName(i))+'</span>'
-    +'<span class="ends">'+digits(T("Ends ","اختتام "))+'<bdi>'+digits(fmt12(ends[i]))+'</bdi></span></span>'
-    +'<span class="timecol"><b>'+digits(fmt12(t[IDX[i]]))+'</b></span>'
+    +'<span class="ends">'+digits(T("Ends ","اختتام "))+'<bdi>'+digits(fmt12s(ends[i]))+'</bdi></span></span>'
+    +'<span class="timecol"><b>'+digits(fmt12s(t[IDX[i]]))+'</b></span>'
     +(i===badgeIdx?'<span class="next-badge">\u25cf '+esc(T("Next","اگلی"))+'</span>':'<span class="p-chev" aria-hidden="true">\u203a</span>')
     +'</div>').join("");
   $("waqtNote").textContent=fiqah==="JAFARI"
@@ -2574,6 +2626,8 @@ useLocation(false);
 </script>
 <nav id="bottomBar">
  <button class="on" data-go="top" aria-label="Home"><img class="nav-ico" data-nav="home" alt="" aria-hidden="true"><span id="navHome">Home</span></button>
+ <button data-go="quranHead" aria-label="Quran"><img class="nav-ico" data-icon="quran" alt="" aria-hidden="true"><span id="navQuran">Quran</span></button>
+ <button data-go="azkarHead" aria-label="Azkar"><img class="nav-ico" data-icon="tasbeeh" alt="" aria-hidden="true"><span id="navAzkar">Azkar</span></button>
  <button data-go="qiblaHead" aria-label="Qibla"><img class="nav-ico" data-nav="qibla" alt="" aria-hidden="true"><span id="navQibla">Qibla</span></button>
  <button data-go="duasHead" aria-label="Duas"><img class="nav-ico" data-nav="duas" alt="" aria-hidden="true"><span id="navDuas">Duas</span></button>
  <button data-go="settings" aria-label="Settings"><img class="nav-ico" data-nav="settings" alt="" aria-hidden="true"><span id="navSettings">Settings</span></button>
