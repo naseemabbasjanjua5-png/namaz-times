@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "Naya v1.27: saaf home screen neeche Home/Qibla/Duas/Settings bar ke saath, har language poori usi language mein (English, Urdu Nastaleeq, Arabic, French, Spanish, Turkish, Indonesian, Malay, Bengali, Japanese), Jafari ke liye Imam Ali (as) haram Najaf ki raat wali clear photo, aur Wuzu ke steps faceless pics ke saath — har step par click karein to mukammal detail khulti hai, har fiqah ke mutabiq.",
+  "notes": "Naya v1.28: Quran Pak Urdu tarjuma offline, Namaz steps faceless expandable, Subah/Shaam Azkar, 99 Names, Zakat/Khums calculator, Hijri Calendar Imamia Jantri 2027 ke saath, Auto Silent mode, aur shiny emerald/gold theme realistic logo ke saath.",
   "released": "2026-12-19",
-  "sha256": "2a9d73a98f16be160269e9827f800759407db322062733ecb7e6c74b548a6684",
-  "versionCode": 30,
-  "versionName": "1.27"
+  "sha256": "9f4a8f5765e8fd0de48d78c7331cdff08f944e85357f97fd89488fb46fa65e53",
+  "versionCode": 32,
+  "versionName": "1.28"
 }
