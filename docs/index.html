@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#06241F">
+<meta name="theme-color" content="#0b3d33">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Namaz Times">
@@ -854,7 +854,7 @@ body[data-appearance="dark"] #scrim{background-image:
 html[dir="rtl"] .next-card .next{font-size:38px!important}
 .next-time{font-size:54px!important;font-weight:800;line-height:1.2!important;text-align:center;color:var(--accent)!important}
 .next-time .ampm{font-size:.42em;font-weight:700}
-.count-pill{display:inline-block;margin-top:10px;padding:4px 22px 8px;border-radius:999px;
+.count-pill{display:inline-block;margin-top:8px;padding:4px 22px 8px;border-radius:999px;
  border:1.5px solid var(--accent-border);background:rgba(0,0,0,.35)}
 body[data-appearance="light"] .count-pill{background:rgba(255,255,255,.55)}
 .count-pill .count{font-size:19px!important;font-weight:700;line-height:1.9!important;color:var(--ink)}
@@ -910,198 +910,6 @@ html[dir="ltr"] #bottomBar button span{direction:ltr}
  .next-card{border-radius:90px 90px 20px 20px!important}
 }
 </style>
-<style id="premium-home">
-/* Premium Home (owner-approved redesign, Dec 2026) — web parity.
-   Visual only, Home + bottom nav; other screens unchanged.
-   Tokens: bg #06241F, bg-top #0B3A31, card ivory 6%, border gold
-   35%, gold #D4AF37 / soft #F0D98A / deep #B8921F, text #F7F1DE,
-   secondary #A9C2B8, on-gold #2A1F04. Amiri Bold (SIL OFL 1.1)
-   bundled in fonts/ for prayer times; Nastaliq line-height 1.9. */
-@font-face{font-family:"Amiri";src:url(data:font/woff2;base64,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) format("woff2");font-weight:700;font-display:swap}
-body.premium-home-tab{background:radial-gradient(120% 55% at 50% 0%,#0B3A31 0%,#06241F 62%)}
-body.premium-home-tab #bg{height:196px;bottom:auto;filter:saturate(.8);background-position:center 22%}
-body.premium-home-tab #scrim{background:
- radial-gradient(90% 42% at 50% 0%,rgba(11,58,49,.25),rgba(6,36,31,0) 70%),
- linear-gradient(180deg,rgba(6,36,31,.62) 0%,rgba(6,36,31,.48) 90px,rgba(6,36,31,.96) 186px,#06241F 210px),
- repeating-conic-gradient(from 22.5deg at 50% 50%,rgba(212,175,55,.07) 0deg 2deg,transparent 2deg 45deg);
- background-size:100% 100%,100% 100%,76px 76px}
-body[data-appearance="light"].premium-home-tab{background:radial-gradient(120% 55% at 50% 0%,#fbf7ea,#e4efe4 65%)}
-body[data-appearance="light"].premium-home-tab #scrim{background:linear-gradient(180deg,rgba(251,247,234,.55),rgba(251,247,234,.35) 90px,rgba(244,248,240,.97) 190px,#eef5ee 215px)}
-/* Header band ~190px: photo only here, gear top-left 40px r12 */
-body.premium-home-tab header.home-head{min-height:190px;margin:calc(-8px - env(safe-area-inset-top)) -10px 2px;
- padding:calc(10px + env(safe-area-inset-top)) 56px 12px;text-align:center}
-body.premium-home-tab .head-top{padding-inline:0;justify-content:center}
-body.premium-home-tab .head-titles h1{font-size:28px!important;color:#F0D98A;text-align:center;line-height:1.9;padding:2px 4px}
-body[data-appearance="light"].premium-home-tab .head-titles h1{color:#7a580a}
-body.premium-home-tab .head-titles .city{display:flex;align-items:center;justify-content:center;gap:6px;
- font-size:16px;color:#F7F1DE;line-height:1.9;padding:1px 4px 3px}
-body[data-appearance="light"].premium-home-tab .head-titles .city{color:#1c2b24}
-.pin-ico{width:16px;height:16px;color:#F0D98A;flex:none}
-body.premium-home-tab .head-dates{margin-top:0;flex-direction:column;gap:0}
-body.premium-home-tab .head-dates .gdate{font-size:13px;color:#A9C2B8;line-height:1.7}
-body.premium-home-tab .head-dates .hdate{font-size:15px;color:#F0D98A;line-height:1.9;font-weight:700}
-body[data-appearance="light"].premium-home-tab .head-dates .gdate{color:#3a4e44}
-body[data-appearance="light"].premium-home-tab .head-dates .hdate{color:#7a580a}
-header.home-head .gear{display:flex;align-items:center;justify-content:center;color:#F0D98A;
- background:rgba(255,248,225,.06);border:1px solid rgba(212,175,55,.6);border-radius:12px!important;
- width:40px!important;height:40px!important;box-shadow:none;overflow:visible}
-.gear-ico{width:24px;height:24px}
-body.premium-home-tab header.home-head .gear{position:absolute;left:12px;right:auto;
- top:calc(8px + env(safe-area-inset-top));transform:none}
-body:not(.premium-home-tab) header.home-head .gear{right:0;left:auto;color:var(--accent)}
-/* Home cards: margins 16, ivory 6%, gold 35% border */
-body.premium-home-tab #specialCard,body.premium-home-tab #jummahCard,
-body.premium-home-tab #ramadanCard,body.premium-home-tab #nextCard,
-body.premium-home-tab #timelineCard,body.premium-home-tab #todayCard,
-body.premium-home-tab #fiqhNoteCard,body.premium-home-tab #sunCard{
- margin:10px 6px!important;background:rgba(255,248,225,.06);
- border:1px solid rgba(212,175,55,.35);color:#F7F1DE;
- box-shadow:0 10px 26px rgba(0,0,0,.35)}
-body[data-appearance="light"].premium-home-tab #specialCard,
-body[data-appearance="light"].premium-home-tab #jummahCard,
-body[data-appearance="light"].premium-home-tab #ramadanCard,
-body[data-appearance="light"].premium-home-tab #nextCard,
-body[data-appearance="light"].premium-home-tab #timelineCard,
-body[data-appearance="light"].premium-home-tab #todayCard,
-body[data-appearance="light"].premium-home-tab #fiqhNoteCard,
-body[data-appearance="light"].premium-home-tab #sunCard{
- background:rgba(255,253,247,.94);color:#1c2b24;border-color:rgba(184,146,31,.5)}
-/* Special / Jummah gold pill ~74px, on-gold, never cropped */
-body.premium-home-tab #specialCard:not(.mourning),body.premium-home-tab #jummahCard{
- min-height:74px;border-radius:37px!important;padding:10px 22px!important;
- background:linear-gradient(135deg,#F0D98A 0%,#D4AF37 55%,#B8921F 100%)!important;
- color:#2A1F04;border-color:rgba(240,217,138,.8);
- box-shadow:0 12px 28px rgba(0,0,0,.45),0 6px 18px rgba(212,175,55,.35),inset 0 1px 0 rgba(255,255,255,.65)}
-body.premium-home-tab #specialCard.mourning{min-height:74px;border-radius:37px!important;
- padding:10px 22px!important;background:linear-gradient(135deg,#262628,#18181a)!important;color:#F7F1DE}
-body.premium-home-tab #specialCard .special-head,body.premium-home-tab #jummahHead{
- font-size:14px!important;color:inherit!important;line-height:1.9;text-align:center}
-body.premium-home-tab #specialCard .special-ur{font-size:17px!important;color:inherit!important;line-height:1.9;text-align:center}
-body.premium-home-tab #specialCard .special-sub,body.premium-home-tab #jummahText{
- font-size:13px;color:inherit!important;line-height:1.9;text-align:center;opacity:1}
-/* Ramadan: centred lantern row outside Ramadan, card inside */
-#ramadanHead{display:flex;align-items:center;justify-content:center;gap:0}/* glyph inset in 18px svg => visual gap ~6px */
-.lantern-ico{width:18px;height:18px;color:#F0D98A;flex:none}
-body.premium-home-tab #ramadanCard{border-radius:22px!important;padding:12px 16px!important}
-body.premium-home-tab #ramadanCard .special-head{color:#F0D98A;font-size:18px;line-height:1.9}
-body.premium-home-tab #ramadanCard.ramadan-outside{background:transparent!important;border:0!important;
- box-shadow:none!important;margin:2px 6px!important;padding:2px 10px!important}
-body.premium-home-tab #ramadanCard.ramadan-outside .special-head{font-size:13px!important;color:#F0D98A}
-body.premium-home-tab #ramadanCard .special-sub{color:#A9C2B8;line-height:1.9;text-align:center}
-body[data-appearance="light"].premium-home-tab #ramadanCard .special-head{color:#7a580a}
-body[data-appearance="light"].premium-home-tab #ramadanCard .special-sub{color:#3a4e44}
-/* Next mehrab card */
-body.premium-home-tab #nextCard{min-height:230px;border-radius:170px 170px 24px 24px!important;
- padding:30px 24px 18px!important;text-align:center;
- background:radial-gradient(62% 55% at 50% 42%,rgba(212,175,55,.20),rgba(212,175,55,0) 70%),
- linear-gradient(135deg,#0E4036,#082B24)!important;
- border:1.2px solid #D4AF37;
- box-shadow:inset 0 0 0 5px rgba(8,43,36,.55),inset 0 0 0 6px rgba(212,175,55,.28),0 0 28px rgba(212,175,55,.14),0 16px 36px rgba(0,0,0,.5)}
-body[data-appearance="light"].premium-home-tab #nextCard{
- background:radial-gradient(62% 55% at 50% 42%,rgba(212,175,55,.16),rgba(212,175,55,0) 70%),
- linear-gradient(135deg,#fffdf7,#eef5ee)!important}
-body.premium-home-tab .next-label{font-size:14px!important;color:#F0D98A!important;line-height:1.9;text-align:center}
-body.premium-home-tab .next-card .next{font-size:40px!important;color:#F7F1DE;line-height:2;text-align:center;margin:0 0 10px;padding-bottom:6px}
-body[data-appearance="light"].premium-home-tab .next-card .next{color:#1c2b24}
-body.premium-home-tab .next-time{font-family:"Amiri",Georgia,serif;font-size:38px!important;
- color:#F0D98A!important;line-height:1.25;text-align:center;direction:ltr;unicode-bidi:isolate}
-body.premium-home-tab .next-time .ampm{font-size:.42em}
-body.premium-home-tab .count-pill{display:inline-block;margin-top:10px;padding:3px 16px 5px;border-radius:999px;
- border:1px solid rgba(212,175,55,.65);background:rgba(255,248,225,.06)}
-body.premium-home-tab .count-pill .count{font-size:15px!important;color:#F7F1DE;line-height:1.9}
-body[data-appearance="light"].premium-home-tab .count-pill .count{color:#1c2b24}
-/* Timeline */
-body.premium-home-tab #timelineCard{border-radius:18px!important;padding:12px 14px 9px!important;direction:ltr}
-body.premium-home-tab .timeline-track{height:6px;margin:12px 24px 7px;background:rgba(255,248,225,.18)}
-body.premium-home-tab .timeline-seg{height:6px;background:#D4AF37;opacity:1}
-body.premium-home-tab .timeline-knob{width:18px;height:18px;background:#F0D98A;border:2px solid #D4AF37;
- box-shadow:0 0 0 3px rgba(6,36,31,.85),0 0 12px rgba(212,175,55,.6)}
-body.premium-home-tab .timeline-labels{position:relative;height:18px;margin:0 24px;
- direction:ltr;font-family:"Amiri",Georgia,serif;font-size:11px;color:#A9C2B8;opacity:1}
-body.premium-home-tab .timeline-labels span{position:absolute;top:0;transform:translateX(-50%);
- text-align:center;white-space:nowrap}
-body.premium-home-tab .timeline-labels span:nth-child(1){left:0}
-body.premium-home-tab .timeline-labels span:nth-child(2){left:25%}
-body.premium-home-tab .timeline-labels span:nth-child(3){left:50%}
-body.premium-home-tab .timeline-labels span:nth-child(4){left:75%}
-body.premium-home-tab .timeline-labels span:nth-child(5){display:none}
-/* Section title + prayer card */
-body.premium-home-tab #todayHead{text-align:center;font-size:19px;color:#F0D98A;
- line-height:1.9;margin:14px 16px 8px;padding:2px 6px 4px}
-body[data-appearance="light"].premium-home-tab #todayHead{color:#7a580a}
-body.premium-home-tab #todayCard{border-radius:22px!important;padding:6px 0!important}
-body.premium-home-tab #todayTimes .prayer-row{display:flex!important;direction:ltr;align-items:center;
- gap:6px;min-height:62px!important;margin:2px 8px;padding:4px 10px!important;flex-wrap:nowrap!important;
- border:0;border-bottom:1px solid rgba(212,175,55,.18);border-radius:0;background:none;box-shadow:none}
-body.premium-home-tab #todayTimes .prayer-row:last-child{border-bottom:0}
-body.premium-home-tab #todayTimes .prayer-row.today{border:1px solid #D4AF37;border-radius:16px;
- background:linear-gradient(135deg,rgba(212,175,55,.26),rgba(212,175,55,.05));
- box-shadow:0 0 20px 1px rgba(212,175,55,.28),inset 0 0 22px rgba(240,217,138,.24)}
-body.premium-home-tab #todayTimes .p-name{flex:0 0 70px;font-size:26px!important;font-weight:700;
- color:#F7F1DE;line-height:1.9;white-space:normal}
-body.premium-home-tab #todayTimes .prayer-row.today .p-name{color:#fff}
-body[data-appearance="light"].premium-home-tab #todayTimes .p-name{color:#1c2b24}
-body.premium-home-tab #todayTimes .ends{flex:1 1 auto;display:flex;align-items:center;justify-content:center;
- gap:6px;white-space:nowrap;font-size:13px;color:#A9C2B8;line-height:1.9;min-height:0!important}
-html[dir="rtl"] body.premium-home-tab #todayTimes .ends{direction:rtl;font-size:13px!important}
-body.premium-home-tab #todayTimes .ends-time{font-family:"Amiri",Georgia,serif;font-size:14px;direction:ltr;unicode-bidi:isolate}
-body.premium-home-tab #todayTimes .timecol{flex:0 0 88px!important;min-width:0!important}
-body.premium-home-tab #todayTimes .timecol b{font-family:"Amiri",Georgia,serif;font-size:18px!important;
- color:#F0D98A!important;white-space:nowrap;direction:ltr;unicode-bidi:isolate;line-height:1.3}
-body.premium-home-tab #todayTimes .timecol .ampm{font-size:.66em}
-html[dir="rtl"] body.premium-home-tab #todayTimes .p-name{text-align:right!important}
-html[dir="ltr"] body.premium-home-tab #todayTimes .p-name{text-align:left!important}
-html[dir="rtl"] body.premium-home-tab #todayTimes .timecol{text-align:left!important}
-html[dir="ltr"] body.premium-home-tab #todayTimes .timecol{text-align:right!important}
-/* Fiqh note card: radius 14, 3px gold start bar, 14px lh 2.2 */
-body.premium-home-tab #fiqhNoteCard{border-radius:14px!important;padding:0 0 0 14px!important;overflow:hidden}
-html[dir="ltr"] body.premium-home-tab #fiqhNoteCard{padding:0 14px 0 0!important}
-body.premium-home-tab #waqtNote{font-size:14px!important;line-height:2.2!important;color:#F7F1DE;
- text-align:right;padding:10px 14px 11px 2px;border-right:3px solid #D4AF37}
-html[dir="ltr"] body.premium-home-tab #waqtNote{text-align:left;padding:10px 2px 11px 14px;
- border-right:0;border-left:3px solid #D4AF37}
-body[data-appearance="light"].premium-home-tab #waqtNote{color:#3a4e44}
-/* Sunrise / sunset card */
-body.premium-home-tab #sunCard{border-radius:20px!important;padding:12px 14px!important}
-body.premium-home-tab .sunlabels{display:flex;direction:ltr;gap:8px;color:#F0D98A;font-weight:700;font-size:14px}
-body.premium-home-tab .sunlabels span{flex:1;text-align:center;white-space:nowrap;line-height:1.9;unicode-bidi:isolate}
-body.premium-home-tab .sunlabels .ampm{font-size:.66em}
-body.premium-home-tab .sunlabels bdi,body.premium-home-tab #waqtNote bdi{font-family:"Amiri",Georgia,serif;direction:ltr;unicode-bidi:isolate}
-body.premium-home-tab .suntrack{display:flex;align-items:center;gap:0;margin-top:6px;direction:ltr;min-height:28px}
-body.premium-home-tab .sunelapsed{height:10px;border-radius:5px;background:linear-gradient(90deg,#B8921F,#D4AF37,#F0D98A)}
-body.premium-home-tab .sunremain{height:10px;border-radius:5px;background:rgba(255,248,225,.12)}
-body.premium-home-tab .sun-knob{display:flex;align-items:center;justify-content:center;width:20px;height:20px;
- flex:none;border-radius:50%;background:#06241F;border:1px solid #D4AF37;color:#F0D98A;
- box-shadow:0 0 10px rgba(212,175,55,.45)}
-.sun-ico{width:16px;height:16px}
-body.premium-home-tab .sunday{text-align:center;font-size:12px;color:#A9C2B8;line-height:1.9;margin-top:4px;opacity:1}
-body[data-appearance="light"].premium-home-tab .sunday{color:#3a4e44}
-/* Bottom nav: floating margin 12, height 78, radius 26, vector icons */
-#bottomBar{left:max(12px,env(safe-area-inset-left))!important;right:max(12px,env(safe-area-inset-right))!important;
- bottom:calc(12px + env(safe-area-inset-bottom))!important;height:78px;border-radius:26px!important;
- padding:6px!important;border:1px solid rgba(212,175,55,.45)!important;direction:ltr!important;
- background:linear-gradient(135deg,rgba(11,58,49,.98),rgba(6,36,31,.98))!important;
- box-shadow:0 16px 36px rgba(0,0,0,.55),0 0 18px rgba(212,175,55,.22)}
-body[data-appearance="light"] #bottomBar{background:linear-gradient(135deg,rgba(255,253,247,.98),rgba(238,245,236,.98))!important}
-#bottomBar button{flex:1 1 0;min-width:0;height:62px!important;min-height:62px!important;margin:0 1px;
- padding:2px 1px!important;border-radius:20px!important;display:flex;flex-direction:column;
- align-items:center;justify-content:center;gap:1px;color:#A9C2B8;opacity:1;overflow:visible}
-body[data-appearance="light"] #bottomBar button{color:#3a4e44}
-#bottomBar .nav-svg{width:26px;height:26px;flex:none}
-#bottomBar button span{display:block!important;visibility:visible;width:100%;height:auto!important;min-height:26px;font-size:12px;
- font-weight:700;line-height:1.8;text-align:center;white-space:nowrap;overflow:visible;text-overflow:ellipsis}
-html[dir="rtl"] #bottomBar button span{font-family:"Noto Nastaliq Urdu",serif;line-height:1.8;direction:rtl}
-#bottomBar button.on{background:linear-gradient(135deg,#F0D98A 0%,#D4AF37 55%,#B8921F 100%)!important;
- color:#2A1F04!important;border-radius:20px!important;opacity:1!important;
- box-shadow:0 6px 16px rgba(212,175,55,.45)}
-#bottomBar button.on::after{display:none!important}
-body{padding-bottom:calc(106px + env(safe-area-inset-bottom))!important} /* 16px gap above nav */
-@media (max-width:380px){
- body.premium-home-tab #todayTimes .p-name{flex-basis:64px;font-size:23px!important}
- body.premium-home-tab #todayTimes .timecol{flex-basis:80px!important}
- body.premium-home-tab .next-card .next{font-size:36px!important}
-}
-</style>
 </head>
 <body data-fiqah="JAFARI">
 <div id="splash" role="img" aria-label="السلام علیکم — نماز کے اوقات میں خوش آمدید"><div class="splash-text">السلام علیکم</div></div>
@@ -1126,9 +934,9 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
   <div class="head-top">
     <div class="head-titles">
       <h1 id="appTitle">Namaz Times</h1>
-      <div class="city"><svg class="pin-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5C7 16.5 5 13.2 5 9.8 5 5.9 8.1 3 12 3s7 2.9 7 6.8c0 3.4-2 6.7-7 11.7z"/><circle cx="12" cy="9.8" r="2.9"/></svg><span id="city">Hafizabad</span></div>
+      <div class="city" id="city">📍 Hafizabad</div>
     </div>
-    <button class="gear" id="gear" aria-label="Settings"><svg class="gear-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6.7"/><circle cx="12" cy="12" r="2.6"/><path d="M12 3.4v2.2M12 18.4v2.2M3.4 12h2.2M18.4 12h2.2M5.9 5.9l1.6 1.6M16.5 16.5l1.6 1.6M18.1 5.9l-1.6 1.6M7.5 16.5l-1.6 1.6"/></svg></button>
+    <button class="gear" id="gear" aria-label="Settings"><img data-nav="settings" alt=""></button>
   </div>
   <div class="head-dates">
     <div class="gdate" id="gdate"></div>
@@ -1143,12 +951,12 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
 </section>
 
 <section class="card hidden" id="jummahCard">
-  <div class="special-head" id="jummahHead">Jummah Mubarak</div>
+  <div class="special-head" id="jummahHead"><img class="inline-ico" data-nav="home" alt="">Jummah Mubarak</div>
   <div class="special-sub" id="jummahText"></div>
 </section>
 
 <section class="card" id="ramadanCard">
-  <div class="special-head" id="ramadanHead"><svg class="lantern-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="3.4" r="1.7"/><path d="M12 5.1v1.3M7.5 9l2-2.6h5l2 2.6M7.5 9l.9 8.5h7.2L16.5 9M7.5 9h9"/><path d="M12 10.8c1.8 2.2 1.6 4.4 0 5.4-1.6-1-1.8-3.2 0-5.4zM9 19.6h6M10.4 17.5v2.1M13.6 17.5v2.1"/></svg><span id="ramadanHeadText"></span></div>
+  <div class="special-head" id="ramadanHead"><img class="inline-ico" data-icon="lantern" alt=""><span id="ramadanHeadText"></span></div>
   <div class="special-sub" id="ramadanBody"></div>
 </section>
 
@@ -1171,17 +979,13 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
 
 <section class="card" id="timelineCard" dir="ltr">
   <div class="timeline-track" id="timelineTrack"></div>
-  <div class="timeline-labels"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span></span></div>
+  <div class="timeline-labels"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span><span>12 AM</span></div>
 </section>
 
-<h2 id="todayHead">Today's namaz times</h2>
-<section class="card" id="todayCard">
+<section class="card">
+  <h2 id="todayHead">Today's namaz times</h2>
   <div id="todayTimes"></div>
-</section>
-<section class="card" id="fiqhNoteCard">
-  <div class="small" id="waqtNote"></div>
-</section>
-<section class="card" id="sunCard">
+  <div class="small" id="waqtNote" style="margin-top:8px"></div>
   <div class="sunbar" id="sunBar"></div>
 </section>
 
@@ -1778,8 +1582,8 @@ function render(){
   document.body.dataset.fiqah=fiqah; // content follows fiqah; display theme separate
   const now=new Date(), y=now.getFullYear(), m=now.getMonth()+1, d=now.getDate();
   const t=timesMinutes(y,m,d,place.lat,place.lon,tzHours(now),fiqah);
-  $("city").textContent=place.city+(place.fallback?T(" (default)"," (طے شدہ)"):"");
-  $("gdate").textContent=digits(new Intl.DateTimeFormat(localeTag(),{weekday:"long",day:"numeric",month:"long",year:"numeric"}).formatToParts(now).filter(p=>["weekday","day","month","year"].includes(p.type)).sort((a,b)=>["weekday","day","month","year"].indexOf(a.type)-["weekday","day","month","year"].indexOf(b.type)).map(p=>p.value).join(" "));
+  $("city").textContent="📍 "+place.city+(place.fallback?T(" (default)"," (طے شدہ)"):"");
+  $("gdate").textContent=digits(now.toLocaleDateString(localeTag(),{weekday:"long",day:"numeric",month:"long",year:"numeric"}));
   // Hijri with Maghrib rollover + adjustment
   const eff=new Date(now);
   if(now.getHours()*60+now.getMinutes()>=t[4])eff.setDate(eff.getDate()+1);
@@ -1822,7 +1626,7 @@ function render(){
   }
   $("nextLabel").textContent=T("NEXT NAMAZ","اگلی نماز");
   $("nextPrayer").textContent=digits(label+(nextIdx<0?T(" (tomorrow)"," (کل)"):""));
-  $("nextTime").innerHTML="\u2066"+digits(fmt12s(target.getHours()*60+target.getMinutes()))+"\u2069";
+  $("nextTime").innerHTML=digits(fmt12s(target.getHours()*60+target.getMinutes()));
   $("nextChip").innerHTML=digits((nextIdx<0?T("Tomorrow · ","کل · "):"")+T("Ends ","اختتام "))+"<bdi>"+digits(fmt12s(ends[nextIdx>=0?nextIdx:0]))+"</bdi>";
   $("ringIn").textContent=T("in","میں");
   const diff=Math.max(0,Math.floor((target-now)/1000));
@@ -1837,7 +1641,7 @@ function render(){
   // LTR mirrors via CSS order. AM/PM small, after the time.
   $("todayTimes").innerHTML=NAMES.map((n,i)=>
     '<div class="row prayer-row'+(i===badgeIdx?" today":"")+'">'
-    +'<span class="timecol"><b>\u2066'+digits(fmt12s(t[IDX[i]]))+'\u2069</b></span>'
+    +'<span class="timecol"><b>'+digits(fmt12s(t[IDX[i]]))+'</b></span>'
     +'<span class="ends"><span class="ends-label">'+digits(T("Ends","اختتام"))+'</span><bdi class="ends-time">'+digits(fmt12s(ends[i]))+'</bdi></span>'
     +'<span class="p-name">'+esc(prayerName(i))+(i===badgeIdx?' <span class="next-badge">\u25cf</span>':'')+'</span>'
     +'</div>').join("");
@@ -1846,20 +1650,20 @@ function render(){
     const st=Math.max(0,Math.min(1440,t[k])), en=Math.max(st,Math.min(1440,ends[i]));
     return '<span class="timeline-seg" style="left:'+(st/14.4)+'%;width:'+Math.max(0.6,(en-st)/14.4)+'%"></span>';
   }).join("")+'<span class="timeline-knob" style="left:'+(Math.max(0,Math.min(1439,nowMin))/14.4)+'%"></span>';
-  $("waqtNote").innerHTML=fiqah==="JAFARI"
-    ?T("Jafari: Zuhr+Asr share one waqt (zawal to sunset) and Maghrib+Isha share one waqt till midnight-e-shari ("+"\u2066"+fmt12(midnightShari(t,nextFajr))+"\u2069"+"). Praying each at its own beginning is best.",
-       "جعفری: ظہر و عصر کا مشترکہ وقت (زوال تا غروب) اور مغرب و عشاء کا مشترکہ وقت نصف شبِ شرعی ("+"\u2066"+fmt12(midnightShari(t,nextFajr))+"\u2069"+") تک ہے۔ ہر نماز اس کے آغاز میں پڑھنا افضل ہے۔")
-    :T("Isha waqt lasts till Fajr; best before the first third of the night ("+"\u2066"+fmt12(thirdNight(t,nextFajr))+"\u2069"+"); delaying past midnight-e-shari ("+"\u2066"+fmt12(midnightShari(t,nextFajr))+"\u2069"+") without excuse is makruh (Hanafi).",
-       "عشاء کا وقت فجر تک ہے؛ بہتر ہے کہ ثلثِ شب ("+"\u2066"+fmt12(thirdNight(t,nextFajr))+"\u2069"+") سے پہلے پڑھ لیں؛ نصف شبِ شرعی ("+"\u2066"+fmt12(midnightShari(t,nextFajr))+"\u2069"+") سے بلا عذر تاخیر مکروہ ہے (حنفی)۔");
+  $("waqtNote").textContent=fiqah==="JAFARI"
+    ?T("Jafari: Zuhr+Asr share one waqt (zawal to sunset) and Maghrib+Isha share one waqt till midnight-e-shari ("+fmt12(midnightShari(t,nextFajr))+"). Praying each at its own beginning is best.",
+       "جعفری: ظہر و عصر کا مشترکہ وقت (زوال تا غروب) اور مغرب و عشاء کا مشترکہ وقت نصف شبِ شرعی ("+fmt12(midnightShari(t,nextFajr))+") تک ہے۔ ہر نماز اس کے آغاز میں پڑھنا افضل ہے۔")
+    :T("Isha waqt lasts till Fajr; best before the first third of the night ("+fmt12(thirdNight(t,nextFajr))+"); delaying past midnight-e-shari ("+fmt12(midnightShari(t,nextFajr))+") without excuse is makruh (Hanafi).",
+       "عشاء کا وقت فجر تک ہے؛ بہتر ہے کہ ثلثِ شب ("+fmt12(thirdNight(t,nextFajr))+") سے پہلے پڑھ لیں؛ نصف شبِ شرعی ("+fmt12(midnightShari(t,nextFajr))+") سے بلا عذر تاخیر مکروہ ہے (حنفی)۔");
   // v1.26 Tuloo-e-Aftab / Ghuroob-e-Aftab bar
   const prog=Math.max(0,Math.min(1,(nowMin-t[1])/Math.max(1,t[6]-t[1])));
   const dayLen=Math.max(0,t[6]-t[1]);
-  const riseLbl=T("Sunrise ","طلوعِ آفتاب ")+'<bdi>\u2066'+fmt12s(t[1])+'\u2069</bdi>';
-  const setLbl=T("Sunset ","غروبِ آفتاب ")+'<bdi>\u2066'+fmt12s(t[6])+'\u2069</bdi>';
+  const riseLbl=T("Sunrise ","طلوعِ آفتاب ")+'<bdi>'+fmt12s(t[1])+'</bdi>';
+  const setLbl=T("Sunset ","غروبِ آفتاب ")+'<bdi>'+fmt12s(t[6])+'</bdi>';
   $("sunBar").innerHTML='<div class="sunlabels">'+(document.documentElement.dir==="rtl"
     ?'<span>'+setLbl+'</span><span>'+riseLbl+'</span>'
     :'<span>'+riseLbl+'</span><span>'+setLbl+'</span>')+'</div>'
-    +'<div class="suntrack"><div class="sunelapsed" style="flex:'+Math.max(0.02,prog)+'"></div><span class="sun-knob"><svg class="sun-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.6"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/></svg></span><div class="sunremain" style="flex:'+Math.max(0.02,1-prog)+'"></div></div>'
+    +'<div class="suntrack"><div class="sunelapsed" style="flex:'+Math.max(0.02,prog)+'"></div><span>☀</span><div class="sunremain" style="flex:'+Math.max(0.02,1-prog)+'"></div></div>'
     +'<div class="sunday">'+T("Day length: ","دن کی مدت: ")+Math.floor(dayLen/60)+T("h "," گھنٹے ")+(dayLen%60)+T("m"," منٹ")
     +(nowMin<t[1]?T("  ·  sunrise is ahead","  ·  طلوع ابھی باقی ہے"):nowMin>t[6]?T("  ·  sun has set","  ·  سورج غروب ہو چکا"):T("  ·  sun is up","  ·  سورج نکلا ہوا ہے"))+'</div>';
   $("azanDesc").textContent=fiqahName()+" "+T("Azan","اذان")+(fiqah==="JAFARI"?" — «أشهد أن علياً ولي الله» · «حي على خير العمل»":" — "+prayerName(0)+" «الصلاة خير من النوم»");
@@ -2039,7 +1843,6 @@ function renderJummahRamadan(now,t,hij){
   const friday=now.getDay()===5;
   $("jummahCard").classList.toggle("hidden",!friday);
   if(friday)$("jummahText").innerHTML=esc(T("Today is Jummah — recite Surah Al-Kahf and send abundant durood.","آج جمعہ ہے — سورۃ الکہف کی تلاوت اور درود شریف کی کثرت کریں۔"))+(fiqah==="JAFARI"?"<br>"+esc(T("On Friday, arrange Zuhr / Jummah prayer.","جمعہ کے دن ظہر / نمازِ جمعہ کا اہتمام کریں۔")):"");
-  $("ramadanCard").classList.toggle("ramadan-outside",hij.month!==9);
   if(hij.month!==9){
     $("ramadanHeadText").textContent=digits(TF("Ramadan in ~%s days","رمضان میں ~%s دن باقی ہیں",daysUntilRamadan(hij)));
     $("ramadanBody").textContent=T("Sehri/Iftar card will appear in Ramadan.","سحری و افطار کا کارڈ رمضان میں خود آ جائے گا۔");
@@ -3402,20 +3205,20 @@ setInterval(render,1000);
 useLocation(false);
 </script>
 <nav id="bottomBar">
- <button class="on" data-go="top" aria-label="Home"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.2v2.4"/><circle cx="12" cy="2" r=".9"/><path d="M6.2 11c0-3.4 2.6-4.6 5.8-6.4 3.2 1.8 5.8 3 5.8 6.4"/><path d="M3.6 21V8.5M20.4 21V8.5M2.2 8.5 3.6 5.6 5 8.5M19 8.5l1.4-2.9L21.8 8.5M2.4 12.5h2.4M19.2 12.5h2.4"/><path d="M6.2 11h11.6v10H6.2z"/><path d="M9.8 21v-4.6c0-1.6 4.4-1.6 4.4 0V21"/></svg><span id="navHome">Home</span></button>
- <button data-go="farman" aria-label="Farman"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.5L18 6.5V21H6z"/><path d="M14.5 3v3.5H18M9 11h6M9 14.5h6M9 18h4"/></svg><span id="navFarman">Farman</span></button>
- <button data-go="quranHead" aria-label="Quran"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C9.5 4.2 6 3.8 3.5 4.5V19c2.5-.7 6-.3 8.5 1.5 2.5-1.8 6-2.2 8.5-1.5V4.5C18 3.8 14.5 4.2 12 6z"/><path d="M12 6v14.5M6 8.5l3.5.5M6 12l3.5.5M14.5 9l3.5-.5M14.5 12.5L18 12"/></svg><span id="navQuran">Quran</span></button>
- <button data-go="qiblaHead" aria-label="Qibla"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8l4-3.5h9L16 8z"/><path d="M7 8h9v12H7zM16 8l4-3.5v12L16 20M7 11.5h9l4-3.5M10 20v-5h3v5"/></svg><span id="navQibla">Qibla</span></button>
- <button data-go="azkarHead" aria-label="Azkar"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12.0" cy="3.7" r="1.55"/><circle cx="16.0" cy="5.0" r="1.55"/><circle cx="18.5" cy="8.4" r="1.55"/><circle cx="18.5" cy="12.6" r="1.55"/><circle cx="16.0" cy="16.0" r="1.55"/><circle cx="12.0" cy="17.3" r="1.55"/><circle cx="8.0" cy="16.0" r="1.55"/><circle cx="5.5" cy="12.6" r="1.55"/><circle cx="5.5" cy="8.4" r="1.55"/><circle cx="8.0" cy="5.0" r="1.55"/><path d="M12 18.8v1.7M10.2 22.5 12 20.5l1.8 2"/></svg><span id="navAzkar">Azkar</span></button>
- <button data-go="duasHead" aria-label="Duas"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 20.5C4 15 5 10.5 7.5 7c1.1-1.4 2.9-.8 3.1 1 .2 3 .6 6 1.2 9M19.5 20.5C20 15 19 10.5 16.5 7c-1.1-1.4-2.9-.8-3.1 1-.2 3-.6 6-1.2 9M4.5 20.5h5M14.5 20.5h5"/><path d="M13.9 2.6a3.4 3.4 0 1 0 1.8 5.4A2.7 2.7 0 0 1 13.9 2.6z"/></svg><span id="navDuas">Duas</span></button>
- <button data-go="more" aria-label="More"><svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.38" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r="3.1"/><circle cx="16.5" cy="7.5" r="3.1"/><circle cx="7.5" cy="16.5" r="3.1"/><circle cx="16.5" cy="16.5" r="3.1"/></svg><span id="navMore">More</span></button>
+ <button class="on" data-go="top" aria-label="Home"><img class="nav-ico" data-nav="home" alt="" aria-hidden="true"><span id="navHome">Home</span></button>
+ <button data-go="farman" aria-label="Farman"><img class="nav-ico" data-icon="quran" alt="" aria-hidden="true"><span id="navFarman">Farman</span></button>
+ <button data-go="quranHead" aria-label="Quran"><img class="nav-ico" data-icon="quran" alt="" aria-hidden="true"><span id="navQuran">Quran</span></button>
+ <button data-go="qiblaHead" aria-label="Qibla"><img class="nav-ico" data-nav="qibla" alt="" aria-hidden="true"><span id="navQibla">Qibla</span></button>
+ <button data-go="azkarHead" aria-label="Azkar"><img class="nav-ico" data-icon="tasbeeh" alt="" aria-hidden="true"><span id="navAzkar">Azkar</span></button>
+ <button data-go="duasHead" aria-label="Duas"><img class="nav-ico" data-nav="duas" alt="" aria-hidden="true"><span id="navDuas">Duas</span></button>
+ <button data-go="more" aria-label="More"><img class="nav-ico" data-icon="tools" alt="" aria-hidden="true"><span id="navMore">More</span></button>
 </nav>
 <script>
 document.querySelectorAll("img[data-icon]").forEach(im=>{assetUrl("assets/icon_"+im.dataset.icon+".jpg.b64","image/jpeg").then(u=>{im.src=u;}).catch(()=>{});});
 document.querySelectorAll("img[data-nav]").forEach(im=>{assetUrl("assets/nav_"+im.dataset.nav+".jpg.b64","image/jpeg").then(u=>{im.src=u;}).catch(()=>{});});
 // One tab = one screen (owner final 19 Dec 2026): Home, Farman,
 // Quran, Qibla, Azkar+Tasbeeh, Duas, More grid; every extra own screen.
-const TAB_SECTIONS={top:["specialCard","jummahCard","ramadanCard","nextCard","timelineCard","todayHead","fiqhNoteCard","sunCard"],
+const TAB_SECTIONS={top:["specialCard","jummahCard","ramadanCard","nextCard","timelineCard","todayHead"],
 farman:["farmanHead"],quranHead:["quranCard"],qiblaHead:["qiblaHead"],
 azkarHead:["azkarCard","tasbeehHead"],duasHead:["duasHead","ziyaratHead"],
 more:["moreCard"],special:["upcomingHead"],steps:["stepsCard"],wuzu:["fiqhHead"],
@@ -3426,8 +3229,6 @@ function showWebTab(go){
   const keep=new Set((TAB_SECTIONS[go]||[]).map(sectionOf).filter(Boolean));
   document.querySelectorAll("section.card").forEach(sec=>{sec.style.display=keep.has(sec)?"":"none";});
   document.querySelectorAll(".head-dates,.head-titles .city").forEach(e=>{e.style.display=(go==="top")?"":"none";});
-  document.body.classList.toggle("premium-home-tab",go==="top");
-  const th=document.getElementById("todayHead"); if(th)th.style.display=(go==="top")?"":"none";
   window.scrollTo({top:0});
 }
 // Dedication (Ali Akbar) + Share at Settings LAST (owner 19 Dec 2026)
