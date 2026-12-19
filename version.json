@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "Naya v1.31: Home sample jaisa — saara text centre aligned, bottom tabs lock, cards saaf shiny theme mein.",
+  "notes": "Naya v1.32: har cheez ka alag tab (Home, Farman, Quran, Qibla, Azkar/Tasbih, Duas, More), tabs har screen par lock, compact aligned design, prayer/azan accuracy aur reliability fixes.",
   "released": "2026-12-19",
-  "sha256": "0565196e9760ac23caa3460174b0b422a7e371ba889f6aaf8e1099ab60fe2f1e",
-  "versionCode": 38,
-  "versionName": "1.31"
+  "sha256": "a6fdf1b0c98901208e587db3e693f71465ec069baadcebae56a10116c309be58",
+  "versionCode": 40,
+  "versionName": "1.32"
 }
