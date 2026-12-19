@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "Naya v1.33: Canva arch Home design (diamond theme, arch Next card, timeline), Appearance/Text Size settings, Urdu mein bhi Home tab left se start, gold pill tabs lock.",
+  "notes": "Naya v1.34: app khulte hi السلام علیکم greeting splash screen, golden masjid logo ke saath.",
   "released": "2026-12-19",
-  "sha256": "2259db15cc1441ec88ceb87c9029feec9b1a3afcb485915eb299d5c20ac89ae2",
-  "versionCode": 42,
-  "versionName": "1.33"
+  "sha256": "8caffae1dae268b329c050d2da4facc1c0e278e690c769ffd3223e34373cdfe4",
+  "versionCode": 44,
+  "versionName": "1.34"
 }
