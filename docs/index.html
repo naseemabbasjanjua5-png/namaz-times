@@ -530,6 +530,17 @@ html[dir="rtl"] .p-name{line-height:1.7}
 html[dir="rtl"] #todayTimes .p-main .ends{line-height:1.85;font-size:14px}
 #todayTimes .prayer-row .timecol{flex:0 0 92px;text-align:center;white-space:nowrap}
 .next-time .ampm,.next-chip .ampm{font-size:.58em}
+/* alignment fix (owner 19 Dec 2026): all home texts centred,
+   prayer rows in fixed centred columns, ikhtitam centred */
+.card h2{text-align:center}
+.next-main{flex-direction:column;align-items:center;text-align:center}
+.next-left{flex:none;width:100%;text-align:center}
+.next-label,.next-card .next,.next-time{text-align:center}
+.next-chip{display:inline-block;text-align:center}
+.ring-wrap{margin:2px auto 0}
+#todayTimes .prayer-row>*{text-align:center}
+#todayTimes .p-main .ends{text-align:center}
+#waqtNote{text-align:center}
 </style>
 </head>
 <body data-fiqah="JAFARI">
