@@ -2331,7 +2331,20 @@ const v128LoadNote=(loading,error)=>'<div class="v128-note'+v128Cls()+'">'
                  "لوڈ نہیں ہو سکا — کنکشن چیک کر کے دوبارہ دبائیں۔"))
     :esc(T("Tap to load.","لوڈ کرنے کے لیے دبائیں۔")))+"</div>";
 
-// ----- Holy Quran (Tanzil Arabic + Junagarhi Urdu, offline) -----
+// ----- Holy Quran (Tanzil Arabic + per-fiqah Urdu, offline) -----
+// Jafari: Jawadi default / Junagarhi option. Hanafi: Kanzul Iman
+// (Ahmed Raza Khan) default / Jalandhari option. Shafi: Junagarhi.
+// Farman Ali + Bhutvi: no licensed machine text (checked 22 Dec 2026).
+const quranTrChoice=()=>fiqah==="HANAFI"
+  ?store.get("hanafi_quran_translation","kanzul")
+  :fiqah==="JAFARI"?store.get("jafari_quran_translation","jawadi"):"junagarhi";
+const quranTrCol=()=>{const c=quranTrChoice();
+  return c==="kanzul"?2:c==="jalandhari"?3:c==="jawadi"?4:1;};
+const quranTrName=()=>{const c=quranTrChoice();
+  return c==="kanzul"?T("Kanzul Iman — Imam Ahmed Raza Khan","کنز الایمان — امام احمد رضا خان")
+    :c==="jalandhari"?T("Fateh Muhammad Jalandhari","فتح محمد جالندھری")
+    :c==="jawadi"?T("Syed Zeeshan Haider Jawadi","سید ذیشان حیدر جوادی")
+    :T("Muhammad Junagarhi","محمد جوناگڑھی");};
 const quran={data:null,loading:false,error:"",built:"",
   surah:store.get("quran_surah",1),bookmark:store.get("quran_bookmark",null)};
 function parseQuranTsv(text){
@@ -2347,7 +2360,7 @@ function parseQuranTsv(text){
     }else if(p[0]==="A"){
       const s=+p[1];
       if(!ayat[s])ayat[s]=[];
-      ayat[s][+p[2]-1]=[p[3],p.slice(4).join("\t")];
+      ayat[s][+p[2]-1]=[p[3],p[4]||"",p[5]||"",p[6]||"",p[7]||""];
     }
   }
   return {surahs,ayat};
@@ -2372,17 +2385,30 @@ async function loadQuran(){
 function renderQuran(){
   v128Watch("quranCard",loadQuran);
   const bm=quran.bookmark;
-  const key=lang+"|"+quran.surah+"|"+(bm?bm.surah+":"+bm.ayah:"-")
+  const key=lang+"|"+fiqah+"|"+quranTrChoice()+"|"+quran.surah+"|"+(bm?bm.surah+":"+bm.ayah:"-")
     +"|"+(quran.data?"ok":quran.loading?"loading":quran.error||"idle");
   if(quran.built===key)return; quran.built=key;
-  $("quranSub").innerHTML=esc(T("Arabic with Urdu translation — Muhammad Junagarhi",
-    "عربی متن مع اردو ترجمہ — محمد جوناگڑھی"))+gapNote();
+  $("quranSub").innerHTML=esc(T("Arabic with Urdu translation — ","عربی متن مع اردو ترجمہ — ")
+    +quranTrName())+gapNote()
+    +(fiqah==="SHAFI"?"":'<button class="btn secondary" id="quranTrToggle">'
+      +esc(T("Urdu translation: ","اردو ترجمہ: ")+quranTrName()
+      +T(" · tap to change"," · بدلنے کے لیے دبائیں"))+"</button>");
   $("quranCredit").innerHTML=
     esc(T("Arabic text: Tanzil Project (Uthmani v1.1, CC BY 3.0) — ",
           "عربی متن: تنزیل پراجیکٹ (عثمانی 1.1) — "))
     +'<a href="https://tanzil.net" target="_blank" rel="noopener">tanzil.net</a>'
-    +esc(T(" · Urdu translation: Muhammad Junagarhi (via Tanzil.net, non-commercial).",
-           " · اردو ترجمہ: محمد جوناگڑھی (بذریعہ Tanzil.net)۔"));
+    +esc(T(" · Urdu translations via "," · اردو تراجم بذریعہ "))
+    +'<a href="https://tanzil.net/trans/" target="_blank" rel="noopener">Tanzil.net/trans</a>'
+    +esc(T(" (non-commercial): Jafari Jawadi/Junagarhi, Hanafi Kanzul Iman (Ahmed Raza Khan)/Jalandhari, Shafi Junagarhi.",
+           ": جعفری جوادی/جوناگڑھی، حنفی کنز الایمان (احمد رضا خان)/جالندھری، شافعی جوناگڑھی۔"));
+  const qt=$("quranTrToggle");
+  if(qt)qt.addEventListener("click",()=>{
+    if(fiqah==="HANAFI")store.set("hanafi_quran_translation",
+      quranTrChoice()==="jalandhari"?"kanzul":"jalandhari");
+    else if(fiqah==="JAFARI")store.set("jafari_quran_translation",
+      quranTrChoice()==="junagarhi"?"jawadi":"junagarhi");
+    quran.built="";renderQuran();
+  });
   const body=$("quranBody");
   if(!quran.data){
     body.innerHTML=(quran.error==="no-gzip"
@@ -2434,7 +2460,7 @@ function renderQuran(){
       +esc(isBm?T("Bookmarked","نشانی لگی ہے"):T("Bookmark","نشانی لگائیں"))
       +"</button></div>"
       +'<div class="arabic">'+esc(a[0])+"</div>"
-      +'<div class="urdu">'+esc(a[1])+"</div></div>";
+      +'<div class="urdu">'+esc(a[quranTrCol()]||a[1])+"</div></div>";
   }).join("");
   body.innerHTML=h;
   body.querySelectorAll("[data-surah]").forEach(b=>{
