@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "Blur fix: Namaz/Wuzu character purani full size 288x384 sharp, splash clear. Quran Indo-Pak rasm-ul-khat aur tarjumay wohi hain.",
+  "notes": "Qibla Finder: Qibla + Roza Imam Hussain (as) + Roza Imam Reza (as) direction/distance. Tasbeeh-e-Zehra (sa) awaz/vibration ke sath. Dua player Arabic/Urdu/English tabs.",
   "released": "2026-12-22",
-  "sha256": "a9b6c9a4e6322d884514e56a3b01a42393ed99f6885de29ec70df5daa17f792c",
-  "versionCode": 56,
-  "versionName": "1.39"
+  "sha256": "1ba7c23a6f2a92330baf68ab27fb74f510f2013893900e9d1c91f67f40eb7565",
+  "versionCode": 58,
+  "versionName": "1.40"
 }
