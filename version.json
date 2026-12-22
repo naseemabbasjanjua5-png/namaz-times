@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "Qibla Finder: Qibla + Roza Imam Hussain (as) + Roza Imam Reza (as) direction/distance. Tasbeeh-e-Zehra (sa) awaz/vibration ke sath. Dua player Arabic/Urdu/English tabs.",
+  "notes": "Hotfix: app khulte hi band honay ka masla fix. Design, Quran, azan sab wohi.",
   "released": "2026-12-22",
-  "sha256": "1ba7c23a6f2a92330baf68ab27fb74f510f2013893900e9d1c91f67f40eb7565",
-  "versionCode": 58,
-  "versionName": "1.40"
+  "sha256": "63dd3e4ded5ea14a001d2788e7063aa237280e2a9c5d2cd1efd031e1a2c1eafc",
+  "versionCode": 60,
+  "versionName": "1.41"
 }
