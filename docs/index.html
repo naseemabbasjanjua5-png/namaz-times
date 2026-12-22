@@ -913,6 +913,49 @@ html[dir="ltr"] #bottomBar button span{direction:ltr}
  .next-card{border-radius:90px 90px 20px 20px!important}
 }
 </style>
+<style id="v140">
+/* v1.40 Qibla / Tasbeeh / Dua player (approved samples) */
+.qibla-city{text-align:center;opacity:.9;margin:2px 0 6px}
+.qibla-card{display:flex;align-items:center;gap:12px;border:1px solid rgba(232,184,75,.65);border-radius:16px;padding:10px 14px;margin-top:10px;background:rgba(255,255,255,.05)}
+.qibla-card .q-ico{flex:0 0 38px;text-align:center}
+.qibla-card .q-main{flex:1;text-align:center}
+.qibla-card .q-name{font-weight:700;font-size:17px;line-height:1.9}
+.qibla-card .q-nums{font-weight:800;font-size:19px;direction:ltr}
+.qibla-card.q-red .q-nums{color:#ff5a4e}.qibla-card.q-blue .q-nums{color:#7d9bff}.qibla-card.q-green .q-nums{color:#3ddc84}
+#qiblaSoundToggle{display:block;margin:12px auto 0;padding:10px 22px;border-radius:999px;border:1px solid rgba(232,184,75,.7);background:rgba(255,255,255,.07);color:inherit;font-weight:700;cursor:pointer}
+.tasbeeh-presets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.tasbeeh-presets button{padding:11px 4px;border-radius:14px;border:1px solid rgba(232,184,75,.6);background:transparent;color:inherit;font-weight:700;cursor:pointer;font-size:15px;line-height:1.8}
+.tasbeeh-presets button.wide{grid-column:1/-1;color:#e8b84b}
+.tasbeeh-presets button.on{background:rgba(232,184,75,.22);color:#e8b84b}
+.tasbeeh-circle{width:min(260px,78vw);aspect-ratio:1;margin:16px auto 6px;border-radius:50%;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;
+ background:conic-gradient(#e8b84b calc(var(--p,0)*1%),rgba(232,184,75,.18) 0);display:flex;align-items:center;justify-content:center}
+.tasbeeh-circle-in{width:calc(100% - 14px);height:calc(100% - 14px);border-radius:50%;background:rgba(6,44,36,.96);border:1px solid rgba(232,184,75,.65);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;text-align:center}
+body[data-appearance="light"] .tasbeeh-circle-in{background:#fffdf7}
+.tasbeeh-circle .tasbeeh-count{font-size:64px!important}
+.tasbeeh-circle .tasbeeh-dhikr{font-size:30px}
+.tasbeeh-next{text-align:center;opacity:.92;margin-top:10px;line-height:1.9}
+.dua-tabs{display:flex;gap:8px;margin-top:10px}
+.dua-tabs button{flex:1;padding:10px 4px;border-radius:999px;border:1px solid rgba(232,184,75,.65);background:transparent;color:inherit;font-weight:700;cursor:pointer;line-height:1.8}
+.dua-tabs button.on{background:#e8b84b;color:#24300f}
+.dua-player-title{text-align:center;color:#e8b84b;font-weight:800;font-size:20px;line-height:1.9;margin-top:12px}
+.dua-player-body{text-align:center;font-size:19px;line-height:1.75;margin-top:6px;min-height:64px}
+.dua-player-body.arabic{font-size:24px;line-height:2;text-align:center}
+.dua-player-body.urdu{text-align:center}
+.dua-player-ref{text-align:center;opacity:.85;margin-top:6px;line-height:1.9}
+.dua-seek{width:100%;margin-top:14px;accent-color:#e8b84b;direction:ltr}
+.dua-times{display:flex;justify-content:space-between;direction:ltr;font-variant-numeric:tabular-nums;opacity:.92}
+.dua-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:8px;direction:ltr}
+.dua-controls button{width:56px;height:56px;border-radius:50%;border:1px solid rgba(232,184,75,.7);background:transparent;color:#e8b84b;font-size:20px;cursor:pointer}
+.dua-controls button.main{width:72px;height:72px;background:#e8b84b;color:#24300f;font-size:26px;font-weight:800}
+#duaSpeed{display:block;margin:10px auto 0;padding:6px 18px;border-radius:999px;border:1px solid rgba(232,184,75,.7);background:transparent;color:#e8b84b;font-weight:800;cursor:pointer;direction:ltr}
+.dua-playlist{margin-top:14px}
+.dua-playlist button{display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:10px 12px;margin-top:8px;border-radius:14px;border:1px solid rgba(232,184,75,.45);background:rgba(255,255,255,.05);color:inherit;cursor:pointer;line-height:1.9}
+.dua-playlist button.on{border-color:#e8b84b;background:rgba(232,184,75,.16)}
+.dua-playlist .pl-title{flex:1;font-weight:700}
+.dua-badge{flex:0 0 auto;font-size:12px;font-weight:700;border:1px solid rgba(232,184,75,.75);color:#e8b84b;border-radius:999px;padding:2px 10px;line-height:1.7}
+.dua-badge.ai{border-color:rgba(255,170,90,.8);color:#ffb36b}
+</style>
 </head>
 <body data-fiqah="JAFARI">
 <div id="splash" role="img" aria-label="السلام علیکم — نماز کے اوقات میں خوش آمدید"><div class="splash-text">السلام علیکم</div></div>
@@ -1047,21 +1090,37 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
   <div id="upcoming"></div>
 </section>
 
-<section class="card">
-  <h2 id="qiblaHead">Qibla compass</h2>
+<section class="card" id="qiblaCard">
+  <h2 id="qiblaHead">Qibla Finder</h2>
+  <div class="qibla-city" id="qiblaCity"></div>
   <canvas id="qiblaDial" width="340" height="340"></canvas>
   <div class="center" id="qiblaText"></div>
+  <div id="qiblaCards"></div>
+  <button id="qiblaSoundToggle" type="button"></button>
   <button class="btn secondary" id="qiblaEnable"><img class="inline-ico" data-nav="qibla" alt="">🧭 Enable live compass</button>
   <div class="small center" style="margin-top:8px" id="qiblaHint">Hold the phone flat and turn slowly — when the Kaaba mark comes under the top triangle, you are facing the Qibla. If the compass does not work properly, move the phone in a figure-8 in the air to calibrate it.</div>
 </section>
 
-<section class="card">
-  <h2 id="tasbeehHead">Tasbeeh counter</h2>
-  <div class="tasbeeh-dhikr" id="tasbeehDhikr"></div>
-  <div class="tasbeeh-count" id="tasbeehCount">0</div>
-  <div class="center small" id="tasbeehTarget"></div>
-  <button class="btn" id="tasbeehTap" style="padding:20px;font-size:19px"><img class="inline-ico" data-icon="tasbeeh" alt="">📿 Tap — تسبیح پڑھیں</button>
-  <div class="chiprow" id="tasbeehPresets"></div>
+<section class="card" id="tasbeehCard">
+  <h2 id="tasbeehHead">Tasbeeh Counter</h2>
+  <div class="tasbeeh-presets" id="tasbeehPresets"></div>
+  <div class="tasbeeh-circle" id="tasbeehCircle" role="button" tabindex="0" aria-label="Tap to count">
+    <div class="tasbeeh-circle-in">
+      <div class="tasbeeh-count" id="tasbeehCount">0</div>
+      <div class="tasbeeh-dhikr" id="tasbeehDhikr"></div>
+      <div class="center small" id="tasbeehTarget"></div>
+    </div>
+  </div>
+  <div class="center" id="tasbeehHint">Tap anywhere to increase counter</div>
+  <div class="chiprow">
+    <button id="tasbeehMinus" type="button">Minus 1</button>
+    <button id="tasbeehReset" type="button">Reset</button>
+  </div>
+  <div class="chiprow">
+    <button id="tasbeehVibToggle" type="button"></button>
+    <button id="tasbeehSoundToggle" type="button"></button>
+  </div>
+  <div class="tasbeeh-next" id="tasbeehNext"></div>
   <div class="chiprow" id="tasbeehTargets"></div>
   <div class="chiprow">
     <input class="custom" id="tasbeehCustom" placeholder="اپنا ذکر لکھیں…">
@@ -1082,6 +1141,28 @@ setTimeout(function(){el.classList.add("hide");setTimeout(function(){el.remove()
   <div class="divider"></div>
   <table><thead><tr><th id="thDate">Date</th><th id="thFajr">Fajr</th><th id="thZuhr">Zuhr</th><th id="thAsr">Asr</th><th id="thMaghrib">Maghrib</th><th id="thIsha">Isha</th></tr></thead>
   <tbody id="timetable"></tbody></table>
+</section>
+
+<section class="card" id="duaPlayerCard">
+  <h2 id="duaPlayerHead">Duas &amp; Ziyarat</h2>
+  <div class="dua-tabs" id="duaTabs">
+    <button type="button" data-tab="ar">Arabic</button>
+    <button type="button" data-tab="ur">Urdu</button>
+    <button type="button" data-tab="en">English</button>
+  </div>
+  <div class="dua-player-title" id="duaPlayerTitle"></div>
+  <div class="dua-player-body" id="duaPlayerBody"></div>
+  <div class="dua-player-ref" id="duaPlayerRef"></div>
+  <input class="dua-seek" id="duaSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="Seek">
+  <div class="dua-times"><span id="duaCur">0:00</span><span id="duaDur">0:00</span></div>
+  <div class="dua-controls">
+    <button type="button" id="duaPrev" aria-label="Previous">⏮</button>
+    <button type="button" id="duaPlay" class="main" aria-label="Play / pause">▶</button>
+    <button type="button" id="duaNext" aria-label="Next">⏭</button>
+  </div>
+  <button type="button" id="duaSpeed">1.0x</button>
+  <div class="listen-note center" id="duaPlayerNote" style="text-align:center"></div>
+  <div class="dua-playlist" id="duaPlaylist"></div>
 </section>
 
 <section class="card">
@@ -1510,8 +1591,9 @@ function applyLang(){
   set("todayHead","Today's namaz times","آج کے نماز کے اوقات");
   set("verseHead","📖 Quranic Verse","📖 قرآنی آیت");
   set("upcomingHead","Upcoming special days","آنے والے خاص دن");
-  set("qiblaHead","Qibla compass","قبلہ کمپاس");
-  set("tasbeehHead","Tasbeeh counter","تسبیح کاؤنٹر");
+  set("qiblaHead","Qibla Finder","قبلہ فائنڈر");
+  set("tasbeehHead","Tasbeeh Counter","تسبیح کاؤنٹر");
+  set("duaPlayerHead","Duas & Ziyarat","دعائیں اور زیارت");
   set("mosqueHead","Nearest mosque","قریب ترین مسجد");
   set("ttHead","Next 30 days timetable","اگلے 30 دن کے اوقات");
   set("ziyaratHead","Ziyarat & special duas","زیارت و خاص دعائیں");
@@ -1545,7 +1627,7 @@ function applyLang(){
   set("qiblaEnable","🧭 Enable live compass","🧭 لائیو کمپاس آن کریں");
   set("qiblaHint","Hold the phone flat and turn slowly — when the Kaaba mark comes under the top triangle, you are facing the Qibla. If the compass does not work properly, move the phone in a figure-8 in the air to calibrate it.",
       "فون کو سیدھا (چپٹا) رکھیں اور آہستہ گھمائیں — جب کعبہ کا نشان اوپر آ جائے تو آپ قبلے کی طرف ہیں۔ کمپاس درست نہ چلے تو فون کو 8 کی شکل میں گھما کر درست کریں۔");
-  set("tasbeehTap","📿  Tap to count","📿 تسبیح پڑھیں");
+  set("tasbeehHint","Tap anywhere to increase counter","گنتی بڑھانے کے لیے کہیں بھی دبائیں");
   set("findMosque","🕌  Find nearest mosque","🕌 قریب ترین مسجد تلاش کریں");
   set("mapsLink","Open mosque search in Maps","نقشے میں مسجد تلاش کریں");
   set("useLocation","📍 Use my location","📍 میری جگہ استعمال کریں");
@@ -1692,6 +1774,7 @@ function render(){
   renderJummahRamadan(now,t,hij);
   renderQibla();
   renderDuas();
+  renderDuaPlayer();
   renderZiyarat();
   renderFiqhGuide();
   renderV128(now,t);
@@ -1866,22 +1949,76 @@ function renderJummahRamadan(now,t,hij){
   $("ramadanBody").innerHTML="<b>"+sehri+"</b><br><b>"+iftar+"</b><br>"+label+Math.floor(diff/3600)+":"+String(Math.floor(diff/60)%60).padStart(2,"0")+":"+String(diff%60).padStart(2,"0")+"<br><span class='small'>"+esc(T("Sehri end shown as Fajr time; please stop eating a few minutes before (imsak ehtiyat).","سحری کا اختتام فجر کے وقت کے مطابق ہے؛ احتیاطاً چند منٹ پہلے کھانا بند کر دیں۔"))+"</span>";
 }
 
-// ---------- v1.15: Qibla ----------
+// ---------- v1.40: self-made WebAudio tones (no audio files) ----------
+let v140Ctx=null;
+function v140Tone(freq,dur,delay){
+  try{
+    if(!v140Ctx)v140Ctx=new (window.AudioContext||window.webkitAudioContext)();
+    if(v140Ctx.state==="suspended")v140Ctx.resume();
+    const t0=v140Ctx.currentTime+(delay||0);
+    const o=v140Ctx.createOscillator(),g=v140Ctx.createGain();
+    o.type="sine";o.frequency.value=freq;
+    g.gain.setValueAtTime(0.0001,t0);
+    g.gain.exponentialRampToValueAtTime(0.18,t0+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+    o.connect(g);g.connect(v140Ctx.destination);
+    o.start(t0);o.stop(t0+dur+0.05);
+  }catch(e){}
+}
+const v140UnlockAudio=()=>{try{if(!v140Ctx)v140Ctx=new (window.AudioContext||window.webkitAudioContext)();if(v140Ctx.state==="suspended")v140Ctx.resume();}catch(e){}};
+
+// ---------- v1.15/v1.40: Qibla ----------
+// Jafari: 3 needles/cards — Qibla (red), Imam Hussain (as) Karbala
+// (blue), Imam Reza (as) Mashhad (green). Hanafi/Shafi: Qibla only.
 let qiblaHeading=null;
-function qiblaBearing(lat,lon){
-  const p=Math.PI/180,lat1=lat*p,lat2=21.4225*p,dl=(39.8262-lon)*p;
+let qiblaSound=store.get("qibla_sound",true)!==false;
+let qiblaArmed=true;
+const QIBLA_TARGETS=[
+ {key:"qibla",en:"Qibla direction",ur:"قبلہ کی سمت",lat:21.4225,lon:39.8262,color:"#e53935",cls:"q-red"},
+ {key:"hussain",en:"Shrine of Imam Hussain (as) — Karbala",ur:"روضۂ امام حسین علیہ السلام — کربلا",lat:32.6167,lon:44.0325,color:"#5570d8",cls:"q-blue"},
+ {key:"reza",en:"Shrine of Imam Reza (as) — Mashhad",ur:"روضۂ امام رضا علیہ السلام — مشہد",lat:36.2879,lon:59.6157,color:"#2fbf71",cls:"q-green"}];
+function bearingTo(lat,lon,tLat,tLon){
+  const p=Math.PI/180,lat1=lat*p,lat2=tLat*p,dl=(tLon-lon)*p;
   const y=Math.sin(dl)*Math.cos(lat2),x=Math.cos(lat1)*Math.sin(lat2)-Math.sin(lat1)*Math.cos(lat2)*Math.cos(dl);
   return (Math.atan2(y,x)/p+360)%360;
 }
-function qiblaDistanceKm(lat,lon){
+function distanceKmTo(lat,lon,tLat,tLon){
   const p=Math.PI/180;
-  const a=Math.sin((21.4225-lat)*p/2)**2+Math.cos(lat*p)*Math.cos(21.4225*p)*Math.sin((39.8262-lon)*p/2)**2;
+  const a=Math.sin((tLat-lat)*p/2)**2+Math.cos(lat*p)*Math.cos(tLat*p)*Math.sin((tLon-lon)*p/2)**2;
   return 2*6371*Math.asin(Math.sqrt(a));
 }
+function qiblaBearing(lat,lon){return bearingTo(lat,lon,21.4225,39.8262);}
+function qiblaDistanceKm(lat,lon){return distanceKmTo(lat,lon,21.4225,39.8262);}
+const qiblaTargets=()=>fiqah==="JAFARI"?QIBLA_TARGETS:QIBLA_TARGETS.slice(0,1);
+function qiblaIconSvg(t,size){
+  if(t.key==="qibla")return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="9" width="32" height="24" fill="#141416" stroke="#e8b84b" stroke-width="2"/><rect x="4" y="15" width="32" height="5" fill="#e8b84b"/></svg>';
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L29 10 L20 12 Z" fill="'+t.color+'"/><rect x="19" y="4" width="2" height="10" fill="'+t.color+'"/><path d="M7 34 L7 24 Q7 13 20 11 Q33 13 33 24 L33 34 Z" fill="'+t.color+'"/></svg>';
+}
 function renderQibla(){
+  const targets=qiblaTargets();
   const bearing=qiblaBearing(place.lat,place.lon);
-  const pts=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];
-  $("qiblaText").textContent=T("Qibla: ","قبلہ: ")+Math.round(bearing)+"° ("+(()=>{const en=["North","North-East","East","South-East","South","South-West","West","North-West"],ur2=["شمال","شمال مشرق","مشرق","جنوب مشرق","جنوب","جنوب مغرب","مغرب","شمال مغرب"],ix=Math.round(bearing/45)%8;return ix%2===0?T(en[ix],ur2[ix]):(ur()?ur2[ix]:T(en[(ix+7)%8],ur2[(ix+7)%8])+"-"+T(en[(ix+1)%8],ur2[(ix+1)%8]));})()+T(") from north · Kaaba ",") شمال سے · کعبہ ")+Math.round(qiblaDistanceKm(place.lat,place.lon)).toLocaleString()+T(" km · "," کلومیٹر · ")+place.city+(qiblaHeading===null?T(" (live compass off — bearing shown)"," (لائیو کمپاس بند — سمت دکھائی گئی ہے)"):"");
+  $("qiblaCity").textContent=place.city;
+  $("qiblaText").textContent=T("Turn until the red needle points to the top","سرخ سوئی اوپر آنے تک گھمائیں")
+    +(qiblaHeading===null?T(" (live compass off — bearing shown)"," (لائیو کمپاس بند — سمت دکھائی گئی ہے)"):"");
+  $("qiblaCards").innerHTML=targets.map(t=>{
+    const b=bearingTo(place.lat,place.lon,t.lat,t.lon);
+    const d=Math.round(distanceKmTo(place.lat,place.lon,t.lat,t.lon));
+    return '<div class="qibla-card '+t.cls+'"><span class="q-ico">'+qiblaIconSvg(t,38)+'</span>'
+      +'<span class="q-main"><span class="q-name">'+esc(T(t.en,t.ur))+'</span><br>'
+      +'<span class="q-nums">'+Math.round(b)+'° &nbsp; '+digits(d.toLocaleString("en-US"))+' km</span></span></div>';
+  }).join("");
+  $("qiblaSoundToggle").textContent=qiblaSound
+    ?T("Sound: On (when aligned)","آواز: آن (قبلہ ملنے پر)")
+    :T("Sound: Off (when aligned)","آواز: آف (قبلہ ملنے پر)");
+  // aligned tone: once within 2°, re-arm after moving >5° away
+  if(qiblaHeading!==null){
+    const diff=Math.abs(((qiblaHeading-bearing+540)%360)-180);
+    if(diff>5)qiblaArmed=true;
+    else if(diff<=2&&qiblaArmed){
+      qiblaArmed=false;
+      if(qiblaSound){v140Tone(880,0.35,0);v140Tone(1318,0.5,0.18);}
+    }
+  }
   const c=$("qiblaDial"),ctx=c.getContext("2d"),cx=170,cy=170,r=150,heading=qiblaHeading||0;
   ctx.clearRect(0,0,340,340);
   ctx.strokeStyle="rgba(232,184,75,.8)";ctx.lineWidth=2;
@@ -1890,22 +2027,44 @@ function renderQibla(){
     ctx.strokeStyle=i===0?"#ff6e5a":"rgba(245,240,225,.75)";ctx.lineWidth=i%90===0?2:1;
     ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*(r-4),cy+Math.sin(a)*(r-4));
     ctx.lineTo(cx+Math.cos(a)*(r-4-len),cy+Math.sin(a)*(r-4-len));ctx.stroke();}
-  ctx.fillStyle="#f5f0e1";ctx.font="bold 20px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.font="bold 20px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
   ["N","E","S","W"].forEach((L,i)=>{
     const a=(i*90-heading-90)*Math.PI/180;
     ctx.fillStyle=i===0?"#ff6e5a":"#f5f0e1";
     ctx.fillText(L,cx+Math.cos(a)*(r-24),cy+Math.sin(a)*(r-24));
   });
-  const qa=(bearing-heading-90)*Math.PI/180,qx=cx+Math.cos(qa)*(r-58),qy=cy+Math.sin(qa)*(r-58);
-  ctx.strokeStyle="#e8b84b";ctx.lineWidth=3;
-  ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(qx,qy);ctx.stroke();
-  ctx.fillStyle="#141416";ctx.fillRect(qx-17,qy-17,34,34);
-  ctx.fillStyle="#e8b84b";ctx.fillRect(qx-17,qy-8,34,5);
-  ctx.strokeStyle="#e8b84b";ctx.lineWidth=1.5;ctx.strokeRect(qx-17,qy-17,34,34);
-  ctx.fillStyle="#e8b84b";ctx.beginPath();ctx.arc(cx,cy,5,0,7);ctx.fill();
+  // needles (draw shrines first, Qibla last/on top)
+  targets.slice().reverse().forEach(t=>{
+    const b=bearingTo(place.lat,place.lon,t.lat,t.lon);
+    const a=(b-heading-90)*Math.PI/180;
+    const len=t.key==="qibla"?r-34:r-46, half=11;
+    const tipX=cx+Math.cos(a)*len, tipY=cy+Math.sin(a)*len;
+    const px=Math.cos(a+Math.PI/2)*half, py=Math.sin(a+Math.PI/2)*half;
+    ctx.fillStyle=t.color;
+    ctx.beginPath();ctx.moveTo(tipX,tipY);ctx.lineTo(cx+px,cy+py);ctx.lineTo(cx-px,cy-py);ctx.closePath();ctx.fill();
+    // marker at rim
+    const mx=cx+Math.cos(a)*(r-13), my=cy+Math.sin(a)*(r-13);
+    if(t.key==="qibla"){
+      ctx.fillStyle="#141416";ctx.fillRect(mx-11,my-11,22,22);
+      ctx.fillStyle="#e8b84b";ctx.fillRect(mx-11,my-5,22,4);
+      ctx.strokeStyle="#e8b84b";ctx.lineWidth=1.5;ctx.strokeRect(mx-11,my-11,22,22);
+    }else{
+      ctx.beginPath();ctx.arc(mx,my,9,0,7);ctx.fillStyle=t.color;ctx.fill();
+      ctx.strokeStyle="#f5f0e1";ctx.lineWidth=1.5;ctx.stroke();
+    }
+  });
+  ctx.fillStyle="#f5f0e1";ctx.beginPath();ctx.arc(cx,cy,13,0,7);ctx.fill();
+  ctx.strokeStyle="#e8b84b";ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle="#e8b84b";
   ctx.beginPath();ctx.moveTo(cx,cy-r-2);ctx.lineTo(cx-9,cy-r-14);ctx.lineTo(cx+9,cy-r-14);ctx.closePath();ctx.fill();
 }
+$("qiblaSoundToggle").addEventListener("click",()=>{
+  qiblaSound=!qiblaSound;store.set("qibla_sound",qiblaSound);
+  if(qiblaSound){v140UnlockAudio();v140Tone(880,0.2,0);}
+  renderQibla();
+});
 $("qiblaEnable").addEventListener("click",async()=>{
+  v140UnlockAudio();
   const start=()=>{
     window.addEventListener("deviceorientationabsolute",onOrient,true);
     window.addEventListener("deviceorientation",onOrient,true);
@@ -1926,34 +2085,140 @@ $("qiblaEnable").addEventListener("click",async()=>{
   else $("qiblaEnable").textContent=T("Compass not available — bearing shown above","کمپاس دستیاب نہیں — سمت اوپر دکھائی گئی ہے");
 });
 
-// ---------- v1.15: Tasbeeh ----------
-let tasbeeh={count:store.get("tasbeeh_count",0),target:store.get("tasbeeh_target",33),dhikr:store.get("tasbeeh_dhikr","سُبْحَانَ اللَّهِ")};
-function tasbeehSave(){store.set("tasbeeh_count",tasbeeh.count);store.set("tasbeeh_target",tasbeeh.target);store.set("tasbeeh_dhikr",tasbeeh.dhikr);}
-function tasbeehRender(){
-  $("tasbeehDhikr").textContent=tasbeeh.dhikr;
-  $("tasbeehCount").textContent=tasbeeh.count;
-  $("tasbeehTarget").textContent=T("Target: ","ہدف: ")+tasbeeh.target+(tasbeeh.count>=tasbeeh.target?T("  ✓ complete — may Allah accept","  ✓ مکمل — اللہ قبول فرمائے"):T("  ·  remaining ","  ·  باقی ")+(tasbeeh.target-tasbeeh.count));
+// ---------- v1.15/v1.40: Tasbeeh ----------
+// Tasbeeh-e-Zehra (sa) sequence 34/33/33 with auto-advance, single
+// presets, Unlimited; tap anywhere on the card counts.
+const TASBEEH_ZEHRA=[
+ {dhikr:"اللَّهُ أَكْبَرُ",en:"Allahu Akbar",ur:"اللہ اکبر",target:34},
+ {dhikr:"الْحَمْدُ لِلَّهِ",en:"Alhamdulillah",ur:"الحمد للہ",target:33},
+ {dhikr:"سُبْحَانَ اللَّهِ",en:"SubhanAllah",ur:"سبحان اللہ",target:33}];
+let tasbeeh={
+  mode:store.get("tasbeeh_mode","zehra"),
+  step:Math.max(0,Math.min(2,store.get("tasbeeh_step",0)|0)),
+  count:store.get("tasbeeh_count",0),
+  target:store.get("tasbeeh_target",34),
+  dhikr:store.get("tasbeeh_dhikr",TASBEEH_ZEHRA[0].dhikr),
+  vibration:store.get("tasbeeh_vibration",true)!==false,
+  sound:store.get("tasbeeh_sound",true)!==false};
+if(!["zehra","subhan","hamd","akbar","unlimited","custom"].includes(tasbeeh.mode))tasbeeh.mode="zehra";
+function tasbeehSave(){
+  store.set("tasbeeh_mode",tasbeeh.mode);store.set("tasbeeh_step",tasbeeh.step);
+  store.set("tasbeeh_count",tasbeeh.count);store.set("tasbeeh_target",tasbeeh.target);
+  store.set("tasbeeh_dhikr",tasbeeh.dhikr);
+  store.set("tasbeeh_vibration",tasbeeh.vibration);store.set("tasbeeh_sound",tasbeeh.sound);
 }
-$("tasbeehTap").addEventListener("click",()=>{
-  tasbeeh.count++;tasbeehSave();tasbeehRender();
-  if(navigator.vibrate)navigator.vibrate(tasbeeh.count===tasbeeh.target?350:25);
+const tasbeehComplete=()=>tasbeeh.target>0&&tasbeeh.count>=tasbeeh.target;
+function tasbeehRender(){
+  const dhikrEl=$("tasbeehDhikr");if(!dhikrEl)return;
+  dhikrEl.textContent=tasbeeh.dhikr;
+  $("tasbeehCount").textContent=digits(tasbeeh.count);
+  $("tasbeehTarget").textContent=tasbeeh.target>0
+    ?digits(tasbeeh.count+" / "+tasbeeh.target)
+    :T("Unlimited","لامحدود");
+  $("tasbeehCircle").style.setProperty("--p",tasbeeh.target>0?Math.min(100,tasbeeh.count/tasbeeh.target*100):0);
+  let next="";
+  if(tasbeeh.mode==="zehra"){
+    if(tasbeeh.step<2){const n=TASBEEH_ZEHRA[tasbeeh.step+1];
+      next=T("Next: ","اگلا: ")+T(n.en,n.ur)+" "+digits(n.target);}
+    else if(tasbeehComplete())next=T("✓ Tasbeeh-e-Zehra (sa) complete — may Allah accept","✓ تسبیحِ زہرا سلام اللہ علیہا مکمل — اللہ قبول فرمائے");
+    else next=T("Last: ","آخری: ")+T(TASBEEH_ZEHRA[2].en,TASBEEH_ZEHRA[2].ur)+" "+digits(33);
+  }else if(tasbeehComplete())next=T("✓ complete — may Allah accept","✓ مکمل — اللہ قبول فرمائے");
+  else if(tasbeeh.target>0)next=T("Remaining: ","باقی: ")+digits(tasbeeh.target-tasbeeh.count);
+  $("tasbeehNext").textContent=next;
+  $("tasbeehMinus").textContent=T("Minus 1","کم کریں 1");
+  $("tasbeehReset").textContent=T("Reset","دوبارہ شروع");
+  $("tasbeehVibToggle").textContent=tasbeeh.vibration?T("Vibration: On","وائبریشن: آن"):T("Vibration: Off","وائبریشن: آف");
+  $("tasbeehSoundToggle").textContent=tasbeeh.sound?T("Sound: On","آواز: آن"):T("Sound: Off","آواز: آف");
+  document.querySelectorAll("#tasbeehPresets button").forEach(b=>{
+    b.classList.toggle("on",b.dataset.mode===tasbeeh.mode);
+    b.textContent=T(b.dataset.en,b.dataset.ur);
+  });
+  document.querySelectorAll("#tasbeehTargets button").forEach(b=>{
+    b.textContent=T("Target ","ہدف ")+digits(b.dataset.target);
+    b.classList.toggle("on",+b.dataset.target===tasbeeh.target&&tasbeeh.mode!=="zehra");
+  });
+}
+function tasbeehFeedback(done){
+  if(tasbeeh.vibration&&navigator.vibrate)navigator.vibrate(done?[90,50,90]:25);
+  if(tasbeeh.sound){if(done){v140Tone(880,0.3,0);v140Tone(1318,0.45,0.16);}else v140Tone(1250,0.06,0);}
+}
+function tasbeehTap(){
+  if(tasbeehComplete())return; // final/single target reached; Minus/Reset to go again
+  tasbeeh.count++;
+  let done=false;
+  if(tasbeehComplete()){
+    done=true;
+    if(tasbeeh.mode==="zehra"&&tasbeeh.step<2){
+      tasbeeh.step++;tasbeeh.count=0;
+      tasbeeh.dhikr=TASBEEH_ZEHRA[tasbeeh.step].dhikr;
+      tasbeeh.target=TASBEEH_ZEHRA[tasbeeh.step].target;
+    }
+  }
+  tasbeehSave();tasbeehRender();tasbeehFeedback(done);
+}
+$("tasbeehCard").addEventListener("click",e=>{
+  if(e.target.closest("button,input,select,textarea,a"))return;
+  tasbeehTap();
 });
-[["سُبْحَانَ اللَّهِ",33],["الْحَمْدُ لِلَّهِ",33],["اللَّهُ أَكْبَرُ",34]].forEach(([d,t])=>{
-  const b=document.createElement("button");b.textContent=d+" ×"+t;
-  b.addEventListener("click",()=>{tasbeeh={count:0,target:t,dhikr:d};tasbeehSave();tasbeehRender();});
+$("tasbeehCircle").addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();tasbeehTap();}
+});
+$("tasbeehMinus").addEventListener("click",()=>{
+  if(tasbeeh.count>0)tasbeeh.count--;
+  else if(tasbeeh.mode==="zehra"&&tasbeeh.step>0){
+    tasbeeh.step--;
+    tasbeeh.dhikr=TASBEEH_ZEHRA[tasbeeh.step].dhikr;
+    tasbeeh.target=TASBEEH_ZEHRA[tasbeeh.step].target;
+    tasbeeh.count=tasbeeh.target-1;
+  }
+  tasbeehSave();tasbeehRender();
+});
+$("tasbeehReset").addEventListener("click",()=>{
+  tasbeeh.count=0;
+  if(tasbeeh.mode==="zehra"){tasbeeh.step=0;tasbeeh.dhikr=TASBEEH_ZEHRA[0].dhikr;tasbeeh.target=TASBEEH_ZEHRA[0].target;}
+  tasbeehSave();tasbeehRender();
+});
+$("tasbeehVibToggle").addEventListener("click",()=>{
+  tasbeeh.vibration=!tasbeeh.vibration;tasbeehSave();tasbeehRender();
+  if(tasbeeh.vibration&&navigator.vibrate)navigator.vibrate(40);
+});
+$("tasbeehSoundToggle").addEventListener("click",()=>{
+  tasbeeh.sound=!tasbeeh.sound;tasbeehSave();tasbeehRender();
+  if(tasbeeh.sound)v140Tone(1250,0.08,0);
+});
+[["zehra","Tasbeeh-e-Zehra (sa)","تسبیحِ زہرا سلام اللہ علیہا","wide"],
+ ["subhan","SubhanAllah","سبحان اللہ",""],
+ ["hamd","Alhamdulillah","الحمد للہ",""],
+ ["akbar","Allahu Akbar","اللہ اکبر",""],
+ ["unlimited","Unlimited","لامحدود",""]].forEach(([mode,en,ur2,cls])=>{
+  const b=document.createElement("button");b.type="button";
+  if(cls)b.className=cls;
+  b.dataset.mode=mode;b.dataset.en=en;b.dataset.ur=ur2;b.textContent=en;
+  b.addEventListener("click",()=>{
+    tasbeeh.mode=mode;tasbeeh.count=0;tasbeeh.step=0;
+    if(mode==="zehra"){tasbeeh.dhikr=TASBEEH_ZEHRA[0].dhikr;tasbeeh.target=TASBEEH_ZEHRA[0].target;}
+    else if(mode==="subhan"){tasbeeh.dhikr=TASBEEH_ZEHRA[2].dhikr;tasbeeh.target=33;}
+    else if(mode==="hamd"){tasbeeh.dhikr=TASBEEH_ZEHRA[1].dhikr;tasbeeh.target=33;}
+    else if(mode==="akbar"){tasbeeh.dhikr=TASBEEH_ZEHRA[0].dhikr;tasbeeh.target=34;}
+    else if(mode==="unlimited"){tasbeeh.target=0;}
+    tasbeehSave();tasbeehRender();
+  });
   $("tasbeehPresets").appendChild(b);
 });
 [33,99,100].forEach(t=>{
-  const b=document.createElement("button");b.textContent=T("Target ","ہدف ")+t;
-  b.addEventListener("click",()=>{tasbeeh.target=t;tasbeehSave();tasbeehRender();});
+  const b=document.createElement("button");b.type="button";b.dataset.target=t;
+  b.textContent="Target "+t;
+  b.addEventListener("click",()=>{
+    if(tasbeeh.mode==="zehra"||tasbeeh.mode==="unlimited")tasbeeh.mode="custom";
+    tasbeeh.target=t;tasbeehSave();tasbeehRender();
+  });
   $("tasbeehTargets").appendChild(b);
 });
-const resetBtn=document.createElement("button");resetBtn.textContent=T("↺ Reset","↺ دوبارہ شروع");
-resetBtn.addEventListener("click",()=>{tasbeeh.count=0;tasbeehSave();tasbeehRender();});
-$("tasbeehTargets").appendChild(resetBtn);
 $("tasbeehSetCustom").addEventListener("click",()=>{
   const v=$("tasbeehCustom").value.trim();if(!v)return;
-  tasbeeh.dhikr=v;tasbeeh.count=0;$("tasbeehCustom").value="";tasbeehSave();tasbeehRender();
+  tasbeeh.mode="custom";tasbeeh.dhikr=v;tasbeeh.count=0;tasbeeh.step=0;
+  if(!(tasbeeh.target>0))tasbeeh.target=33;
+  $("tasbeehCustom").value="";tasbeehSave();tasbeehRender();
 });
 tasbeehRender();
 
@@ -1998,6 +2263,7 @@ function stopDuaAudio(){
 }
 async function playVoiceover(title,arabic,btn){
   if(btn===playingBtn){stopSpeech();return;}
+  stopDuaPlayerAudio();
   stopSpeech();
   playingBtn=btn;btn.textContent=stopLabel();
   try{
@@ -2047,6 +2313,7 @@ function stopSpeech(){
 }
 function speakArabic(text,btn){
   if(btn===speakingBtn||btn===playingBtn){stopSpeech();return;}
+  stopDuaPlayerAudio();
   stopSpeech();
   if(!("speechSynthesis" in window)){
     btn.textContent=T("Voice not available in this browser","اس براؤزر میں آواز دستیاب نہیں");
@@ -2230,6 +2497,158 @@ function renderZiyarat(){
   wireCollapsible($("ziyaratList"),items,i=>i.arabic,i=>i.title_en);
 }
 
+
+// ---------- v1.40: Dua player ----------
+// Playlist = current fiqah duas (daily + ziyarat) that carry an
+// embedded audio asset in DUA_AUDIO. Arabic / Urdu / English tabs;
+// English below is a faithful translation of the existing Urdu text
+// (refs in English alongside). Audio assets unchanged.
+const DUA_EN={
+"On waking up":["All praise is for Allah, Who gave us life after death (sleep), and to Him is the return.","Sahih al-Bukhari 6324"],
+"Before sleep":["O Allah! In Your name alone I die (sleep) and in Your name alone I live (wake).","Sahih al-Bukhari 6324"],
+"Morning & evening":["O Allah! By Your power alone we entered the morning and by Your power alone we entered the evening; by Your power alone we live and by Your power alone we die, and to You is the rising. (In the evening, begin with amsayna instead of asbahna.)","Sunan Abi Dawud 5068"],
+"Leaving home":["In the name of Allah (I leave); I have placed my trust in Allah, and there is no power to avoid sin and no strength for good except through Allah.","Sunan Abi Dawud 5095 · Jami at-Tirmidhi 3426"],
+"Before eating":["In the name of Allah. (If you forget at the start, say when you remember: Bismillahi awwalahu wa akhirahu — In the name of Allah, at its beginning and at its end.)","Sahih al-Bukhari 5376 · Sunan Abi Dawud 3767"],
+"After eating":["All praise is for Allah, Who fed me this food and provided it to me without any power or strength from me.","Sunan Abi Dawud 4023 · Jami at-Tirmidhi 3458"],
+"Entering the mosque":["O Allah! Open for me the doors of Your mercy.","Sahih Muslim 713"],
+"Leaving the mosque":["O Allah! I ask You of Your bounty.","Sahih Muslim 713"],
+"After wudu":["I bear witness that there is no god but Allah; He is One, He has no partner, and indeed Muhammad ﷺ is His servant and Messenger.","Sahih Muslim 234"],
+"For parents":["O my Lord! Have mercy on them both (my parents), just as they raised me in my childhood.","Surah Al-Isra 17:24"],
+"Good of both worlds":["O our Lord! Grant us good in this world and good in the Hereafter, and save us from the punishment of the Fire.","Surah Al-Baqarah 2:201"],
+"Travelling":["Glory be to the One Who subjected this (mount) to us, though we could never have subdued it ourselves, and indeed to our Lord we shall return. O Allah! In this journey of ours we ask You for righteousness and piety, and for deeds with which You are pleased. O Allah! Make this journey easy for us and fold up its distance for us. O Allah! You alone are the Companion on the journey and the Guardian of the family. O Allah! I seek refuge in You from the hardship of travel, from an evil sight, and from a bad return in wealth and family.","Surah Az-Zukhruf 43:13-14 · Sahih Muslim 1342"],
+"Salawat":["O Allah! Send blessings upon Muhammad ﷺ and the family of Muhammad (peace be upon them).","Surah Al-Ahzab 33:56 · Al-Kafi, Kitab ad-Dua"],
+"Dua al-Faraj — for Imam Mahdi (aj)":["O Allah! For Your Wali, Hujjat ibn al-Hasan (peace be upon him) — Your blessings be upon him and upon his forefathers — in this hour and in every hour, be a guardian, protector, leader, helper, guide and watchful eye, until You settle him on Your earth in obedience and grant him benefit in it for a long time.","Al-Kafi · Mafatih al-Jinan"],
+"After azan":["O Allah, Lord of this perfect call and the established prayer! Grant Muhammad ﷺ the intercession and favour, and raise him to the praised station that You promised him.","Sahih al-Bukhari 614"],
+"Sayyidul Istighfar — best seeking of forgiveness":["O Allah! You are my Lord; there is no god but You. You created me and I am Your servant, and I remain upon Your covenant and promise as much as I am able. I seek refuge in You from the evil of what I have done. I acknowledge Your blessings upon me and I acknowledge my sin, so forgive me, for no one forgives sins but You.","Sahih al-Bukhari 6306"],
+"Ayat al-Kursi":["Allah — there is no god worthy of worship but He, the Living, the Everlasting. Neither drowsiness overtakes Him nor sleep. Whatever is in the heavens and whatever is in the earth is His. Who can intercede with Him except by His permission? He knows whatever is before people and whatever has passed behind them, and they cannot grasp anything of His knowledge except as much as He wills (He makes known only that much). His sovereignty (and knowledge) encompasses the heavens and the earth, and guarding them is not difficult for Him at all. He is Most High, Most Great.","Quran 2:255"],
+"Last Two Ayat of Surah Al-Baqarah":["The Messenger (of Allah) believes in the Book revealed to him from his Lord, and so do the believers. All believe in Allah, His angels, His books and His messengers (and say:) We make no distinction among His messengers. And they submit (to Allah): We have heard (Your command) and accepted it. O our Lord, we seek Your forgiveness, and to You is the return. Allah does not burden any person beyond his capacity. If he does good deeds, their benefit is for him; if he does evil, its harm is upon him. O our Lord, if we forget or err, do not take us to task. O our Lord, do not lay on us a burden like the one You laid on those before us. O our Lord, do not lay on us a burden we have no strength to bear. And (O our Lord) pardon our sins and forgive us, and have mercy on us. You alone are our Master, and grant us victory over the disbelievers.","Quran 2:285-286"],
+"Durood Ibrahim (Salawat Ibrahimiyyah)":["O Allah! Send mercy upon Muhammad ﷺ and upon the family of Muhammad, just as You sent mercy upon Ibrahim (peace be upon him) and upon the family of Ibrahim. Indeed You alone are worthy of all praise, Most Glorious. O Allah! Send blessings upon Muhammad ﷺ and upon the family of Muhammad, just as You sent blessings upon Ibrahim (peace be upon him) and upon the family of Ibrahim. Indeed You alone are worthy of all praise, Most Glorious.","Sahih al-Bukhari 3370"],
+"Dua After Fajr":["O Allah! I ask You for beneficial knowledge, pure provision, and accepted deeds.","Sunan Ibn Majah 925"]};
+let duaPlaylist=[],duaIndex=0,duaTab=ur()?"ar":"en",duaPlayerKey=null,duaPlayerFiqah=null;
+let duaPlayerAudio=null,duaLoadToken=0,duaSpeedIdx=1;
+const DUA_SPEEDS=[0.75,1,1.25,1.5,2];
+const duaFmtTime=s=>{s=isFinite(s)&&s>0?Math.floor(s):0;return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+function buildDuaPlaylist(){
+  const wanted=fiqah==="JAFARI"?"JAFARI":"SUNNI";
+  const daily=DUAS.filter(d=>d[5]==="ALL"||d[5]===wanted)
+    .map(d=>({titleEn:d[0],titleUr:d[1],arabic:d[2],urdu:d[3],refUr:d[4]}));
+  const ziy=(fiqah==="JAFARI"?ZIYARAT.jafari:ZIYARAT.sunni)
+    .map(i=>({titleEn:i.title_en,titleUr:i.title_ur,arabic:i.arabic,urdu:i.urdu,refUr:i.source_ur}));
+  return daily.concat(ziy).filter(i=>DUA_AUDIO[i.titleEn]);
+}
+function duaPlayerItem(){return duaPlaylist[duaIndex]||null;}
+function renderDuaPlayerText(){
+  const it=duaPlayerItem();if(!it)return;
+  $("duaPlayerTitle").textContent=T(it.titleEn,it.titleUr);
+  const body=$("duaPlayerBody");
+  if(duaTab==="ar"){body.className="dua-player-body arabic";body.textContent=it.arabic;}
+  else if(duaTab==="ur"){body.className="dua-player-body urdu";body.textContent=it.urdu;}
+  else{body.className="dua-player-body";body.textContent=(DUA_EN[it.titleEn]||[""])[0];}
+  $("duaPlayerRef").textContent=duaTab==="en"
+    ?"— "+((DUA_EN[it.titleEn]||[])[1]||"")
+    :"— "+it.refUr;
+  $("duaPlayerRef").className="dua-player-ref"+(duaTab==="en"?"":" urdu");
+  $("duaPlayerNote").textContent=AI_VOICE[it.titleEn]
+    ?T("AI-generated voice — not a reciter recording.","اے آئی سے بنی آواز — یہ قاری کی ریکارڈنگ نہیں ہے۔")
+    :T("Real voice: Muhammad Jumah — OpenDua (CC BY 4.0). Some clips include the opening/closing phrases of the original recording.",
+       "اصل آواز: محمد جمعہ — OpenDua (CC BY 4.0)۔ بعض کلپس میں اصل ریکارڈنگ کے آغاز/اختتام کے الفاظ بھی شامل ہیں۔");
+  document.querySelectorAll("#duaTabs button").forEach(b=>{
+    b.classList.toggle("on",b.dataset.tab===duaTab);
+    b.textContent=b.dataset.tab==="ar"?T("Arabic","عربی"):b.dataset.tab==="ur"?T("Urdu","اردو"):"English";
+  });
+  document.querySelectorAll("#duaPlaylist button").forEach((b,i)=>{
+    b.classList.toggle("on",i===duaIndex);
+  });
+}
+function renderDuaPlayer(){
+  if(!$("duaPlayerCard"))return;
+  const key=fiqah+"|"+lang;
+  if(duaPlayerKey===key)return;
+  const fiqahChanged=duaPlayerFiqah!==null&&duaPlayerFiqah!==fiqah;
+  duaPlayerKey=key;duaPlayerFiqah=fiqah;
+  duaPlaylist=buildDuaPlaylist();
+  if(fiqahChanged){stopDuaPlayerAudio();duaIndex=0;}
+  if(duaIndex>=duaPlaylist.length)duaIndex=0;
+  $("duaPlaylist").innerHTML=duaPlaylist.map((it,i)=>
+    '<button type="button" data-i="'+i+'"><span class="pl-title">'+esc(T(it.titleEn,it.titleUr))+'</span>'
+    +'<span class="dua-badge'+(AI_VOICE[it.titleEn]?" ai":"")+'">'
+    +(AI_VOICE[it.titleEn]?T("Owner voice pending","آپ کی آواز باقی"):T("Real voice","اصل آواز"))
+    +'</span></button>').join("");
+  document.querySelectorAll("#duaPlaylist button").forEach(b=>{
+    b.addEventListener("click",()=>{duaSelect(+b.dataset.i,true);});
+  });
+  renderDuaPlayerText();
+  duaUpdatePlayBtn();
+}
+function duaEnsureAudio(){
+  if(duaPlayerAudio)return duaPlayerAudio;
+  const a=new Audio();a.preload="metadata";
+  a.addEventListener("timeupdate",()=>{
+    if(a.duration>0)$("duaSeek").value=Math.round(a.currentTime/a.duration*1000);
+    $("duaCur").textContent=duaFmtTime(a.currentTime);
+  });
+  a.addEventListener("loadedmetadata",()=>{$("duaDur").textContent=duaFmtTime(a.duration);});
+  a.addEventListener("play",duaUpdatePlayBtn);
+  a.addEventListener("pause",duaUpdatePlayBtn);
+  a.addEventListener("ended",()=>{
+    if(duaIndex<duaPlaylist.length-1)duaSelect(duaIndex+1,true);
+    else{$("duaSeek").value=0;$("duaCur").textContent="0:00";duaUpdatePlayBtn();}
+  });
+  duaPlayerAudio=a;return a;
+}
+function duaUpdatePlayBtn(){
+  const playing=duaPlayerAudio&&!duaPlayerAudio.paused&&!duaPlayerAudio.ended;
+  $("duaPlay").textContent=playing?"⏸":"▶";
+}
+function stopDuaPlayerAudio(){
+  duaLoadToken++;
+  if(duaPlayerAudio){try{duaPlayerAudio.pause();}catch(e){}}
+  duaUpdatePlayBtn();
+}
+async function duaSelect(i,autoplay){
+  if(!duaPlaylist.length)return;
+  duaIndex=((i%duaPlaylist.length)+duaPlaylist.length)%duaPlaylist.length;
+  renderDuaPlayerText();
+  const it=duaPlayerItem(),a=duaEnsureAudio(),token=++duaLoadToken;
+  stopSpeech();
+  try{
+    const url=await assetUrl(DUA_AUDIO[it.titleEn],"audio/mp4");
+    if(token!==duaLoadToken)return;
+    if(a.dataset.title!==it.titleEn){
+      a.src=url;a.dataset.title=it.titleEn;
+      $("duaSeek").value=0;$("duaCur").textContent="0:00";$("duaDur").textContent="0:00";
+    }
+    a.playbackRate=DUA_SPEEDS[duaSpeedIdx];
+    if(autoplay)await a.play();
+  }catch(e){}
+  duaUpdatePlayBtn();
+}
+$("duaPlay").addEventListener("click",async()=>{
+  const a=duaEnsureAudio(),it=duaPlayerItem();if(!it)return;
+  if(!a.paused&&a.dataset.title===it.titleEn){a.pause();return;}
+  if(a.dataset.title===it.titleEn&&a.src){
+    stopSpeech();a.playbackRate=DUA_SPEEDS[duaSpeedIdx];
+    try{await a.play();}catch(e){}
+    duaUpdatePlayBtn();return;
+  }
+  duaSelect(duaIndex,true);
+});
+$("duaPrev").addEventListener("click",()=>duaSelect(duaIndex-1,true));
+$("duaNext").addEventListener("click",()=>duaSelect(duaIndex+1,true));
+$("duaSeek").addEventListener("input",e=>{
+  const a=duaEnsureAudio();
+  if(a.duration>0){a.currentTime=e.target.value/1000*a.duration;$("duaCur").textContent=duaFmtTime(a.currentTime);}
+});
+$("duaSpeed").addEventListener("click",()=>{
+  duaSpeedIdx=(duaSpeedIdx+1)%DUA_SPEEDS.length;
+  const v=DUA_SPEEDS[duaSpeedIdx];
+  $("duaSpeed").textContent=(v===0.75||v===1.25?v.toFixed(2):v.toFixed(1))+"x";
+  if(duaPlayerAudio)duaPlayerAudio.playbackRate=v;
+});
+document.querySelectorAll("#duaTabs button").forEach(b=>{
+  b.addEventListener("click",()=>{duaTab=b.dataset.tab;renderDuaPlayerText();});
+});
+
 // ---------- v1.19 first-visit fiqah + language chooser ----------
 // First visit: choose fiqah (and language) BEFORE the main screen,
 // like the Android onboarding. Existing users (fiqah already saved)
@@ -2399,7 +2818,7 @@ function renderQuran(){
       +T(" · tap to change"," · بدلنے کے لیے دبائیں"))+"</button>");
   $("quranCredit").innerHTML=
     esc(T("Arabic IndoPak script: Digital Khatt Indopak by Amine Anane and DigitalKhatt contributors, QUL (CC BY 4.0); font DigitalKhatt IndoPak (OFL 1.1) — ",
-          عربی رسم الخط: انڈوپاک (Digital Khatt، QUL) — "))
+          "عربی رسم الخط: انڈوپاک (Digital Khatt، QUL) — "))
     +'<a href="https://qul.tarteel.ai/resources/quran-script/digital-khatt-indopak-script-ayah-by-ayah?tab=licence" target="_blank" rel="noopener">qul.tarteel.ai</a>'
     +esc(T(" · Urdu translations via "," · اردو تراجم بذریعہ "))
     +'<a href="https://tanzil.net/trans/" target="_blank" rel="noopener">Tanzil.net/trans</a>'
@@ -3250,7 +3669,7 @@ document.querySelectorAll("img[data-nav]").forEach(im=>{assetUrl("assets/nav_"+i
 // Quran, Qibla, Azkar+Tasbeeh, Duas, More grid; every extra own screen.
 const TAB_SECTIONS={top:["specialCard","jummahCard","ramadanCard","nextCard","timelineCard","todayHead"],
 farman:["farmanHead"],quranHead:["quranCard"],qiblaHead:["qiblaHead"],
-azkarHead:["azkarCard","tasbeehHead"],duasHead:["duasHead","ziyaratHead"],
+azkarHead:["azkarCard","tasbeehCard"],duasHead:["duaPlayerCard","duasHead","ziyaratHead"],
 more:["moreCard"],special:["upcomingHead"],steps:["stepsCard"],wuzu:["fiqhHead"],
 names:["namesCard"],zakat:["zakatCard"],hijri:["hijriCard"],mosque:["mosqueHead"],
 timetable:["ttHead"]};
