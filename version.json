@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "Quran Arabic Indo-Pak rasm-ul-khat (DigitalKhatt) teeno fiqah ke liye, ayah number (12) style. Urdu tarjumay wohi: Hanafi Kanzul Iman/Jalandhari, Jafari Jawadi/Najafi, Shafi Junagarhi.",
+  "notes": "Blur fix: Namaz/Wuzu character purani full size 288x384 sharp, splash clear. Quran Indo-Pak rasm-ul-khat aur tarjumay wohi hain.",
   "released": "2026-12-22",
-  "sha256": "31a6ea01f40635461810900e1f10791c5bc50a32a64aa399da24f6816eedef5d",
-  "versionCode": 54,
-  "versionName": "1.38"
+  "sha256": "a9b6c9a4e6322d884514e56a3b01a42393ed99f6885de29ec70df5daa17f792c",
+  "versionCode": 56,
+  "versionName": "1.39"
 }
