@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "Quran tarjuma har fiqah ke mutabiq: Jafari Jawadi/Junagarhi, Hanafi Kanzul Iman/Jalandhari, Shafi Junagarhi. Reader mein tarjuma badal sakte hain.",
+  "notes": "Jafari Quran tarjuma dono Jafari: Jawadi (default) / Ayatollah Muhammad Hussain Najafi. Hanafi Kanzul Iman/Jalandhari, Shafi Junagarhi.",
   "released": "2026-12-22",
-  "sha256": "39460ed0a581c9598d4f45d7387edf5ab2ca7d28c95bf27cab079c173450b730",
-  "versionCode": 50,
-  "versionName": "1.36"
+  "sha256": "24747bea53ea2bfdb995f4a15c32da6f6f634f821d437db7f20487d0ceb0d236",
+  "versionCode": 52,
+  "versionName": "1.37"
 }
