@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "Quran word search, local language auto-open (Urdu/Hindi/French), Hadith Books.",
+  "notes": "Quran audio Arabic+Urdu, Quran/Hadith search, Tasbih tab, one-page Home/Farman/Tasbih/Special Days.",
   "released": "2026-12-25",
-  "sha256": "62ef8db2057438bead359fb61e0fe319171a4f22dcf6c2c1205bb567ef2a2029",
-  "versionCode": 62,
-  "versionName": "1.42"
+  "sha256": "a1e9e0013e10f9e6700a8c1a108c214b7c6610a2bb580d2198efa4950500c00d",
+  "versionCode": 64,
+  "versionName": "1.43"
 }
