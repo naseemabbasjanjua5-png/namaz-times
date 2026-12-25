@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "Hotfix: app khulte hi band honay ka masla fix. Design, Quran, azan sab wohi.",
-  "released": "2026-12-22",
-  "sha256": "63dd3e4ded5ea14a001d2788e7063aa237280e2a9c5d2cd1efd031e1a2c1eafc",
-  "versionCode": 60,
-  "versionName": "1.41"
+  "notes": "Quran word search, local language auto-open (Urdu/Hindi/French), Hadith Books.",
+  "released": "2026-12-25",
+  "sha256": "62ef8db2057438bead359fb61e0fe319171a4f22dcf6c2c1205bb567ef2a2029",
+  "versionCode": 62,
+  "versionName": "1.42"
 }
