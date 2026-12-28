@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "Quran audio Arabic+Urdu, Quran/Hadith search, Tasbih tab, one-page Home/Farman/Tasbih/Special Days.",
-  "released": "2026-12-25",
-  "sha256": "a1e9e0013e10f9e6700a8c1a108c214b7c6610a2bb580d2198efa4950500c00d",
-  "versionCode": 64,
-  "versionName": "1.43"
+  "notes": "Dost suggestions fix, Khas Din tab, Farman popup, custom tasbih, shrines Jafari only, new features hub.",
+  "released": "2026-12-28",
+  "sha256": "b8eb1ca69b559a08293fd8d6f1b85e3c81796fe146cd53590eceba17b332f62b",
+  "versionCode": 88,
+  "versionName": "1.44"
 }
