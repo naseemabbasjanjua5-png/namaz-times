@@ -1,8 +1,8 @@
 {
   "apkUrl": "https://raw.githubusercontent.com/naseemabbasjanjua5-png/namaz-times/main/Namaz-Times.apk.b64",
-  "notes": "Dost suggestions fix, Khas Din tab, Farman popup, custom tasbih, shrines Jafari only, new features hub.",
-  "released": "2026-12-28",
-  "sha256": "b8eb1ca69b559a08293fd8d6f1b85e3c81796fe146cd53590eceba17b332f62b",
-  "versionCode": 88,
-  "versionName": "1.44"
+  "notes": "Responsive Home fix for small screens (Redmi 15C): prayer names/times fit all screen sizes, no clipping.",
+  "released": "2026-12-29",
+  "sha256": "fe8ce390348eddffefabb75fafdf5bb1a97542b865d2c2c36251490de48ebc35",
+  "versionCode": 91,
+  "versionName": "1.45"
 }
